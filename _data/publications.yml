@@ -34,6 +34,8 @@
   volume: 357
   pages: "107282"
   doi: 10.1016/j.pepi.2024.107282
+  figures:
+    - {src: /images/kojur-rupture.gif, alt: "Animation of slip rate on the fault plane during the 2004 Baladeh (Kojur) earthquake, with the recording stations around it", caption: "Slip-rate history of the 2004 Baladeh (Kojur) earthquake."}
 
 - key: Zafarani2022
   title: "Probabilistic tsunami hazard analysis for western Makran coasts, south-east Iran"

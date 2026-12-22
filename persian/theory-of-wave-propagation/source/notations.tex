@@ -1,0 +1,132 @@
+\newcommand{\kostrovdisip}{D_O}
+\newcommand{\kostrovdisiprate}{\dot{D}_O}
+\newcommand{\strainenergyrelease}{\Delta W_s}
+\newcommand{\totalstrainenergy}{W}
+\newcommand{\obsstrainenergy}{\Delta W_{O}}
+\newcommand{\obsdissip}{D_{O}}
+\newcommand{\criticalslipdistance}{d_c}
+\newcommand{\radiatedenergy}{E_R}
+
+\newcommand{\totalstrainenergyrate}{\dot{W}_s}
+\newcommand{\totalloss}{D_f}
+\newcommand{\totallossrate}{\dot{D}_f}
+\newcommand{\workofexternalforcesrate}{\dot{W}_e}
+\newcommand{\breakdownwork}{G'}
+\newcommand{\faultzonevolume}{V}
+\newcommand{\faultzoneboundary}{S}
+
+\newcommand{\faultslip}{\delta}
+\newcommand{\faultsliprate}{\dot{\delta}}
+\newcommand{\faultslipmodeII}{\delta^{\text{II}}}
+\newcommand{\faultslipratemodeII}{\dot{\delta}^{\text{II}}}
+
+% \newcommand{\slip}{\Delta u_{i}}
+\newcommand{\sliprate}{\Delta\dot{u}_{i}}
+
+\newcommand{\half}{\dfrac{1}{2}}
+\newcommand{\timeintegral}[1]{\int_{0}^{t_{1}} #1 \; \mathrm{d}t}
+\newcommand{\volintegral}[1]{\int_{x \in \faultzonevolume} #1 \; \mathrm{d}V}
+\newcommand{\surfintegral}[1]{\int_{x \in \faultzoneboundary} #1 \; \mathrm{d}S}
+\newcommand{\faultintegral}[1]{\int_{\boldsymbol{\xi} \in \Gamma} #1 \; \mathrm{d}\Gamma}
+\newcommand{\faultintegralA}[1]{\int_{\Gamma_{1}} #1 \; \mathrm{d}\Gamma}
+\newcommand{\faultintegralB}[1]{\int_{\Gamma_{2}} #1 \; \mathrm{d}\Gamma}
+
+
+\newcommand{\brar}[1]{\left ( #1 \right )}
+\newcommand{\bras}[1]{\left [ #1 \right ]}
+\newcommand{\brac}[1]{\left \{ #1 \right \}}
+\newcommand{\spacex}{\mathbf{x}}
+\newcommand{\strain}[1]{\varepsilon_{#1}}
+\newcommand{\strainrate}[1]{\dot{\varepsilon}_{#1}}
+\newcommand{\spacetime}{(\spacex \textrm{, } t)}
+\newcommand{\spacetimeend}{(\spacex \textrm{, } t_{1})}
+
+\newcommand{\stresschange}{\Delta \sigma_{ij}}
+\newcommand{\tractionchange}{\Delta T_{i}}
+
+\newcommand{\loading}{\sigma^{0}_{ij}\spacetime}
+\newcommand{\vel}{\dot{u}_{i}\spacetime}
+
+%% ============================================================
+%% MACROS — change notation here, propagates everywhere
+%% ============================================================
+
+%% --- Time ---
+\newcommand{\tone}{t_1}
+\newcommand{\ttwo}{t_2}
+\newcommand{\tdum}{\tau}
+
+%% --- Domains ---
+\newcommand{\Vol}{V}
+\newcommand{\Surf}{S}
+\newcommand{\Fault}{\Gamma}
+\newcommand{\Faultm}{{\Gamma_0}}
+\newcommand{\Faultn}{{\Gamma_n}}
+\newcommand{\Nfault}{N}
+
+%% --- Indices ---
+\newcommand{\ii}{i}
+\newcommand{\jj}{j}
+
+%% --- Displacement and velocity (off-fault volume fields) ---
+\newcommand{\disp}{u_{\ii}}
+\newcommand{\dispv}{\dot{u}_{\ii}}
+\newcommand{\dDisp}{\Delta u_{\ii}}
+\newcommand{\dDispv}{\dot{u}_{\ii}}
+
+%% --- Slip and slip rate (on-fault jumps — NEVER use Delta u on fault) ---
+\newcommand{\slip}{\delta}
+\newcommand{\slipr}{\dot{\delta}}
+\newcommand{\slipa}{\ddot{\delta}}
+
+\newcommand{\slipm}{\delta^{(0)}}
+\newcommand{\sliprm}{\dot{\delta}^{(0)}}
+\newcommand{\slipn}{\delta^{(n)}}
+\newcommand{\sliprn}{\dot{\delta}^{(n)}}
+
+%% --- Stress and strain ---
+\newcommand{\stress}{\sigma_{\ii\jj}}
+\newcommand{\prestress}{\sigma^{load}_{\ii\jj}}
+\newcommand{\dStress}{\Delta\sigma_{\ii\jj}}
+\newcommand{\dStrain}{\Delta\varepsilon_{\ii\jj}}
+\newcommand{\dStrainR}{\dot{\varepsilon}_{\ii\jj}}
+\newcommand{\modulus}{C_{\ii\jj kl}}
+
+%% --- Traction (fault integrals only — never sigma_ij n_j on fault) ---
+\newcommand{\tract}{T_{\ii}}
+\newcommand{\tractR}{\dot{T}_{\ii}}
+\newcommand{\pretract}{T^{load}_{\ii}}
+\newcommand{\pretractR}{\dot{T}^{load}_{\ii}}
+\newcommand{\dTract}{\Delta T_{\ii}}
+\newcommand{\tractm}{T^{(0)}_{\ii}}
+\newcommand{\tractn}{T^{(n)}_{\ii}}
+\newcommand{\dTractm}{\Delta T^{(0)}_{\ii}}
+\newcommand{\dTractn}{\Delta T^{(n)}_{\ii}}
+\newcommand{\pretractm}{T^{l,(0)}_{\ii}}
+\newcommand{\pretractn}{T^{l,(n)}_{\ii}}
+
+%% --- Normal ---
+\newcommand{\nv}{n_{\jj}}
+
+%% --- Elastic moduli ---
+\newcommand{\dens}{\rho}
+\newcommand{\shmod}{\mu}
+\newcommand{\swspd}{c_s}
+\newcommand{\pwspd}{c_p}
+
+%% --- Radiation damping ---
+\newcommand{\radamp}{\eta}
+
+%% --- Linear operators ---
+\newcommand{\Lst}{\mathcal{L}^{\mathrm{st}}}
+\newcommand{\Ldyn}{\mathcal{L}^{\mathrm{dyn}}}
+
+%% --- Moment rate ---
+\newcommand{\Mdot}{\dot{M}_{2D}}
+
+%% --- Energy quantities ---
+\newcommand{\ER}{E_R}
+\newcommand{\WO}{W_O}
+\newcommand{\DO}{D_O}
+\newcommand{\KEd}{\Delta K}
+

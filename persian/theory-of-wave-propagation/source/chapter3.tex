@@ -1,0 +1,485 @@
+\chapter{انتگرال سامرفلد}
+
+\section{حل معادله موج در دستگاه استوانه‌ای  برای چشمه‌ی نقطه‌ای حجمی}
+
+موج حجمی کروی توسط چشمه‌ی حجمی نقطه‌ای در ارتفاع $h$ بالاتر از محیط لایه لایه تولید می‌شود. تابع پتانسیل این چشمه  به صورت زیر است:
+
+\begin{equation}\label{eq:P-wave-potential}
+	\phi_{1e} = \frac{1}{R} \exp\!\left[\, i\omega\!\left(t - \frac{R}{\alpha}\right)\right]
+\end{equation}
+
+
+که در آن $R^2=r^2+(z+h)^2$ می‌باشد. به علت تقارن مسئله حول محور $z$ از دستگاه استوانه‌ای $(r,\theta,z)$ استفاده می‌کنیم. معادله‌ی دیفرانسیل انتشار موج برای تابع پتانسیل در لایه‌ی $j$ام به صورت زیر است:
+
+\begin{flalign}\label{eq:P-wave-spherical}
+	\frac{\partial^2\phi_j}{\partial r^2} +
+	\frac{1}{r} \frac{\partial \phi_j}{\partial r}+
+	\frac{\partial^2\phi_j}{\partial z^2} =
+	\frac{1}{\alpha_j^2} \frac{\partial^2\phi_j}{\partial t^2}
+\end{flalign}
+
+یادآوری می‌شود که اپراتور لاپلاسین $\nabla^2$ در دستگاه مختصات استوانه‌ای به صورت زیر است:
+
+\begin{flalign}\label{eq:nabla2-spherical}
+	\nabla^2 \phi = \frac{1}{r} \frac{\partial}{\partial r} \left(
+	r \frac{\partial \phi}{\partial r} \right)+ \frac{1}{r^2} \frac{\partial^2 \phi}{\partial \theta^2} + 
+	\frac{\partial^2\phi}{\partial z^2}
+\end{flalign}
+
+%به علت تقارن مسئله حول نسبت به $\theta$ (در هر $\theta$ مقدار $\phi$ یکسان است، از این‌رو می‌توان گفت مسئله مستقل از $\theta$ است و مشتقات نسبت به این متغیر برابر صفر است.) 
+با جایگذاری \ref{eq:nabla2-spherical} در  معادله انتشار موج (به عنوان مثال \ref{eq:P-wave})، این معادله در دستگاه مختصات استوانه‌ای به صورت درمی‌آید:
+
+\begin{flalign}\label{eq:wave-equation-cylinrical}
+	\nabla^2 \phi = \frac{1}{r} \frac{\partial}{\partial r} \left(
+	r \frac{\partial \phi}{\partial r} \right) + \frac{1}{r^2} \frac{\partial^2 \phi}{\partial \theta^2} + \frac{\partial^2\phi}{\partial z^2} = \frac{1}{\alpha^2} \frac{\partial^2\phi_j}{\partial t^2}
+\end{flalign}
+
+معادله‌ی دیفرانسیل با مشتقات جزئی~\ref{eq:wave-equation-cylinrical} را می‌خواهیم به روش جداسازی متغیرها حل کنیم. برای این منظور فرض می‌کنیم که:
+
+\begin{equation}\label{eq:separation-of-variables-Phi}
+	\phi(r,\theta,z,t) = \Phi(r) \Theta(\theta) Z(z) T(t)
+\end{equation}
+با جایگذاری~\ref{eq:separation-of-variables-Phi} در \ref{eq:wave-equation-cylinrical} خواهیم داشت:
+
+
+\begin{equation*}
+\frac{\partial^2 \Phi(r)}{\partial r^2} \Theta(\theta) Z(z) T(t)
++\frac{1}{r}\frac{\partial \Phi(r)}{\partial r} \Theta(\theta) Z(z) T(t)
++\frac{1}{r^2}\frac{\partial^2 \Theta}{\partial \theta^2} \Phi(r) Z(z) T(t)
++\frac{\partial^2 Z(z)}{\partial z^2} \Phi(r) \Theta(\theta) T(t)
+=
+\frac{1}{\alpha^2}
+\frac{\partial^2 T(t)}{\partial t^2}
+\Phi(r) \Theta(\theta) Z(z)
+\end{equation*}
+
+طرفین معادله را بر $\Phi(r) \Theta(\theta) Z(z) T(t)$  تقسیم می‌کنیم.
+\begin{equation}
+	\frac{\frac{d^2\Phi(r)}{dr^2} + \frac{1}{r}\frac{d\Phi(r)}{dr}}{\Phi(r)}
+	+ \frac{\frac{1}{r^2} \frac{d^2\Theta(\theta)}{d\theta^2}}{\Theta(\theta)} 
+	+ \frac{\frac{d^2Z(z)}{dz^2}}{Z(z)} 
+	= \frac{\frac{1}{\alpha^2}\frac{\partial^2 T(t)}{\partial t^2}}{T(t)} 
+	= -k^2
+\end{equation}
+این معادله منجر به روابط ذیل می‌شود.
+\begin{align}
+	\frac{\frac{d^2\Phi(r)}{dr^2} + \frac{1}{r}\frac{d\Phi(r)}{dr}}{\Phi(r)}
+	+ \frac{\frac{1}{r^2} \frac{d^2\Theta(\theta)}{d\theta^2}}{\Theta(\theta)}
+	+ \frac{\frac{d^2Z(z)}{dz^2}}{Z(z)} &= -k^2  \label{eq:wave-Phi-Z}\\
+	\frac{1}{\alpha^2}\frac{\partial^2 T(t)}{\partial t^2} + k^2 T(t) &= 0 \label{eq:wave-T}
+\end{align}
+
+حل معادله \ref{eq:wave-T} به صورت زیر است:
+\begin{align}
+	\frac{\partial^2 T(t)}{\partial t^2} &= -k^2\alpha^2 T(t) \\[10pt]
+	T &= \mathrm{e}^{ik\alpha t} = \mathrm{e}^{i \omega t}  \label{eq:T-fundamental-solution}
+\end{align}
+که در آن $\mathrm{e}^{ik\alpha t}$ یک حل اساسی برای تابع $T(t)$ است. رابطه‌ی  \ref{eq:wave-Phi-Z} را می‌توان به صورت زیر تبدیل کرد:
+
+\begin{equation}\label{eq:separation-r-z-theta}
+	\frac{\frac{d^2\Phi(r)}{dr^2} + \frac{1}{r}\frac{d\Phi(r)}{dr}}{\Phi(r)}  + \left( \frac{\frac{d^2Z(z)}{dz^2}}{Z(z)} + k^2  \right)+ \frac{\frac{1}{r^2} \frac{d^2\Theta(\theta)}{d\theta^2}}{\Theta(\theta)} =  0.
+\end{equation}
+
+معادله‌ی~\ref{eq:separation-r-z-theta} را در $r^2$ ضرب می‌کنیم:
+
+\begin{equation}\label{eq:separation-r-z-theta-2}
+	\underbrace{\frac{r^2 \frac{d^2\Phi(r)}{dr^2} + r \frac{d\Phi(r)}{dr}}{\Phi(r)}
+		+ r^2 \left( \frac{\frac{d^2Z(z)}{dz^2}}{Z(z)} + k^2 \right) }_{\text{\RL{مستقل از $\theta$}}}
+	+ \underbrace{\frac{\frac{d^2\Theta(\theta)}{d\theta^2}}{\Theta(\theta)}}_{\text{\RL{وابسته به $\theta$}}}
+	= 0.
+\end{equation}
+می‌توان بخش وابسته به $\theta$ و بخش متسقل از $\theta$ را در معادله‌ی~\ref{eq:separation-r-z-theta-2} از یکدیگر جدا کرد. 
+\begin{equation}\label{eq:separation-r-z-theta-3}
+	\frac{r^2 \frac{d^2\Phi(r)}{dr^2} + r \frac{d\Phi(r)}{dr}}{\Phi(r)}
+		+ r^2 \left( \frac{\frac{d^2Z(z)}{dz^2}}{Z(z)} + k^2 \right) 
+	= -\frac{\frac{d^2\Theta(\theta)}{d\theta^2}}{\Theta(\theta)}
+	= n^2
+\end{equation}
+در معادله‌ی~\ref{eq:separation-r-z-theta-3} چون دو سمت معادله، تابعی از متغیرهای متفاوتی هستند، مقدار $n^2$ باید مستفل از متغیرهای $r$، $\theta$ یا $z$ باشد. با توجه به
+$\frac{\frac{d^2\Theta(\theta)}{d\theta^2}}{\Theta(\theta)} = -n^2$ 
+تابع 
+\begin{equation}\label{eq:Theta}
+	\Theta(\theta) = \mathrm{e}^{\pm i n \theta}
+\end{equation}
+به دست می‌آید. حال باید به تعبیر فیزیکی 
+$\Theta(\theta)$
+توجه بکنیم. توجه کنید که دو نقطه‌ی $(r_0,\theta_0,z_0)$ و $(r_0,\theta_0+2\pi,z_0)$، با توجه به پریودیک بودن مختصات $\theta$، یک نقطه را در فضا نشان می‌دهند. اگر بخواهیم جواب معادله‌ی دیفرانسیل تک مقدار باشد، می‌بایست $\Theta(\theta_0+2\pi)=\Theta(\theta)$ باشد. این شرط را می‌توان به صورت زیر نوشت:
+\begin{equation}\label{eq:Theta-single-valued}
+	\Theta(\theta_0+2\pi)=
+	 \mathrm{e}^{i n (\theta_0+2\pi)} = \mathrm{e}^{i n \theta_0} \times \mathrm{e}^{i n 2 \pi} = \mathrm{e}^{i n \theta_0} = \Theta(\theta).
+\end{equation}
+برای آنکه شرط 
+\ref{eq:Theta-single-valued}
+برقرار باشد، می‌بایست $\mathrm{e}^{i n 2 \pi} = 1$ باشد که این شرط تنها زمانی برقرار است که $n$ عددی صحیح باشد:
+\begin{equation*}
+	\boxed{\;n\in\mathbb{Z}\;}
+\end{equation*}
+با این انتخاب در مورد $n$، بخش وابسته به $r$ و $z$ در معادله‌ی~\ref{eq:separation-r-z-theta-3} به شکل زیر در می‌آید:
+\begin{equation}\label{eq:separation-r-z}
+	\underbrace{\frac{ \frac{d^2\Phi(r)}{dr^2} + \frac{1}{r} \frac{d\Phi(r)}{dr}}{\Phi(r)}
+	- \frac{n^2}{r^2} + k^2}_{\text{\RL{مستقل از $z$}}} 
+	+ \underbrace{\frac{\frac{d^2Z(z)}{dz^2}}{Z(z)}}_{\text{\RL{وابسته به $z$}}}  
+	= 0
+\end{equation}
+
+در معادله‌ی~\ref{eq:separation-r-z}، همانندر جداسازی متغیر $\theta$، می‌توان وابستگی به $r$ و  $z$ را نیز جداسازی کرد. برای این منظور می‌توان مجدداً یک متغیر اسکالر جدید $\nu$ به صورت در مسئله معرفی کرد.
+
+\begin{align}
+	\frac{d^2\Phi(r)}{dr^2} + \frac{1}{r}\frac{d\Phi(r)}{dr} + (k^2 + \nu^2 - \frac{n^2}{r^2}) \Phi(r) &= 0 \label{eq:partial-Phi} \\[10pt]
+	\frac{d^2Z(z)}{dz^2} - \nu^2 Z(z) &= 0 \label{eq:partial-Z}
+\end{align}
+حل معادله‌ی~\ref{eq:partial-Z} به صورت زیر است:
+\begin{equation}
+Z(z) = A \mathrm{e}^{- \nu z} + B \mathrm{e}^{+ \nu z}
+\end{equation}
+با فرض مثبت بودن $\nu$، مقدار $\mathrm{e}^{- \nu z}$ در حد $z \to -\infty$، بینهابت می‌شود. همچنین مقدار  $\mathrm{e}^{+ \nu z}$ در حد $z \to +\infty$ بینهایت می‌شود. تنها تابعی که می‌تواند در تمامی $z$ها محدود باشد و در معادله‌ی دیفرانسیل~\ref{eq:partial-Z} صدق نماید،
+
+  \begin{equation}\label{eq:solution-Z}
+  	Z(z) = \mathrm{e}^{- |\nu| z} 
+  \end{equation}
+  است. بیائید متغیر $l$ را به صورت 
+$l^2 = k^2 + \nu^2$
+تعریف کنیم. چون $\omega=\alpha\, k $ و $k^2-l^2=\nu^2$ رابطه‌ی زیر بین $\omega$، $\nu$ و $l$ برقرار خواهد بود:
+
+\begin{equation}
+	\frac{\omega^2}{\alpha^2} - l^2 = \nu^2
+\end{equation}
+
+در طرفین رابطه‌ی~\ref{eq:partial-Phi}، یک $r^2$ ضرب ‌کنیم:
+
+\begin{equation*}
+r^2\frac{d^2\Phi(r)}{dr^2} + r\frac{d\Phi(r)}{dr} + r^2 (l^2-\frac{n^2}{r^2}) \Phi(r) = 0 	
+\end{equation*}
+
+حال، در معادله اخیر تغییر متغیر $R=lr$ را اعمال می‌کنیم، در نتیجه
+$\frac{d\Phi}{dr} = \frac{d\Phi}{dR}\underbrace{\frac{dR}{dr}}_{l}$
+و 
+$\frac{d^2\Phi}{dr^2} = l^2\frac{d^2\Phi}{dR^2}$.
+
+ تغییر متغیرهای فوق رابطه‌ی~\ref{eq:partial-Phi} را به شکل زیر در می‌آورد
+
+\begin{equation}\label{eq:partial-Phi-R}
+	r^2 l^2 \frac{\mathrm{d}^2\Phi}{\mathrm{d}R^2}
+	+ \frac{R}{l}\times l \times \frac{\mathrm{d}\Phi}{\mathrm{d}R}
+	+ (r^2 l^2 - n^2) \,\Phi(r) = 0
+\end{equation}
+و در نتیجه فرم نهایی~\ref{eq:partial-Phi-R} به صورت زیر خواهد شد:
+
+\begin{equation}\label{eq:partial-Phi-Bessel}
+	R^2 \frac{\mathrm{d}^2\Phi}{\mathrm{d}R^2}
+	+ R \frac{\mathrm{d}\Phi}{\mathrm{d}R}
+	+ (R^2-n^2) \Phi(r) = 0
+\end{equation}
+معادله‌ی~\ref{eq:partial-Phi-Bessel} دیفرانسیل بِسِل\LTRfootnote{Bessel}
+ است که حل آن به صورت یکی از توابع بِسِل نوع 1 $J_n(R)$ یا نوع 2 $Y_n(R)$ می‌باشد. با این حال، چون مقدار تابع  $Y_n(R)$ در امتداد خط $R=0$، بی‌نهایت می‌شود، این تابع نمی‌تواند جواب معادله‌ی دیفرانسیل~\ref{eq:partial-Phi-Bessel} در نظر گرفته شود. توجه کنید که تابع پتانسیل~\ref{eq:P-wave-potential} فقط در مبدا سینگولار است، در نه امتداد خط $R=0$ و در $z$های مختلف. بنابراین جواب معادله‌ی~\ref{eq:partial-Phi-Bessel} برابر  است با:
+ 
+ \begin{equation}
+ 	\Phi = J_n(R) = J_n(lr)
+ \end{equation}
+
+یکبار دیگر نتایج به دست آمده برای $\Phi(r)$، $Z(z)$، $\Theta(\theta)$ و $T(t)$ را می‌نویسیم:
+
+
+\begin{align*}
+	T &= \mathrm{e}^{\, ik\alpha t} = \mathrm{e}^{\, i \omega t} \\
+	Z(z) &= \mathrm{e}^{-\nu \abs{z}} \\
+	\Theta(\theta) &= \mathrm{e}^{i n \theta} \\
+	\Phi &= J_n(lr) 
+\end{align*}
+بنابراین بسط توابع ویژه برای $\phi(r,\theta,z,t)$ بصورت زیر است:
+\begin{equation}\label{eq:eigenvalue-cylindrical}
+	\boxed{\phi(r,\theta,z,t) =  \mathrm{e}^{\, i \omega t} \sum_{n=-\infty}^{+\infty} \mathrm{e}^{i n \theta} \int_{0}^{\infty} g_n(\omega,l) J_n(lr) \mathrm{e}^{-\nu \abs{z}} \mathrm{d}l}
+\end{equation}
+
+می‌خواهیم حل معادله موج در دستگاه کروی را بر حسب توابع ویژه در دستگاه مختصات استوانه‌ای بنویسیم، یعنی
+
+\begin{equation}\label{eq:sommerfeld-def}
+	\frac{1}{R}\, \mathrm{e}^{\, i\omega\left(t - \frac{R}{\alpha}\right)}
+	=  \mathrm{e}^{\, i \omega t} \sum_{n=-\infty}^{+\infty} \mathrm{e}^{i n \theta} \int_{0}^{\infty} g_n(\omega,l) J_n(lr) \mathrm{e}^{-\nu \abs{z}} \mathrm{d}l
+\end{equation}
+از طرفین معادله، می‌توان $\mathrm{e}^{\, i \omega t}$ را حذف کرد. از طرفی چون $R^2=r^2+z^2$، با در نظر گرفتن $z=0$،
+\begin{equation}\label{eq:sommerfeld-z0}
+	\frac{1}{r}\, \mathrm{e}^{\, i\omega\left(-\frac{r}{\alpha}\right)}
+	= \sum_{n=-\infty}^{+\infty} \mathrm{e}^{i n \theta} \int_{0}^{\infty} g_n(\omega,l)\, J_n(lr)\, \mathrm{d}l
+\end{equation} 
+از رابطه‌ی~\ref{eq:sommerfeld-z0} نسبت به متغیر $\theta$ در محدوده‌ی $[0,2\pi]$ انتگرال می‌گیریم:
+\begin{equation}
+	\int_{\theta=0}^{2\pi} \mathrm{d}\theta \frac{1}{r}\, \mathrm{e}^{\, i\omega\left(-\frac{r}{\alpha}\right)} =
+	2\pi \frac{1}{r}\, \mathrm{e}^{\, i\omega\left(-\frac{r}{\alpha}\right)}
+	= \sum_{n=-\infty}^{+\infty} \int_{\theta=0}^{2\pi} \mathrm{e}^{i n \theta} \mathrm{d}\theta \int_{0}^{\infty} g_n(\omega,l)\, J_n(lr)\, \mathrm{d}l
+\end{equation} 
+انتگرال 
+$ \int_{\theta=0}^{2\pi} \mathrm{e}^{i n \theta} \mathrm{d}\theta$
+به ازای $n=0$ برابر با $2\pi$ و به ازای $n>0$ برابر صفر است. لذا به انتگرال زیر خواهیم رسید:
+
+\begin{equation}
+	 \frac{1}{r}\, \mathrm{e}^{\, i\omega\left(-\frac{r}{\alpha}\right)}
+	= \int_{0}^{\infty} g_0(\omega,l)\, J_0(lr)\, \mathrm{d}l
+\end{equation} 
+
+
+برای یافتن $g_0(\omega,l)$ باید از تبدیل هنکل\LTRfootnote{Hankel Transform}استفاده کنیم، برای روشن‌تر شدن موضوع به طور کوتاه تبدیل هنکل را شرح می‌دهم. 
+از ریاضیات مهندسی به خاطر داریم با استفاده از تبدیل هنکل می‌توان هر تابع $f(r)$ را می‌توان به صورت انتگرالی با هسته‌ی تابع بِسِل نوع 1 از مرتبه‌ی $n$، $J_{n}(kr)$ نوشت. تمامی توابع توابع بِسِل از مرتبه‌ی $n$ هستند و در آنها تنها پارامتر $l$ است. به عبارت دیگر:
+
+\begin{equation}\label{eq:hankel-inverse}
+	f(r) = \int_{0}^{\infty} F_n(l)\, J_n(lr)\, l\, \mathrm{d}l
+\end{equation}
+که به آن تبدیل معکوس هنکل گفته می‌شود و در آن $F_n(k)$ تبدیل هنکل $f(r)$ بوده و برابر است با:
+\begin{equation}\label{eq:hankel-forward}
+	F_n(l) = \int_{0}^{\infty} f(r)\, J_n(lr)\, r\, \mathrm{d}r
+\end{equation}
+این تبدیل از خاصیت تعامد توابع بسل نتیجه می‌شود:
+\begin{equation}\label{eq:bessel-orthogonality}
+	\int_{0}^{\infty} J_n(lr)\, J_n(l'r)\, r\, \mathrm{d}r
+	= \frac{\delta(l - l')}{l}
+\end{equation}
+
+بنابراین $g_0(\omega,l)$ را با استفاده از تبدیل هنکل به دست می‌آوریم، چنانچه فرض کنیم $g(l)=lf(l)$، انتگرال~\ref{eq:sommerfeld-z0} به فرم زیر می‌آید:
+
+\begin{equation}
+	\frac{1}{r}\, \mathrm{e}^{\, i\omega\left(-\frac{r}{\alpha}\right)}
+	= \int_{0}^{\infty} l f(l)\, J_0(lr)\, \mathrm{d}l
+\end{equation}
+
+\begin{equation}\label{eq:fk-integral}
+	\begin{split}
+		f(l) &= \int_{0}^{\infty} \frac{1}{r}\,
+		\mathrm{e}^{\, i\omega\left(-\frac{r}{\alpha}\right)}
+		\times J_0(lr) \times r\, \mathrm{d}r
+		= \int_{0}^{\infty}
+		\mathrm{e}^{\, i\omega\left(-\frac{r}{\alpha}\right)}
+		\times J_0(lr) \times \mathrm{d}r \\
+		&= \int_{0}^{\infty}
+		\cos\!\left(\frac{\omega r}{\alpha}\right)
+		\times J_0(lr) \times \mathrm{d}r
+		- i\int_{0}^{\infty}
+		\sin\!\left(\frac{\omega r}{\alpha}\right)
+		\times J_0(lr) \times \mathrm{d}r
+	\end{split}
+\end{equation}
+
+از خواص تابع بسل:
+\begin{align}
+	\int_{0}^{\infty}
+	\cos\!\left(\frac{\omega r}{\alpha}\right)
+	\times J_0(lr) \times \mathrm{d}r
+	&=
+	\begin{cases}
+		0 & 0 < l < \dfrac{\omega}{\alpha} \\[8pt]
+		\left(l^2 - \dfrac{\omega^2}{\alpha^2}\right)^{\!-\frac{1}{2}}
+		& l > \dfrac{\omega}{\alpha}
+	\end{cases} \\[10pt]
+	\int_{0}^{\infty}
+	\sin\!\left(\frac{\omega r}{\alpha}\right)
+	\times J_0(lr) \times \mathrm{d}r
+	&=
+	\begin{cases}
+		\left(\dfrac{\omega^2}{\alpha^2} - l^2\right)^{\!-\frac{1}{2}}
+		& 0 < l < \dfrac{\omega}{\alpha} \\[8pt]
+		0 & l > \dfrac{\omega}{\alpha}
+	\end{cases}
+\end{align}
+در نتیجه
+\begin{equation}\label{eq:fk-result}
+	f(l) =
+	\begin{cases}
+		-i\left(\dfrac{\omega^2}{\alpha^2} - l^2\right)^{\!-\frac{1}{2}}
+		= \dfrac{1}{i\nu}
+		& 0 < l < \dfrac{\omega}{\alpha} \\[12pt]
+		\left(l^2 - \dfrac{\omega^2}{\alpha^2}\right)^{\!-\frac{1}{2}}
+		= \dfrac{1}{i\nu}
+		& l > \dfrac{\omega}{\alpha}
+	\end{cases}
+\end{equation}
+دست آخر $g(k)=\frac{l}{i\nu}$. در نهایت~\ref{eq:sommerfeld-def} به صورت زیر در می‌آید:
+
+\begin{equation}\label{eq:sommerfeld}
+	\frac{1}{R}\, \mathrm{e}^{\, i\omega\left(t - \frac{R}{\alpha}\right)}
+	= \mathrm{e}^{\, i\omega t}\, \int_{0}^{\infty} \frac{l}{i\nu}\, J_0(lr)\,
+	\mathrm{e}^{\, -i \nu \abs{z} }\, \mathrm{d}l
+\end{equation}
+
+برای این تابع پتانسیل شرایط مرزی را در حدفاصل دو لایه در دستگاه
+مختصات استوانه‌ای می‌نویسیم، در این صورت:
+\begin{itemize}
+	\item $\mathrm{e}^{\, i\omega t}$ در تساوی دو لایه از طرفین حذف می‌شود.
+	\item چون شرط مرزی در تمامی نقاط حدفاصل برقرار است، لذا $k$ در دو
+	لایه یکسان می‌باشد و عبارت $J_0(lr)$ نیز از طرفین حذف می‌گردد.
+	\item عدد موج قائم $\nu$ در دو لایه متفاوت می‌باشد.
+	\item در این مسئله به جای آنکه عدد موج قائم $\nu$ را تابعی از
+	$\varphi$ (زاویه‌ی تابش) در نظر بگیریم، $\nu$ را تابعی از $l$ (عدد موج
+	افقی) در نظر می‌گیریم. با این حساب همه‌چیز بر حسب $l$ محاسبه می‌شود.
+	آنگاه $R_{PP}$ به جای آنکه تابعی از $\varphi$ باشد، تابعی از $l$
+	می‌شود. می‌توان با استفاده از رابطه‌ی
+	$l = \frac{\omega}{\alpha_1}\sin\varphi$، به جای $\varphi$، $l$ را
+	در رابطه‌ی $R_{PP}$ جایگزین کرد. در واقع به جای آنکه
+	$R_{PP}(\omega, \varphi)$ داشته باشیم، $R_{PP}(\omega, l)$ داریم.
+	در این صورت:
+\end{itemize}
+
+\begin{equation}
+	\Phi_{1r} = \int_{0}^{\infty} \frac{l}{i\nu}\,
+	J_0(lr)\,
+	\underbrace{R_{PP}(\omega, l)}_{\text{موجود}}\,
+	\mathrm{e}^{\, i \nu_1 \abs{z - h}}\, \mathrm{e}^{\, i\omega t}\, \mathrm{d}l
+\end{equation}
+
+\section{چشمه‌ی نقطه‌ای غیر واقع بر مبدا مختصات}
+در بخش قبلی تابع پتانسیل را برای چشمه‌ی نقطه‌ای واقع در مبدأ مختصات~$(r=0,\theta=0,z=0)$ به دست آوردیم. در این بخش می‌خواهیم چشمه‌ی نقطه‌ای را به نقطه‌ی~$(r=r_s,\theta=\theta_s,z=0)$ جابجا بکنیم. به تابع پتانسیل در این حالت $\phi_s(r,\theta,z,t;r_s,\theta_s)$ می‌گوئیم.
+ 
+ در گام‌های مربوط به توسعه‌ی انتگرال سامرفلد، بیایید به معادله‌ی~ \ref{eq:sommerfeld-def} برگردیم، پیش از آنکه از این جواب عمومی نسبت به متغیر $\theta$ انتگرال بگیریم، یکی از جواب‌های خاصی که می‌تواند جواب معادله‌ی موج در نظر گرفته بشود، رابطه‌ی زیر است:
+  \begin{equation}\label{eq:phis-generalized-solution}
+ 	\phi_s(r,\theta,z,t;r_s=0,\theta_s) = \frac{1}{\pi} \mathrm{e}^{i \omega t} \sum_{n=0}^{\infty} (-1)^n \varepsilon_n \mathrm{e}^{i 2n (\theta-\theta_s)} \int_{0}^{\infty}  \frac{l}{i\nu} J_{2n}(lr) \mathrm{e}^{-i \nu \abs{z}} \mathrm{d}l
+ \end{equation}
+ توجه کنید، چنانچه از این پاسخ، نسبت به متغیر $\theta$ در بازه‌ی  $[0,2\pi]$ انتگرال بگیریم، از آنجا که $\int_{\theta_s=0}^{2\pi} \mathrm{e}^{-i n \theta_s} \mathrm{d}\theta_s$ برابر با $2\pi \delta_{n0}$ می‌باشد، به انتگرال سامرفلد‍~\ref{eq:sommerfeld} می‌رسیم.
+در رابطه‌ی فوق $\varepsilon_n$ به ضریب نیومن\LTRfootnote{Neumann} شناخته می‌شود. این ضریب به ازای $n=0$ برابر با 1 و به ازای $n>0$، برابر با 2 می‌باشد. 
+\begin{marginfigure}[-10cm]
+\begin{tikzpicture}[scale=1.15,>=Latex,
+	ang/.style={->, >={Latex[length=1.6mm]}}]
+	\draw[->] (-0.4,0)--(3.0,0) node[right]{$x$};
+	\draw[->] (0,-0.4)--(0,2.5) node[above]{$y$};
+	\coordinate (O) at (0,0);
+	\coordinate (S) at (1.5,0.65);
+	\coordinate (P) at (2.0,2.0);
+	\coordinate (Xr) at (1,0);
+	
+	\pgfmathsetmacro{\rs}{sqrt(1.5*1.5+0.65*0.65)}
+	\draw[Slate,dashed,thin] (O) circle (\rs);
+	
+	\draw[thick,NavyLink,->] (O)--(P) node[midway,above left]{$r$};
+	\draw[thick,Rust,->] (O)--(S) node[midway,above right,yshift=1mm]{$r_s$};
+	\draw[thick,Slate,dashed] (S)--(P);
+	
+	\pgfmathanglebetweenpoints{\pgfpointanchor{O}{center}}{\pgfpointanchor{P}{center}}
+	\let\opangle\pgfmathresult
+	\def\axlen{1.6}
+	\coordinate (Xploc) at ($(S)+(\opangle:\axlen)$);
+	\coordinate (Yploc) at ($(S)+(\opangle+90:\axlen)$);
+	\draw[->,Moss] (S)--(Xploc) node[right]{$x'$};
+	\draw[->,Moss] (S)--(Yploc) node[above]{$y'$};
+	
+	\pic[draw,NavyLink,ang,angle radius=5mm,angle eccentricity=1.6,
+	pic text={\footnotesize$\theta$},
+	pic text options={xshift=-0.5mm,yshift=-1.8mm}] {angle=Xr--O--P};
+	\pic[draw,Rust,ang,angle radius=10mm,angle eccentricity=1.22,
+	pic text={\footnotesize$\theta_s$}] {angle=Xr--O--S};
+	\pic[draw,Slate,ang,angle radius=6mm,angle eccentricity=1.4,
+	pic text={\footnotesize$\psi$}] {angle=O--P--S};
+	\pic[draw,Moss,ang,angle radius=6mm,angle eccentricity=1.55,
+	pic text={\footnotesize$\psi$}] {angle=Xploc--S--P};
+	
+	\coordinate (Dmid) at ($(S)!0.80!(P)$);
+	\node[Slate, inner sep=1pt] (Dlab) at ($(Dmid)+(0.564, 0.30)$) {$\Delta$};
+	\draw[Slate,->,>={Latex[length=1.6mm]},thin] (Dlab)--($(Dmid)$);
+	
+	\fill (O) circle (1.2pt);
+	\fill[Rust] (S) circle (1.8pt) node[right=3pt]{source};
+	\fill[NavyLink] (P) circle (1.8pt) node[above=3pt]{receiver};
+\end{tikzpicture}
+	\caption{\label{fig:source-off-axis}
+	چشمه‌ی جابجا شده از مبد‌‌أ مختصات.
+	}
+\end{marginfigure}
+می‌ خواهیم تابع پتانسیل $\phi_s$ را در حالتی که چشمه غیر منطبق بر مبدأ مختصات باشد، در دستگاه مختصات $x'-y'$ در شکل~\ref{fig:source-off-axis} به دست بیاوریم. فاصله‌ی گیرنده تا چشمه برابر با $\Delta$ \eqref{eq:source-off-axis} و آزیموت چشمه برابر با $\psi$ است.
+\begin{equation}\label{eq:source-off-axis}
+	\Delta = \sqrt{r^2 + r_s^2 - 2 r r_s \cos(\theta - \theta_s)}
+\end{equation}
+می‌خواهیم فاصله فوق~\ref{eq:source-off-axis} را در جواب عمومی \ref{eq:phis-generalized-solution} جایگذاری کنیم. 
+\begin{equation}\label{eq:phis-xp-yp}
+	\phi_s(r,\theta,z,t;r_s,\theta_s) = \frac{1}{\pi} \mathrm{e}^{i \omega t} \sum_{n=0}^{\infty} (-1)^n \varepsilon_n \mathrm{e}^{i 2n \psi} \int_{0}^{\infty}  \frac{l}{i\nu} J_{2n}(l\Delta) \mathrm{e}^{-i \nu \abs{z}} \mathrm{d}l
+\end{equation}
+
+فاصله‌ی $\Delta$ برابر با طول بردار تفاضل میان $\vec{r}$ و $\vec{r_s}$ می‌باشد. اگر این فاصله را به عنوان آرگومان به تابع بسل بفرستیم، حاصل آن بر اساس توابع بسل چه خواهد شد؟ نتیجه‌ی اینگونه حاصل جمع‌ها با استفاده از \textbf{قضایای جمع} به دست می‌آید. مجموعه‌ی کامل قضایای جمع توابع بِسِل در فصل 11 از کتاب \citet{Watson1922} ارائه شده است. برای $J_{2n}(l \Delta)$ می‌توان از قضیه‌ی جمعِ گِرَف استفاده کرد.
+
+\begin{ntpoint}
+\textbf{\RL{قضیه‌ی جمعِ گِرَف}}
+\small
+اگر زاویه‌ی $\psi$ را به صورت زیر تعریف کنیم:
+\begin{eqnarray*}
+	r-r_s \cos (\theta-\theta_s) = \Delta \cos \psi \\
+	r_s \cos (\theta-\theta_s) = \Delta \sin \psi
+\end{eqnarray*}
+زاویه‌ی $\psi$ در شکل~\ref{fig:source-off-axis} نشان داده شده است.
+\begin{equation}
+	\mathrm{e}^{i n \psi} J_n(l \Delta) = \sum_{m=-\infty}^{+\infty} J_m(lr) J_{n+m}(l r_s) \mathrm{e}^{i m (\theta-\theta_s)}
+	\label{eq:graf}
+\end{equation} 
+\end{ntpoint}
+با استفاده از قضیه‌ی جمع گِرَف، رابطه‌ی \ref{eq:phis-xp-yp} به صورت زیر درخواهد آمد:
+\begin{equation}
+	\phi_s(r,\theta,z,t;r_s,\theta_s) = \frac{1}{\pi} \mathrm{e}^{i \omega t} \sum_{n=0}^{\infty} (-1)^n \varepsilon_n \int_{0}^{\infty}  \frac{l}{i\nu} \sum_{m=-\infty}^{+\infty} J_m(lr) J_{2n+m}(l r_s) \mathrm{e}^{i m (\theta-\theta_s)}  \mathrm{e}^{-i \nu \abs{z}} \mathrm{d}l
+\end{equation}
+
+حال، بیایید فرض کنیم یک مجموعه چشمه‌ی نقطه‌ای، با دامنه‌ی $\phi_s \mathrm{d}\theta_s$ بر روی یک دایره با شعاع $L$ قرار گرفته باشند، تابع پتانسیل به صورت زیر است:
+\begin{equation}
+	\phi_c (r,z,t;L_s) = \int_{\theta_s=0}^{2\pi} \phi_s(r,\theta,z,t;L_s,\theta_s) \mathrm{d}\theta_s
+\end{equation}
+همانطور که پیشتر دیدیم 
+$\int_{\theta_s=0}^{2\pi}  \mathrm{e}^{i m \theta_s} \mathrm{d}\theta_s $
+برابر با 
+$2\pi \delta_{m0}$
+می‌شود. این امر، تابع پتانسیل برای یک چشمه‌ی حلقوی را به شکل زیر تبدیل می‌کند:
+\begin{equation}
+	\phi_s(r,z,t;L_s) = \frac{1}{\pi} \mathrm{e}^{i \omega t} \sum_{n=0}^{\infty} (-1)^n \varepsilon_n \int_{0}^{\infty}  \frac{l}{i\nu} J_0(lr) J_{2n}(l L_s)   \mathrm{e}^{-i \nu \abs{z}} \mathrm{d}l
+\end{equation}
+
+حالا فرض کنید آرایه‌ای از بی‌نهایت از این چشمه‌های حلقوی با فواصل منظم $L_s$ داشته باشیم (شکل~\ref{fig:annular-sources-array}) تابع پتانسیل آن برابر خواهد بود با:
+\begin{eqnarray}\label{eq:circular-sources}
+	\sum_{m=-\infty}^{+\infty} \phi_s(r,z,t;m L_s) = \frac{1}{\pi} \mathrm{e}^{i \omega t} \int_{0}^{\infty}  \frac{l}{i\nu} J_0(lr) \left( 1+ 2 \sum_{n=0}^{\infty} \sum_{m=-1}^{\infty} (-1)^n \varepsilon_n J_{2n}(l m L_s) \right) \mathrm{e}^{-i \nu \abs{z}} \mathrm{d}l
+\end{eqnarray}
+
+عبارت
+$\left( 1+ 2 \sum_{n=0}^{\infty} \sum_{m=-1}^{\infty} (-1)^n \varepsilon_n J_{2n}(l m L_s) \right)$
+برابر با شانه‌ی دیراک است
+\begin{equation}
+	2\pi \sum_{n=-\infty}^{\infty} \delta(x- 2 n \pi) = \sum_{m=-\infty}^{+\infty} \mathrm{e}^{i m x} = 1+ 2 \sum_{n=0}^{\infty} \sum_{m=-1}^{\infty} (-1)^n \varepsilon_n J_{2n}(m x)
+\end{equation}
+با جایگذاری 
+$x=l L_s$
+در 
+\ref{eq:circular-sources}
+خواهیم داشت:
+\begin{equation}\label{eq:phi-integral-form}
+	\phi_a(r, z; \omega)
+	= -i\,2\pi \int_{0}^{\infty} \frac{l}{\nu}\, J_0(lr)
+	\sum_{n=-\infty}^{\infty} \delta(l L_s - 2n\pi)\,
+	e^{\, -i\nu\abs{z}}\, \mathrm{d}k
+\end{equation}
+این انتگرال پیوسته به یک حاصل جمع گسسته تبدیل می‌شود، در نتیجه:
+\begin{marginfigure}
+	\begin{tikzpicture}[scale=0.667,>=Latex]
+		\coordinate (O) at (0,0);
+		\def\L{1.0}   % گام شعاعی چشمه‌های حلقوی
+		\draw[->] (-3.6,0)--(3.9,0) node[right]{$x$};
+		\draw[->] (0,-3.6)--(0,3.9) node[above]{$y$};
+		% آرایه‌ی چشمه‌های حلقوی
+		\foreach \n in {1,2,3} {
+			\draw[Rust,dashed,thick] (O) circle (\n*\L);
+		}
+		\coordinate (S) at (0.0,0.0);
+		\fill[NavyLink] (S) circle (2pt) node[above]{source};
+		% گیرنده
+		\coordinate (P) at (2.1,1.3);
+		\fill[NavyLink] (P) circle (2pt) node[above right=1pt]{receiver};
+		% گام شعاعی L% گام شعاعی L_s در راستای شعاعی (روی خطی که از مبدأ می‌گذرد)
+		\def\rang{40}   % زاویه‌ی راستای شعاعی نمایش
+		\draw[<->, >={Latex[length=1.8mm]}, NavyLink, thick]
+		(\rang:\L) -- (\rang:2*\L)
+		node[midway, sloped, above]{$L_s$};
+	\end{tikzpicture}
+	\caption{\label{fig:annular-sources-array}
+		آرایه‌ای از چشمه‌های حلقوی حول مبدأ مختصات، با گام شعاعی $L_s$.
+	}
+\end{marginfigure}
+\begin{equation}\label{eq:phi-discrete-sum}
+	\phi_a(r, z; \omega)
+	= -\frac{i\pi}{L} \sum_{n=0}^{\infty} \varepsilon_n\,
+	\frac{l_n}{\nu_n}\, J_0(l_n r)\, e^{\, -i\nu_n \abs{z}}
+\end{equation}
+که در آن:
+\begin{equation}\label{eq:kn-nu-definitions}
+	l_n = \frac{2n\pi}{L_s}\,; \quad
+	\nu_n = \sqrt{\frac{\omega^2}{\alpha^2} - k_n^{\,2}}\,, \quad
+	\operatorname{Im}(\nu_n) < 0.
+\end{equation}
+این روش، به روش عدد موج گسسته‌ی \citet{Bouchon1981} مشهور است.

@@ -33,6 +33,7 @@ ul,ol{padding-inline-start:22px}
 .box>:last-child{margin-bottom:0}
 .box img{max-width:100%;height:auto}
 .box img.fig{display:block;background:#fff;border-radius:4px;margin:0 auto 16px;max-height:460px;width:auto}
+video.fig{display:block;width:100%;height:auto;max-width:700px;background:#fff;border-radius:4px;margin:0 auto 16px}
 figure{margin:20px 0}figure .fig{margin-bottom:8px!important}
 figcaption,.date{color:var(--soft);font-size:15px}
 .intro{display:grid;grid-template-columns:150px 1fr;gap:0 28px;align-items:start}

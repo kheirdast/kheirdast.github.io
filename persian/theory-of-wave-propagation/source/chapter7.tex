@@ -1,0 +1,437 @@
+\chapter{
+امواج سطحی
+}
+\section{مقدمه}
+علاوه بر امواج حجمی که تا به الان با آنها آشنا شده‌ایم، امواج سطحی، یا امواجی که انتشار آنها به دلیل وجود سطح آزاد زمین بوجود می‌آید نیز وجود دارند. دامنه‌ی این امواج در اعماقی بیشتر از نزدیکی سطح زمین، ناچیز است. امواج حجمی در محیط 3 بُعدی انتشار می‌یابند و کاهندگی دامنه‌ی آن به صورت فاصله از چشمه‌ی لرزه‌زا می‌باشد، حال آنکه امواج سطحی دارای انتشار دو بُعدی هستند و کاهندگی آنها با توجه به فاصله از چشمه، کمتر از امواج حجمی است. ویژگی مهم دیگر امواج سطحی، وابستگی سرعت انتشار آنها به فرکانس است. این ویژگی را پاشندگی\LTRfootnote{dispersion} می‌نامیم. 
+
+امواج سطحی به شکلی واضح بر روی لرزه‌نگار‌های زلزله قابل مشاهده هستند و از آنها که سرعت انتشار آنها، از سرعت امواج 
+\lr{P}
+و 
+\lr{S}
+کمتر است، پس از آن امواج به ایستگاه می‌رسند. مهمترین امواج سطحی که در ادامه به بررسی آنها می‌پردازیم، امواج رایلی
+\LTRfootnote{Rayleigh}
+و لاو
+\LTRfootnote{Love}
+هستند. پیدایش این امواج به صورت یک مسئله‌ی مقدار ویژه می‌باشد که در ادامه تشریح می‌شود. همچنان که پیشتر دیدیم، در توصیف دوبُعدی معادله‌ی موج وقتی که انتشار در صفحه‌ی 
+$x-z$
+در نظر گرفته شده بود، موج 
+\lr{P-SV}
+و موج 
+\lr{SH}
+به صورت مستقل از یکدیگر منتشر می‌شدند. معادلات دیفرانسیل حاکم بر موج \lr{P-SV} به صورت 
+
+\begin{eqnarray}
+	u = \frac{\partial \phi}{\partial x} -  \frac{\partial \psi}{\partial z} \nonumber \\
+	w = \frac{\partial \phi}{\partial z} +  \frac{\partial \psi}{\partial x} 
+\end{eqnarray}
+و توابع پتانسیل
+$\phi$
+و
+$\psi$
+در معادلات انتشار موج صدق می‌کنند:
+\begin{eqnarray}
+	\nabla^2 \phi = \frac{1}{\alpha^2} \frac{\partial^2 \phi}{\partial t^2} \label{eq:wave_phi_potential}\\
+	\nabla^2 \psi = \frac{1}{\beta^2} \frac{\partial^2 \psi}{\partial t^2} \label{eq:wave_psi_potential}
+\end{eqnarray}
+
+در شرایط خاصی که در ادامه توضیح داده خواهد شد، این معادلات دیفرانسیل، موج سطحی رایلی را نتیجه خواهند داد. موج سطحی که از معادله‌ی انتشار موج \lr{SH} نتیجه می‌شود نیز، موج لاو نامیده می‌شود.
+
+امواج سطحی، امواج مسطح و هارمونیکی هستند که در جهت افقی $x$ انتشار می‌یابند و دامنه‌ی آنها به صورت تابعی از عمق تغییر می‌کند، ولی سرعت انتشار آنها در تمامی اعماق یکسان و برابر با سرعت فاز $c$ می‌باشد. چنانچه یک محیط لایه لایه داشته باشیم، می‌توان این توابع پتانسیل را برای لایه‌ی $j$اُم به صورت زیر نوشت. برای موج \lr{P-SV} به صورت
+\begin{equation}
+	\begin{bmatrix}
+		\phi_j \\
+		\psi_j
+	\end{bmatrix} = 
+	\begin{bmatrix}
+		A_j(z) \\
+		B_j(z)
+	\end{bmatrix} \exp(i\omega (t-\frac{x}{c})) = 
+	\begin{bmatrix}
+		A_j(z) \\
+		B_j(z)
+	\end{bmatrix} \exp(i (\omega t- kx))
+\end{equation}
+نوشت با این یادآوری که عدد موج $k$ برابر با $k=\frac{\omega}{c}$ می‌باشد که در آن $c$ سرعت فاز است. همچنین برای موج \lr{SH}، تابع پتانسیل موج سطحی برای لایه‌ی $j$اُم به صورت زیر خواهد بود:
+\begin{equation}
+	v_j = C_j(z) \exp(i\omega (t-\frac{x}{c})) = C_j(z) \exp(i (\omega t- kx))
+\end{equation}
+یکبار دیگر شرایط امواج سطحی مورد نظرمان را مرور کنیم: موجی مسطح، هارمونیک، که در جهت $x$ منتشر می‌شود و سرعت فاز آن در تمامی لایه‌ها یکسان است. یک شرط دیگر، تمامی شرایط لازم برای وجود چنین موجی را تکمیل می‌کند: اینکه دامنه‌ی امواج با عمق کاهش یابند
+\begin{equation}\label{eq:amp_wth_depth}
+	\lim_{z \to \infty} \begin{Bmatrix}
+		A_j(z) \\
+		B_j(z) \\
+		C_j(z) \\
+		\end{Bmatrix} = 0
+\end{equation}
+با این شرایط، به یک مسئله‌ی مقدار ویژه می‌رسیم که مقدار ویژه‌ی آن، سرعت فاز امواج سطحی خواهد بود. 
+\section{
+	موج رایلی در نیم فضای همگن
+	} 
+	چنانچه سرعت امواج 	\lr{P} و \lr{S} به ترتیب برابر با $\alpha$ و $\beta$ توابع پتانسیل زیر، انتشار امواج در جهت $+x$ را با ارضای شروطی که در بالا گفته شد، خواهند داشت:
+\begin{eqnarray}
+	\phi = A(z) \exp(i\omega (t-\frac{x}{c})) \\
+	\psi = B(z) \exp(i\omega (t-\frac{x}{c})) 
+\end{eqnarray}
+	
+چنانچه این توابع پتانسیل را داخل معادلات انتشار موج \ref{eq:wave_phi_potential} و \ref{eq:wave_psi_potential} جایگذاری بکنیم، با توجه به 
+$\nabla^2 = \frac{\partial^2}{\partial x^2} +  \frac{\partial^2}{\partial z^2}$
+توابع پتانسیل به صورت زیر در می‌آیند:
+
+\begin{eqnarray}
+	- A(z)  k^2 \exp(i(\omega t - k x)) + A''(z) \exp(i(\omega t - k x)) = - A(z) \frac{\omega^2}{\alpha^2} \exp(i(\omega t - k x)) \nonumber \\
+	A''(z) + A(z) (\frac{\omega^2}{\alpha^2} -  k^2)    = 0 \nonumber  \\
+	A''(z) + A(z) k^2 (\frac{\omega^2}{\alpha^2 k^2} - 1) = 0 \nonumber  \\ 
+	A''(z) + A(z) k^2 (\frac{c^2}{\alpha^2} - 1) = 0 \nonumber
+\end{eqnarray}
+
+معادله‌ی فوق، یک معادله‌ی درجه‌ی 2‌ی آشنا برای ماست که جواب عمومی آن به صورت زیر است:
+\begin{eqnarray}
+	A(z) = A_1 \mathrm{e}^{-ik(\frac{c^2}{\alpha^2} - 1)^{\frac{1}{2}}z} + A_2 \mathrm{e}^{+ik(\frac{c^2}{\alpha^2} - 1)^{\frac{1}{2}}z}
+\end{eqnarray}
+از آنجا که دامنه باید با عمق کاهش پیدا بکند، بر اساس \ref{eq:amp_wth_depth}، فقط مقادیر موهومی $\delta = (\frac{c^2}{\alpha^2} - 1)^{\frac{1}{2}}$ (دو مقدار ممکن است که ما موهومی منفی را انتخاب می‌کنیم، چرا؟) قابل قبول است، تنها در این صورت آرگومان تابع نمایی حقیقی می‌شود و با عمق تغییر می‌کند. از این رو می‌باید	$c<\alpha$ باشد. اما برای آنکه این دامنه با افزایش عمق، کاهش یابنده باشد، باید  $A_2=0$ باشد. از این رو تغییرات 	$A(z)$ به صورت زیر به دست می‌آید. 
+	\begin{equation}
+		A(z) = A_1 \mathrm{e}^{-ik \delta z}
+	\end{equation}
+	و به طور مشابه برای تابع پتانسیل $\psi$ داریم:
+	\begin{equation}
+		B(z) = B_1 \mathrm{e}^{-ik \gamma z}
+	\end{equation}
+با مقدار $\gamma = (\frac{c^2}{\beta^2} - 1)^{\frac{1}{2}}$ و انتخاب موهومی منفی برای آن. همچنین یک محدودیت بیشتر هم وجود دارد که باید $c<\beta$ باشد. با این فرضیات و مقادیر، توابع پتانسیل به صورت
+	\begin{eqnarray}
+		\phi = A_1 \exp(i(\omega t - k x - k \delta z)) \\
+		\psi = B_1 \exp(i(\omega t - k x - k \gamma z))
+	\end{eqnarray}
+	در می‌آیند. گام بعدی، اعمال شرط مرزی سطح آزاد، یا $\sigma_{zx}=0$ و $\sigma_{zz}=0$ در آن‌هاست.
+	با یادآوری
+\begin{flalign}
+	\sigma_{zz}
+	= \lambda\,\vec{\nabla}\!\cdot\!\vec{u} + 2\mu\frac{\partial u_z}{\partial z}
+	= \frac{\lambda}{\alpha^2}\frac{\partial^2\Phi}{\partial t^2}
+	+ 2\mu\!\left(\frac{\partial^2\Phi}{\partial z^2}
+	+ \frac{\partial^2\Psi}{\partial x\,\partial z}\right) &&
+\end{flalign}
+
+\begin{flalign}
+	\sigma_{zx}
+	= \mu\!\left(\frac{\partial u_z}{\partial x} + \frac{\partial u_x}{\partial z}\right)
+	= \mu\!\left(2\frac{\partial^2\Phi}{\partial x\,\partial z}
+	+ \frac{\partial^2\Psi}{\partial x^2}
+	- \frac{\partial^2\Psi}{\partial z^2}\right) &&
+\end{flalign}
+	
+	نتیجه می‌گیریم:
+	\begin{eqnarray}
+		-\frac{\lambda}{\alpha^2} \omega^2 A_1 + 2 \mu (A_1 (-ik \delta)^2 + B_1 (-ik) (-ik\gamma)) \nonumber \\
+		-\frac{\omega^2}{\alpha^2} A_1 \lambda + 2\mu (-k^2 \delta^2 A_1 - k^2 \gamma B_1) = 0 \nonumber \\
+		-\frac{\omega^2}{\alpha^2} A_1 \frac{\lambda}{\mu} + 2 (-k^2 \delta^2 A_1 - k^2 \gamma B_1) = 0
+	\end{eqnarray}
+	
+	و 
+	\begin{eqnarray}
+		\mu(2 (-ik)(-ik\delta)A_1 + (-ik)^2 B_1 - (-ik\gamma)^2 B_1) =0  \nonumber \\
+		\mu(-2 k^2 \delta A_1 +(-k^2 +k^2\gamma^2)B_1) =0 
+	\end{eqnarray}
+	پس به دستگاه معادلات زیر برای تعیین مقادیر ویژه‌ی مسئله می‌رسیم:
+	\begin{eqnarray}
+		-\frac{\omega^2}{\alpha^2} A_1 \frac{\lambda}{\mu} + 2 (-k^2 \delta^2 A_1 - k^2 \gamma B_1) = 0  \nonumber \\
+		\mu(-2 k^2 \delta A_1 +(-k^2 +k^2\gamma^2)B_1) =0  \nonumber 
+	\end{eqnarray}
+	معادلات فوق را بر $-k^2$ تقسیم کرده و از رابطه‌ی $\frac{\lambda}{\mu}=\frac{(\alpha^2-2\beta^2)}{\beta^2}$ استفاده می‌کنیم، در نتیجه:
+	
+	\begin{eqnarray}
+		\frac{-\omega^2}{\alpha^2} (\frac{\alpha^2-2\beta^2}{\beta^2}\frac{1}{k^2}A_1 + 2 (-\delta^2 A_1-\gamma B_1)) \nonumber
+	\end{eqnarray}
+	با توجه به 	$k=\frac{\omega}{c}$ داریم:
+	
+	\begin{eqnarray}
+		(\frac{c^2}{\alpha^2} \frac{\alpha^2-2\beta^2}{\beta^2} + 2\delta^2)A_1 + 2 \gamma B_1 = 0
+	\end{eqnarray}
+	همچنین 
+	\begin{equation}
+		-2\delta A_1 + (-1 + \gamma^2) B_1 = -2\delta A_1 + (-2 + \frac{c^2}{\beta^2} ) B_1 = 0
+	\end{equation}
+	در نهایت به دستگاه معادلات زیر می‌رسیم:
+	\begin{eqnarray}
+		(\frac{c^2}{\beta^2}-2)A_1 + 2\gamma B_1 = 0  \label{eq:sig_zz_surf} \\
+		-2 \delta A_1 + (\frac{c^2}{\beta^2}-2) B_1 = 0 \label{eq:sig_zx_surf}
+	\end{eqnarray}
+	این سیستم جواب نابدیهی دارد (جواب بدیهی یعنی $A_1=0$	و $B_1 =0$). این جواب با در نظر گرفتن دترمینان صفر برای معادله‌ی فوق به دست می‌آید:
+	\begin{equation}
+		(\frac{c^2}{\beta^2}-2)^2 + 4\delta \gamma = 0
+	\end{equation}
+	در محدوده‌ی 	$0<c<\beta$ داریم:
+	\begin{equation}
+		(\frac{c^2}{\beta^2}-2)^2 = 4(1-\frac{c^2}{\beta^2})^{\frac{1}{2}}(1-\frac{c^2}{\alpha^2})^{\frac{1}{2}}
+	\end{equation}
+	اگر این معادله را به توان 2 برسانیم خواهیم داشت:
+	\begin{equation}\label{eq:rayleigh_poly}
+		\frac{c^2}{\beta^2}[\frac{c^6}{\beta^6}-8\frac{c^4}{\beta^4}+(24-16\frac{\beta^2}{\alpha^2})\frac{c^2}{\beta^2}-16(1-\frac{\beta^2}{\alpha^2})]=0
+	\end{equation}
+	
+	سرعت فاز $c=0$ جواب بدیهی است و مورد علاقه‌ی ما نیست. جواب داخل قلاب را باید بررسی بکنیم. مقدار جمله‌ی داخل قلاب در $c=0$ منفی و در $c=\beta$ مثبت است. بنابراین لااقل یک جواب در محدوده‌ی $0<c<\beta$ وجود دارد. چنانچه 	$\lambda=\mu$ باشد (یا $\alpha=\beta \sqrt{3}$) مقدار 	$c=0.92\beta$ به دست می‌آید که اندکی کمتر از سرعت موج $S$ است (شکل \ref{fig:rayleigh}).
+
+\begin{figure}[htb]
+	\centering
+	\begin{LTR}
+		\input{figures/fig_rayleigh.tikz}
+	\end{LTR}
+	\caption{براکت معادله‌ی \ref{eq:rayleigh_poly} بر حسب $c/\beta$، برای حالت
+		$\lambda=\mu$. این تابع در بازه‌ی $0<c<\beta$ تنها یک بار تغییر علامت
+		می‌دهد و ریشه‌ی آن $c=0.9194\,\beta$ است.}
+	\label{fig:rayleigh}
+\end{figure}
+
+	
+\subsection{حرکت ذره در موج رایلی}
+با داشتن توابع پتانسیل $\Phi$ و $\Psi$ میتوان حرکت ذرات را به دست آورده و جهت حرکت آن‌ها را نیز محاسبه کرد. با توجه به اینکه
+
+\begin{eqnarray}
+	\Phi = A_1 \exp[i(\omega t - kx -k \delta z)] \nonumber \\
+	\Psi = B_1 \exp[i(\omega t - kx -k \gamma z)] \nonumber \\
+\end{eqnarray}
+
+تغییرمکان در راستای $x$ و $z$ را به صورت زیر به دست می‌آوریم:
+
+\begin{equation}
+	u = A_1 (-i k) \exp [ i (\omega t - k x - k \delta z )] - B_1 (-i k \gamma) \exp [ i (\omega t - k x - k \gamma z )] = (\mathrm{e}^{-ik\delta z}\times(-i k A_1)+i B_1 k \gamma \mathrm{e}^{-ik \gamma z}) \exp [ i (\omega t - k x)]
+\end{equation}
+	از رابطه‌ی \ref{eq:sig_zz_surf} داریم:
+\begin{equation}
+\gamma B_1 = -\frac{1}{2} \left( \frac{c^2}{\beta^2} - 2 \right) A_1 
+\end{equation}
+	در نتیجه برای $u$ خواهیم داشت:
+\begin{equation}
+	u = -i k A_1 \underbrace{\left( \mathrm{e}^{-ik \delta z } + \left(\frac{c^2}{2\beta^2} - 1 \right) \mathrm{e}^{-ik \gamma z } \right)}_{a(z)} \exp [ i (\omega t - k x)]
+\end{equation}
+	تغییرات تغییر شکل $u$ به امتداد $z$ وابسته به جمله‌ای که داخل پرانتز قرار دارد 	$\left( \mathrm{e}^{-ik \delta z } + \left(\frac{c^2}{2\beta^2} - 1 \right)\mathrm{e}^{-ik \gamma z } \right)$ می‌باشد که آن را $a(z)$ می‌نامیم. به شکل مشابه برای تغییر شکل در راستای $z$ می‌توان نوشت:
+\begin{equation}
+w = -ik\delta A_1 \mathrm{e}^{-ik\delta z}  \exp [ i (\omega t - k x)] + 
+		B_1(-ik)  \mathrm{e}^{-ik\gamma z} \exp [ i (\omega t - k x)]
+\end{equation}
+از رابطه‌ی \ref{eq:sig_zx_surf} می‌توان مقدار
+ $B_1 = \dfrac{\delta A_1}{\frac{c^2}{2 \beta^2} -1}$ را جایگذاری کرد:
+\begin{eqnarray}
+	w = -i k \delta A_1 \mathrm{e}^{-i k \delta z} \exp [ i (\omega t - k x)] - i k \frac{\delta A_1}{\frac{c^2}{2 \beta^2} -1} \mathrm{e}^{-i k \gamma z} \exp[ i (\omega t - k x)] \nonumber \\
+	= -ik\delta A_1 \left(\mathrm{e}^{-ik\delta z} + \frac{\mathrm{e}^{-ik\gamma z}}{\frac{c^2}{2 \beta^2} -1}\right) \exp [ i (\omega t - k x)]
+\end{eqnarray}
+	همانند قبل، تغییرات تغییر شکل $w$ به امتداد $z$ وابسته به جمله‌ای که داخل پرانتز قرار دارد $ \left(\mathrm{e}^{-ik\delta z} + \frac{\mathrm{e}^{-ik\gamma z}}{\frac{c^2}{2 \beta^2} -1}\right)$ می‌باشد که آن را $b(z)$ می‌نامیم. جهت حرکت ذره را می‌توان از روی بخش حقیقی $u$ و $w$ به دست آورد:
+	\begin{equation}
+		\operatorname{Re}(u) = k A_1 a(z) \sin(\omega t - k x)
+	\end{equation}
+	برای قسمت حقیقی تغییر شکل $w$ توجه کنید که $\delta$ مقدار موهومی (چرا؟) دارد از این رو بخش حقیقی آن برابر است با:
+	\begin{equation}
+		\operatorname{Re}(w) = -\abs{\delta} k A_1 b(z) \cos(\omega t - k x)
+	\end{equation}
+	در سطح $z=0$، $a(0)>0$ و $b(0)<0$. این تابع نشان‌دهنده مکان یک بیضی است که در جهت خلاف جهت عقربه‌های ساعت میچرخد. به این نوع حرکت ذره، حرکت 	\text{\lr{Retrograde}} گفته می‌شود.
+
+\subsection{امواج لاو}
+امواج لاو\LTRfootnote{Love} از اندرکنش موج \lr{SH} با سطح زمین به دست می‌آید. در این بخش، در ابتدا وضعیتی که در آن در حالت کلی، لایه‌های دلبخواهی وجود دارد را در نظر می‌گیریم و سپس روابط پاشش $c=c(\omega)$ و یا $k=k(\omega)$ را به دست می‌آوریم. در لایه‌ی $j$اُم، تابع پتانسیل موج سطحی لاو برابر است با:
+
+\begin{equation}
+	v_j = D_j \exp[i(\omega t - k x + k \gamma_j (z-z_j))] + E_j \exp[i(\omega t - k x - k \gamma_j (z-z_j))]
+\end{equation}
+	
+	که در آن $D_j$	و $E_j$ ثابت هستند و $\gamma_j = \left( \frac{c^2}{\beta_j^2} - 1\right)^{\frac{1}{2}}$ در نظر گرفته می‌شود. که در آن $\gamma_j$ یک عدد موهومی مثبت یا منفی است (چرا؟). در آخرین لایه که یک نیم فضاست (لایه‌ی $n$-اُم) طبق \ref{eq:amp_wth_depth}، $\gamma_n$ منفی موهومی است، $c<\beta_n$ است و $D_n=0$ می‌باشد. 
+	
+	شرط مرزی در حد فاصل لایه‌ها در سطوح $z=z_1, z_2, \dots, z_n$ به صورت پیوستگی تنش برشی $\mu \frac{\partial v}{\partial z}$ و پیوستگی تغییرشکل 	$v$ است. در سطح زمین یا $z=z_1=0$ شرط تنش برشی صفر یا $\frac{\partial v_1}{\partial z} = 0$ نتیجه می‌دهد:
+	
+\begin{equation}
+		\frac{\partial v_1}{\partial z} = D_1 k \gamma_1 \exp[i(\omega t - k x + k \gamma_1 (z-z_1))] - E_1 k \gamma_1 \exp[i(\omega t - k x - k \gamma_1 (z-z_1))] \quad \text{at z=0} \quad D_1 - E_1 = 0 \Longrightarrow D_1=E_1
+\end{equation}
+	در حد فاصل‌های پایین‌تر، $z=z_j \quad (j\ge2)$ شرط مرزی برابر با پیوستگی تغییر شکلی و پیوستگی تنشی است، به عبارت دیگر	$v_j = v_{j-1}$ و $\mu_j \frac{\partial v_j}{\partial z} = \mu_{j-1} \frac{\partial v_{j-1}}{\partial z}$ با توجه به این دو شرط، رابطه میان $D_j$ و $E_j$ با $D_{j-1}$ و 	$E_{j-1}$ به صورت زیر به دست می‌آید
+	\begin{eqnarray}
+		D_j + E_j = D_{j-1} \mathrm{e}^{i k \gamma_{j-1} d_{j-1}} + E_{j-1} \mathrm{e}^{-i k \gamma_{j-1} d_{j-1}} \nonumber \\
+		D_j - E_j = \frac{\mu_{j-1}\gamma_{j-1}}{\mu_{j}\gamma_{j}} \left\{D_{j-1} \mathrm{e}^{i k \gamma_{j-1} d_{j-1}} - E_{j-1} \mathrm{e}^{-i k \gamma_{j-1} d_{j-1}} \right\} \nonumber
+	\end{eqnarray}
+	می‌توان رابطه‌ی فوق را در قالب یک ماتریس به شکل زیر نوشت:
+	\begin{equation}
+		\begin{bmatrix}
+			D_j \\ E_j
+		\end{bmatrix} = 
+		\frac{1}{2} \mathrm{e}^{i k \gamma_{j-1} d_{j-1}} \begin{bmatrix}
+			1+\eta_j & (1-\eta_j) \mathrm{e}^{-2i k \gamma_{j-1} d_{j-1}} \\
+			1-\eta_j & (1+\eta_j) \mathrm{e}^{-2i k \gamma_{j-1} d_{j-1}}
+		\end{bmatrix}
+		\begin{bmatrix}
+			D_{j-1} \\ E_{j-1}
+		\end{bmatrix}
+	\end{equation}
+	که در آن $\eta_j = \frac{\mu_{j-1} \gamma_{j-1}}{\mu_{j} \gamma_{j}}$ بوده و 
+	\begin{equation}
+		m_j = 		\frac{1}{2} \mathrm{e}^{i k \gamma_{j-1} d_{j-1}} \begin{bmatrix}
+			1+\eta_j & (1-\eta_j) \mathrm{e}^{-2i k \gamma_{j-1} d_{j-1}} \\
+			1-\eta_j & (1+\eta_j) \mathrm{e}^{-2i k \gamma_{j-1} d_{j-1}}
+		\end{bmatrix}
+	\end{equation}
+	معرف ماتریس لایه‌ی $j$-اُم می‌باشد. با اعمال پشت سر هم ماتریس‌های $m_i$ خواهیم داشت:
+	
+	\begin{equation}
+		\begin{bmatrix}
+			D_n \\ E_n
+		\end{bmatrix} = 
+		m_n \cdot m_{n-1} \cdots m_3 \cdot m_2 
+		\begin{bmatrix}
+			D_1 \\ E_1
+		\end{bmatrix} = M \begin{bmatrix}
+		D_1 \\ E_1
+		\end{bmatrix} = 
+		\begin{bmatrix}
+			M_{11} & M_{12} \\
+			M_{21} & M_{22}
+		\end{bmatrix}
+			\begin{bmatrix}
+				D_1 \\ E_1
+			\end{bmatrix}
+	\end{equation}
+	که در آن ماتریس $M$ حاصلضرب ماتریس لایه‌های مختلف است. همانطور که بالاتر دیدیم، چون 	$D_n = 0$ و $E_1 = D_1$ معادلات پاشش یا توابعی که $c$ و $k$ را به صورت تابعی از 	$\omega$ معرفی می‌کنند را می‌توان از معادله‌ی
+	\begin{equation} \label{eq:dispersion_eq}
+		M_{11} + M_{12} = 0
+	\end{equation}
+	به دست آورد. مثلا می‌توان صفرهای معادله‌ی بالا را به صورت عددی تعیین کرد یا مقدار $0<c<\beta_n$  انتخاب کرد. حالت خاص دو لایه را در ادامه در نظر بگیرید:
+	\subsection{حالت خاص دو لایه}
+	در حالت خاص دو لایه، یا هنگامیکه یک لایه بر روی یک محیط نیم‌بی‌نهایت قرار گرفته است، رابطه‌ی پاشش \ref{eq:dispersion_eq} را می‌توان به صورت زیر نوشت:
+	\begin{equation}\label{eq:disperssion_2layers}
+		\mathrm{e}^{-2i k \gamma_1 d_1} = \frac{\eta_2+1}{\eta_2-1} = \frac{\mu_1\gamma_1 +\mu_2\gamma_2 }{\mu_1\gamma_1 -\mu_2\gamma_2 }
+	\end{equation}
+	که در آن 
+	$\gamma_{1,2} = (\frac{c^2}{\beta_{1,2}^2} - 1)^{\frac{1}{2}}$
+	بوده و 	$\gamma_2$ عدد موهومی منفی است و $c<\beta_2$ می‌باشد. اگر $\beta_1>\beta_2$ آنگاه 	$\gamma_1$ نیز عددی موهومی و منفی است. آنگاه سمت راست \ref{eq:disperssion_2layers} حقیقی و بزرگتر از 1 می‌شود. سمت چپ حقیقی ولی کوچکتر از یک است، در نتیجه هیچ جوابی برای $c$ که \ref{eq:disperssion_2layers} را ارضا کند وجود ندارد. بنابراین برای پاشش امواج سطحی باید سرعت موج برشی در نیم‌فضا بیشتر از سرعت موج برشی در لایه‌ی اول باشد، یعنی	$\beta_2>\beta_1$. به دلیل مشابه بودن با حالت $\beta_1>\beta_2$ سرعت موج سطحی $c$ نمی‌تواند بین 0 و 	$\beta_1$ باشد و باید بین 	$\beta_1$ و $\beta_2$ قرار بگیرد. در این حالت 	$\gamma_1$ مثبت و موهومی است و هر دو سمت معادله‌ی  \ref{eq:disperssion_2layers} مختلط هستند و قدر مطلق هر دو سمت برابر با 1 می‌باشد. در این صورت برابر بودن فاز دو سمت معادله‌ی  \ref{eq:disperssion_2layers} رابطه‌ی پاشش موج لاو را نتیجه می‌دهد.
+	
+	\begin{equation}
+		-2 k \gamma_1 d_1 = -2 \arctan \frac{\mu_2 \abs{\gamma_2}}{\mu_1 \gamma_1}
+	\end{equation}
+	با جایگذاری $\omega=kc$ رابطه‌ی فوق به شکل
+	\begin{equation}\label{eq:disperssin_2layer2}
+	\frac{\mu_2 (c^{-2} - \beta^{-2}_2)^{\frac{1}{2}}}{\mu_1 (\beta^{-2}_1 - c^{-2})^{\frac{1}{2}}} = \tan \left[ \omega d_1 (\beta_1^{-2} - c^{-2})^{\frac{1}{2}} \right]
+	\end{equation}
+	حل این معادله رابطه‌ی $c(\omega)$ را به دست خواهد داد. باید یک $\omega$ انتخاب کرد، سپس به ازای آن مقادیر $c$ را به دست آورد. برای بحث در مورد تعداد جواب‌های $c$ متغیر کمکی $x(c)$ را به شکل زیر تعریف می‌کنیم.
+	\begin{eqnarray}
+		x(c) = \omega d_1 (\beta_1^{-2}- c^{-2})^{\frac{1}{2}} \nonumber \\
+		c(x) = \frac{\omega d_1}{\left(\frac{\omega^2 d_1^2}{\beta_1^2} - x^2\right)^{\frac{1}{2}}} \nonumber
+	\end{eqnarray} 
+	سمت چپ رابطه‌ی \ref{eq:disperssin_2layer2} را می‌توان به صورت تابعی از $x$ نوشت:
+	\begin{equation}
+		\frac{\mu_2 (c^{-2} - \beta^{-2}_2)^{\frac{1}{2}}}{\mu_1 (\beta^{-2}_1 - c^{-2})^{\frac{1}{2}}} = \frac{\mu_2}{\mu_1 x} \left[\omega^2 d_1^2 (\beta_1^{-2}-\beta_2^{-2})-x^2\right]^{\frac{1}{2}} = f(x,\omega)
+	\end{equation}
+	در نتیجه رابطه‌ی \ref{eq:disperssin_2layer2} به صورت 
+	\begin{equation*}
+		f(x,\omega) = \tan x
+	\end{equation*}
+	در می‌آید.
+	مقدار تابع 	$f(x,\omega)$ در بازه‌ی بین 	$x=0$ و ریشه‌ی آن (جایی که مقدار آن برابر صفر می‌شود) در $x_0 = \omega d_1 (\beta_1^{-2}- \beta_2^{-2})^{\frac{1}{2}}$ حقیقی است. با افزایش $\omega$ ریشه‌ها بیشتر به سمت راست حرکت می‌کنند و برخوردهای بیشتری را با تابع $\tan(x)$ می‌سازند (شکل \ref{fig:love_modes}). با بدست آوردن $x_i$ می‌توان سرعت پاشش مربوط به مود $i$ را نیز به دست آورد:
+	\begin{equation}\label{eq:phase_velocity}
+		c_i(\omega) = \frac{\omega d_1}{\left(\frac{\omega^2 d_1^2}{\beta_1^2}-x_i^2(\omega)\right)^{\frac{1}{2}}}
+	\end{equation}
+
+\begin{figure*}[htb]
+	\centering
+	\begin{LTR}
+		\input{figures/fig_love_modes.tikz}
+	\end{LTR}
+	\caption{
+		نمایش گرافیکی معادله‌ی پاشش $f(x,\omega)=\tan x$. هر برخورد $x_i$
+		متناظر با یک مود موج لاو است و $x_0$ ریشه‌ی $f(x,\omega)$ می‌باشد. با
+		افزایش $\omega$ مقدار $x_0$ به سمت راست جابه‌جا می‌شود و تعداد مودها
+		افزایش می‌یابد. برگرفته از شکل $4.6$ مرجع \citep{muller2007}.}
+	\label{fig:love_modes}
+\end{figure*}
+توجه کنید برای آنکه منحنی $f(x,\omega)$ با تکرار $i$اُم نمودارهای $\tan x$  برخورد کنند، می‌بایست $x_0 \ge (i-1)\pi$ باشد. توجه کنید، چنانکه در شکل \ref{fig:love_modes} نشان داده شده است $x_0 \ge (2-1)\pi$ می‌باشد و بنابراین دو مود موج سطحی لاو در فرکانس مربوط به این نمودار تشکیل می‌شوند. با استفاده از این نمودار می‌توان فهمید که هر مود انتشار موج سطحی لاو از چه فرکانسی به بعد وجود خواهد داشت. با حل معادله‌ی $(i-1)\pi = 2 \pi \nu_i d_1 (\beta_1^{-2}-c^{-2})^{\frac{1}{2}}$، این فرکانس که فرکانس کات‌آفِ مود $i$اُم نامیده می‌شود، از رابطه‌ی زیر به دست می‌آید:
+\begin{equation}\label{eq:cutoff_freq}
+	\nu_i = \frac{\omega_i}{2\pi}=\frac{i-1}{2 d_1 (\beta_1^{-2}-\beta_2^{-2})^{\frac{1}{2}}}
+\end{equation}
+
+سرعت انتشار موج لاو، در این فرکانسِ کات‌آف از جایگذاری $x_i = (i-1)\pi$
+و فرکانس \ref{eq:cutoff_freq} در رابطه‌ی \ref{eq:phase_velocity} بدست می‌آید:
+
+\begin{equation}\label{eq:c_low}
+	c_i(\omega_i) = \beta_2
+\end{equation}
+
+با $\omega \to \infty$، $x_i \to (i-1/2)\pi$، در نتیجه $\tan(x)$ به سمت بی‌نهایت $\infty$ میل می‌کند، در نتیجه
+\begin{equation}\label{eq:c_high}
+	\lim_{\omega \to \infty} c_i (\omega) = \beta_1
+\end{equation} 
+در یک مود خاص در حالت دولایه، حد فرکانس بالائی وجود ندارد و سرعت‌های موج در لایه‌ی بالائی و نیم‌فضا، دو حد بالا و پائین سرعت فاز می‌باشند. 
+
+شکل \ref{fig:love_disp} منحنی‌های پاشش را برای سه مود اول یک مدل
+پوسته--گوشته نشان می‌دهد؛ در این شکل علاوه بر سرعت فاز $c_i$، سرعت گروه
+$U_i = \mathrm{d}\omega/\mathrm{d}k$ هر مود نیز رسم شده است.
+
+\begin{figure}[htb]
+	\centering
+	\begin{LTR}
+		\input{figures/fig_love_dispersion.tikz}
+	\end{LTR}
+	\caption{منحنی‌های پاشش سه مود اول موج لاو برای یک مدل پوسته--گوشته با
+		$\beta_1 = 3.5$، $\beta_2 = 4.5\ \mathrm{km/s}$، $\rho_1 = 2.8$،
+		$\rho_2 = 3.3\ \mathrm{g/cm^3}$ و $d_1 = 30\ \mathrm{km}$. $c_i$ سرعت
+		فاز و $U_i = \mathrm{d}\omega/\mathrm{d}k$ سرعت گروه مود $i$ است؛ مود
+		$1$ مود بنیادی است. هر مود بالاتر، از فرکانس کات‌آف خود با
+		$c=\beta_2$ آغاز می‌شود و همه‌ی مودها در فرکانس‌های بالا به $\beta_1$
+		میل می‌کنند. برگرفته از شکل $4.7$ مرجع \citep{muller2007}.}
+	\label{fig:love_disp}
+\end{figure}
+
+\subsection{صفحات گرهی}
+در گام آخر، به بررسی صفحات گرهی\LTRfootnote{Nodal Planes} در امواج لاو می‌پردازیم. صفحات گرهی، سطوحی هستند که جابجائی آنها صفر است. چنانچه در تابع پتانسیل موج \LR{SH} روابط $\gamma_j = \left( \frac{c^2}{\beta_j^2} - 1\right)^{\frac{1}{2}}$ و $E_1 = D_1$ را جایگذاری بکنیم، به دو تابع پتانسیل زیر می‌رسیم:
+
+
+\begin{eqnarray}
+	v_1 = 2E_1 \cos(k \gamma_1 z) \exp(i(\omega t - kx)) \nonumber \\
+	v_2 = E_2 \exp(i k \gamma_2 (z-d_1)) \exp [i(\omega t-k x)] \nonumber
+\end{eqnarray}
+که در آن $v_1$ و $v_2$ به ترتیب برای لایه مافوق نیم‌فضا، و نیم‌فضا می‌باشند. این روابط برای هر یک از مودها نیز برقرار هستند . رابطه‌ی پاشش \ref{eq:phase_velocity} برای سرعت انتشار در یک مود بخصوص باید به کار گرفته شود. بین $E_1$ و $E_2$ رابطه‌ی $E_2=2E_1 \cos(k \gamma_1 d_1)$ که در آن می‌توان $E_1$ را به مقدار دلخواه انتخاب کرد، برقرار است. روابط فوق بدین معنا هستند که بیشترین دامنه‌ی حرکت در سطح زمین و در $z=0$ رخ می‌دهند. صفحات گرهی در لایه‌ی روی نیم فضا تشکیل می‌شوند، اما در نیم فضا امکان به وجود آمدن ندارند. محل وقوع صفحات گرهی با استفاده از مقادیر صفر تابع کسینوس به دست می‌آیند:
+\begin{equation}
+	k \gamma_1 z = \omega (\beta_1^{-2} - c_i^{-2})^{\frac{1}{2}} z = (2n-1)\frac{\pi}{2} \quad (n=1,2,\dots,N_i)  
+\end{equation}
+
+که $N_i$ ترتیب آنها بوده و با شرط $z \leq d_1$ تعیین می‌شود. در پایین‌ترین فرکانسی که در یک مود بخصوص وجود دارد، با استفاده از \ref{eq:cutoff_freq} از \ref{eq:c_low} خواهیم داشت:
+\begin{equation}\label{eq:arg_equality}
+	(i-1)\pi \frac{z}{d_1} = (2n-1)\frac{\pi}{2}
+\end{equation}
+که برای $\omega = \omega_i$ در رابطه‌ی \ref{eq:cutoff_freq} نتیجه می‌دهد:
+\begin{equation}
+	z=\frac{2n-1}{2(i-1)} d_1 \quad n=1,2,\dots,N_i = i-1
+\end{equation}
+
+در نتیجه $i-1$ صفحه‌ی گرهی وجود دارد که فاصله‌ی میان آنها از رابطه‌ی 
+\begin{equation*}
+	\Delta z = \frac{d_1}{i-1} \quad (i=3,4,\dots)
+\end{equation*}
+به دست می‌آید. مود اول $i=1$ هیچ صفحه‌ی گرهی ندارد، نه برای فرکانس صفر $\omega=\omega_1=0$ نه برای فرکانس‌های بالاتر $\omega>0$.
+حد دیگر در محور مقیاس زمانی است که $\omega=\infty$ باشد. با توجه به خصوصیات $c_i(\omega)$ در $\omega \to \infty$  (با توجه \ref{eq:c_high}) خواهیم داشت:
+\begin{equation*}
+	\lim_{\omega \to \infty} \omega(\beta_1^{-2}-c_i^{-2})^{\frac{1}{2}} = \lim_{\omega \to \infty} \frac{x_i(\omega)}{d_1} = \left(i-\frac{1}{2}\right) \frac{\pi}{d_1}
+\end{equation*}
+
+رابطه‌ی \ref{eq:arg_equality} نتیجه می‌دهد که به ازای تمامی 
+$z\leq d_1$
+باید در رابطه‌ی زیر صدق کنند:
+\begin{equation}
+	\left(i-\frac{1}{2}\right)\pi\frac{z}{d_1} = (2n-1) \frac{\pi}{2}
+\end{equation}
+که مقادیر $z$ آن به صورت زیر به دست می‌آیند:
+\begin{equation}
+	z = \frac{2n-1}{2i-1}d_1 \quad n=1,2,\dots,N_i=i
+\end{equation}
+در نتیجه در $\omega=\infty$، $i$ صفحه‌ی گرهی با فاصله‌ی 
+\begin{equation}
+	\Delta z=\frac{d_1}{i-\frac{1}{2}} \quad (i=2,3,\dots)
+\end{equation}
+
+شکل \ref{fig:love_nodal} دامنه‌ی جابه‌جایی را بر حسب عمق، برای سه مود
+اول همان مدل پوسته--گوشته و در سه دوره‌ی تناوب مختلف نشان می‌دهد.
+
+\begin{figure}[htb]
+	\centering
+	\begin{LTR}
+		\input{figures/fig_love_nodal.tikz}
+	\end{LTR}
+	\caption{جابه‌جایی $v(z)$ سه مود اول موج لاو برای همان مدل شکل
+		\ref{fig:love_disp}، بهنجار شده به مقدار واحد در سطح آزاد، در
+		دوره‌های تناوب $50$ ثانیه (مود $1$)، $8$ ثانیه (مود $2$) و $2.4$
+		ثانیه (مود $3$). در این دوره‌ها مود $i$ دارای $i-1$ صفحه‌ی گرهی است
+		که همگی درون لایه قرار دارند؛ زیر $z=d_1$ دامنه به صورت یکنوا کاهش
+		می‌یابد. برگرفته از شکل $4.8$ مرجع \citep{muller2007}.}
+	\label{fig:love_nodal}
+\end{figure}

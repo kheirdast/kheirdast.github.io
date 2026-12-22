@@ -1,0 +1,58 @@
+% ---------------------------------------------------------------
+%  Minimal English driver used to compile-test chapter3_en.tex.
+%  It reproduces the pieces that `neveshtuft` provides on the
+%  Persian side: tufte-style book class, margin figures, the
+%  `ntpoint` box, the colour palette and the \abs macro.
+%  Replace it with your own English preamble if you have one.
+% ---------------------------------------------------------------
+\documentclass[nobib]{tufte-book}
+
+\usepackage{amsmath,amssymb}
+\usepackage{mathtools}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\tcbuselibrary{breakable}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,angles,quotes,calc,positioning}
+\usepackage{natbib}
+
+% ---- colour palette (same names as in the TikZ figures) --------
+\definecolor{NavyLink}{HTML}{1F4E79}
+\definecolor{Rust}{HTML}{B7410E}
+\definecolor{Slate}{HTML}{5A6875}
+\definecolor{Moss}{HTML}{4F7942}
+
+% ---- \abs -----------------------------------------------------
+\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+
+% ---- the `ntpoint` box ---------------------------------------
+\newtcolorbox{ntpoint}{
+  colback=Slate!5, colframe=Slate!60!black,
+  boxrule=0.4pt, arc=1pt, left=4pt, right=4pt, top=4pt, bottom=4pt,
+  breakable}
+
+\title{Discrete Evaluation of the Sommerfeld Integral}
+
+\begin{document}
+
+% ---- title block: title, then "by ..." underneath -------------
+\begin{fullwidth}
+  \sffamily
+  \vspace*{4\baselineskip}
+  {\fontsize{22}{26}\selectfont\bfseries\plaintitle\par}
+  \vspace{1.2\baselineskip}
+  {\fontsize{12}{14}\selectfont by Navid Kheirdast\par}
+\end{fullwidth}
+\thispagestyle{empty}
+\clearpage
+
+% ---- running heads: book title only, no author name -----------
+\fancyhf{}
+\fancyhead[LE]{\thepage\quad\smallcaps{\newlinetospace{\plaintitle}}}
+\fancyhead[RO]{\smallcaps{\newlinetospace{\plaintitle}}\quad\thepage}
+
+\setcounter{page}{1}
+\include{chapter3_en}
+\bibliographystyle{plainnat}
+\bibliography{refs}
+\end{document}

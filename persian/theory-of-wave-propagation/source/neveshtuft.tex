@@ -1,0 +1,91 @@
+%\PassOptionsToPackage{gray}{xcolor} 
+\documentclass[a4paper,notoc,numbers]{neveshtuft}
+
+\usepackage{amsmath}
+\usepackage{tikz}
+\usepackage{upgreek}
+\usepackage{cancel}
+\usepackage{mathtools}
+\usepackage[disable]{todonotes} 
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand*\circled[1]{\tikz[baseline=(char.base)]{\node[shape=circle,draw,inner sep=2pt] (char) {#1};}}
+\newcommand{\wavepath}[1]{\begin{tikzpicture}[baseline=-0.6ex, line cap=round,
+		>={Stealth[length=1.6mm, width=1.3mm]}, scale=0.16]#1\end{tikzpicture}}
+%\setdigitfont[Scale=0.90]{PGaramond}
+\usetikzlibrary{arrows.meta,patterns,decorations.pathreplacing,positioning,calc}
+\usetikzlibrary{decorations.pathmorphing,patterns}
+\usetikzlibrary{calc,patterns,decorations.markings}
+\usetikzlibrary{positioning}
+\usetikzlibrary{decorations.pathmorphing,patterns}
+\usetikzlibrary{calc,patterns,decorations.markings}
+\usetikzlibrary{positioning}
+\usetikzlibrary{angles}
+\tikzstyle{spring}=[thick,decorate,decoration={aspect=0.5, segment length=1mm, amplitude=2mm,coil}]
+\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+
+% اگر پهنای شکل از پهنای ستون متن بیشتر باشد آن را کوچک می‌کند،
+% و در غیر این صورت دست نمی‌زند
+\providecommand{\fitwidth}[1]{%
+	\resizebox{\ifdim\width>\linewidth \linewidth\else \width\fi}{!}{#1}}
+
+% یادداشت ویرایشی (رنگ یا شکل آن را به سلیقه‌ی خود تغییر دهید)
+\providecommand{\ویرایشی}[1]{\textcolor{red}{#1}}
+
+
+\includeonly{%
+fatitle,
+%id,
+%to,
+%preface,
+chapter1,
+chapter2,
+chapter3,
+chapter4,
+chapter5,
+chapter6,
+chapter7,
+appendix1,
+%solutions,
+%entitle
+}
+\newcommand{\slipweakening}{لغزش-تضعیف خطی }
+\newcommand{\rateweakening}{ضعیف شونده با افزایش سرعت }
+\newcommand{\ratestrengthening}{قوی شونده با افزایش سرعت }
+\newcommand{\nohealingapproximation}{تقریب بدون ترمیم }
+\newcommand{\rateandstate}{نرخ و وضعیت }
+\newcommand{\state}{وضعیت }
+\newcommand{\aging}{سالخورگی }
+\newcommand{\slip}{لغزش }
+\newcommand{\radiationdamping}{میرائی تابشی }
+\newcommand{\tabeqnum}{\refstepcounter{equation}{(\theequation)}}
+%\input{ntglossary}
+\begin{document} 
+%\frontmatter
+\include{fatitle}
+%\include{id}
+\baselineskip=.699cm
+%\include{to}
+%\include{preface}
+%\include{notations}
+\tableofcontents
+%\listoffigures
+%\listoftables
+%\lstlistoflistings
+%\listofsymbols%[3em]
+%\mainmatter
+\include{chapter1}
+\include{chapter2}
+\include{chapter3}
+\include{chapter4}
+\include{chapter5}
+\include{chapter6}
+\include{chapter7}
+%\appendix
+\include{appendix1}
+%\include{solutions}
+\bibliographystyle{asa-fa}%{chicago-fa}%{plainnat-fa}%
+\bibliography{references}
+%\printglossary
+%\printindex
+%\include{entitle}
+\end{document}

@@ -1,0 +1,1702 @@
+\chapter{معرفی و ورود به بحث}
+\section{یادآوری انتشار موج در محیط یک بُعدی}
+یک طناب کشیده شده را، آنچنان که در شکل زیر نشان داده شده است در نظر بگیرید. فرض کنید طناب دارای طول بی‌نهایت است. فرض کنید تغییرات نیروی کششی در اثر تغییر شکل طناب قابل صرفنظر کردن است. توزیع جرم در واحد طول طناب را با $\rho$ نشان می‌دهیم و نیرو حجمی یا نیروی خارجی وارده بر طناب را با $q(x,t)$ نشان می‌دهیم.
+
+\begin{figure}
+	
+\begin{tikzpicture}[
+	>={Stealth[length=3mm,width=2mm]},
+	line width=0.8pt,
+	declare function={
+		f(\x)      = 1.30 + 0.045*\x*\x;   % shape of the string
+		fp(\x)     = 0.09*\x;              % its slope
+		ang(\x)    = atan(fp(\x));         % local angle with the x-axis
+	}
+	]
+	
+	%---------------------------------------------------------------- parameters
+	\def\xa{1.0}   % left end of the drawn string
+	\def\xb{9.2}   % right end of the drawn string
+	\def\xone{3.4} % left edge of the element
+	\def\xtwo{5.4} % right edge of the element
+	
+	\pgfmathsetmacro{\yone}{f(\xone)}
+	\pgfmathsetmacro{\ytwo}{f(\xtwo)}
+	\pgfmathsetmacro{\aone}{ang(\xone)}
+	\pgfmathsetmacro{\atwo}{ang(\xtwo)}
+	\pgfmathsetmacro{\xmid}{0.5*(\xone+\xtwo)}
+	\pgfmathsetmacro{\ymid}{f(\xmid)}
+	
+	\coordinate (P1) at (\xone,\yone);
+	\coordinate (P2) at (\xtwo,\ytwo);
+	
+	%--------------------------------------------------------------------- axes
+	\draw[->] (0,0) -- (10.6,0) node[below left=1pt] {$x$};
+	\draw[->] (0,0) -- (0,5.9)  node[right] {$y$};
+	
+	%------------------------------------------------------------------- string
+	% the tension acts along the string, so the arrowheads sit on the string
+	% itself at both ends instead of on separate straight vectors
+	\draw[line width=1.2pt,<->,smooth,samples=100,domain=\xa:\xb] plot (\x,{f(\x)});
+	\node[anchor=north east,inner sep=3pt] at (\xa,{f(\xa)}) {$T$};
+	\node[anchor=south east,inner sep=3pt] at (\xb,{f(\xb)}) {$T$};
+	
+	% the element itself: a closed rectangle whose long axis lies along
+	% the chord of the string between P1 and P2
+	\def\h{0.34}                                  % thickness of the element
+	\pgfmathsetmacro{\ac}{atan((\ytwo-\yone)/(\xtwo-\xone))}   % chord angle
+	\draw[line width=1.5pt,fill=white]
+	($(P1)+(\ac+90:0.5*\h)$) -- ($(P2)+(\ac+90:0.5*\h)$)
+	-- ($(P2)+(\ac-90:0.5*\h)$) -- ($(P1)+(\ac-90:0.5*\h)$) -- cycle;
+	
+	%------------------------------------------------- distributed transverse load
+	\coordinate (M) at ($(P1)!0.5!(P2)$);          % centre of the element
+	\draw[->] ($(M)+(\ac-90:0.5*\h)$) -- ++(0,1.75) node[right] {$q$};
+	
+	%----------------------------------------- length of the element (parallel to it)
+	\def\ds{0.62}                                   % offset below the element
+	\coordinate (A) at ($(P1)+(\ac-90:\ds)$);
+	\coordinate (B) at ($(P2)+(\ac-90:\ds)$);
+	\draw[line width=0.6pt,
+	{Stealth[length=2mm,width=1.4mm]}-{Stealth[length=2mm,width=1.4mm]}] (A) -- (B);
+	\draw[line width=0.6pt] ($(A)+(\ac+90:0.16)$) -- ($(A)+(\ac-90:0.16)$);
+	\draw[line width=0.6pt] ($(B)+(\ac+90:0.16)$) -- ($(B)+(\ac-90:0.16)$);
+	\node[rotate=\ac,anchor=north,inner sep=3pt] at ($(A)!0.5!(B)$) {$\mathrm{d}S$};
+	
+	%--------------------------------------------------- angle at the left end
+	% angular annotation: arrowed arc from the horizontal reference
+	% to the direction of the string at P1
+	\draw[dashed] (P1) -- ++(-2.30,0) coordinate (H1);
+	
+	% plain circular arc between the horizontal reference and the string.
+	% The end angle is taken from the point of the STRING that lies at the arc
+	% radius (found by two fixed-point steps), so the arc closes exactly on the
+	% curve rather than on the tangent direction.
+	\def\rL{0.85}
+	\pgfmathsetmacro{\xL}{\xone-\rL}
+	\pgfmathsetmacro{\xL}{\xone-(\xone-\xL)*\rL/veclen(\xL-\xone,f(\xL)-\yone)}
+	\pgfmathsetmacro{\xL}{\xone-(\xone-\xL)*\rL/veclen(\xL-\xone,f(\xL)-\yone)}
+	\pgfmathsetmacro{\angL}{atan2(f(\xL)-\yone,\xL-\xone)+360}
+	\draw[line width=0.6pt]
+	($(P1)+(180:\rL)$) arc[start angle=180, end angle=\angL, radius=\rL];
+	\node[anchor=south east,inner sep=2pt] at ($(P1)+(180:\rL+0.05)$) {$\theta$};
+	
+	%--------------------------------------------------- angle at the right end
+	% same annotation, now measuring the slope one element further along
+	\draw[dashed] (P2) -- ++(3.7,0) coordinate (H2);
+	\def\rR{1.20}
+	\pgfmathsetmacro{\xR}{\xtwo+\rR}
+	\pgfmathsetmacro{\xR}{\xtwo+(\xR-\xtwo)*\rR/veclen(\xR-\xtwo,f(\xR)-\ytwo)}
+	\pgfmathsetmacro{\xR}{\xtwo+(\xR-\xtwo)*\rR/veclen(\xR-\xtwo,f(\xR)-\ytwo)}
+	\pgfmathsetmacro{\angR}{atan2(f(\xR)-\ytwo,\xR-\xtwo)}
+	\draw[line width=0.6pt]
+	($(P2)+(0:\rR)$) arc[start angle=0, end angle=\angR, radius=\rR];
+	\node[anchor=north west,inner sep=3pt] at ($(P2)+(0:\rR+0.05)$)
+	{$\theta+\dfrac{\partial\theta}{\partial x}\,\mathrm{d}x$};
+	
+	%--------------------------------------------------------- the interval dx
+	\draw[dashed] ($(P1)+(\ac-90:0.5*\h)$) -- (\xone,-0.10);
+	\draw[dashed] ($(P2)+(\ac-90:0.5*\h)$) -- (\xtwo,-0.10);
+	\draw[line width=0.6pt,
+	{Stealth[length=2mm,width=1.4mm]}-{Stealth[length=2mm,width=1.4mm]}]
+	(\xone,-0.55) -- (\xtwo,-0.55);
+	\draw[line width=0.6pt] (\xone,-0.75) -- (\xone,-0.35);   % end ticks
+	\draw[line width=0.6pt] (\xtwo,-0.75) -- (\xtwo,-0.35);
+	\node[anchor=north] at (\xmid,-0.62) {$\mathrm{d}x$};
+	
+\end{tikzpicture}
+
+	
+\end{figure}
+
+با استفاده از قانون دوم نیوتن می‌توانیم معادله‌ی حرکت را در راستای قائم برای این المان از طناب بنویسیم:
+
+\begin{equation}\label{eq:motion_in_string}
+	-T \sin \theta + T \sin \big( \theta + \frac{\partial \theta}{\partial x} \mathrm{d}x \big) + q \mathrm{d}s = \rho \mathrm{d}s \frac{\partial^2 y}{\partial t^2}
+\end{equation}
+
+طول کمان،‌ $\mathrm{d}s$ برابر است با $\mathrm{d}s = (1+y'^2)^{\frac{1}{2}} \mathrm{d}x$. اگر فرض کنیم تغییر شکل‌های فنر کوچک است، می‌توان فرض کرد $\mathrm{d}s \cong \mathrm{d}x $. به علاوه در تغییر شکل‌های کوچک، تقریباً $\sin \theta$ برابر با $\theta$ است. با توجه به اینکه در تغییر شکل‌های کوچک، $\theta \cong \partial y/\partial x$، معادله‌ی \ref{eq:motion_in_string} به صورت زیر در می‌آید:
+
+\begin{equation}
+	T \frac{\partial^2 y}{\partial x^2} + q = \rho \frac{\partial^2 y}{\partial t^2}
+\end{equation}
+معادله‌ی بالا یک معادله‌ی دیفرانسیل جزئی مرتبه‌ی دو و غیرهمگن است که در ادامه می‌خواهیم جواب آن را به دست بیاوریم. اگر $q=0$ باشد، یک معادله‌ی دیفرانسیل همگن خواهد شد، و می‌توان آن را به صورت زیر نوشت:
+\begin{equation}\label{eq:wave_eq_1D}
+	\frac{\partial^2 y}{\partial x^2} = \frac{1}{c_0^2} \frac{\partial^2 y}{\partial t^2}, \quad c_0 = \big( \frac{T}{\rho} \big)^{\frac{1}{2}}
+\end{equation}
+این معادله که بر نوسان آزاد جانبی طناب حاکم است، معادله‌ی موج نامیده می‌شود. این معادله خواص بسیار جالبی دارد و در بسیاری از سیستم‌های الاستیک، بر تغییر شکل محیط پیوسته حاکم است.
+\subsection{امواج هارمونیک}
+
+در گام اول، انتشار امواج هارمونیک در ریسمان را در نظر بگیرید. با استفاده از متد جداسازی متغیرها، فرض کنید تغییر شکل قائم بصورت $y=Y(x)T(t)$ باشد. اگر این تغییر متغیر را در معادله‌ی موج جایگزین کنیم، خواهیم داشت:
+\begin{equation}\label{eq:separation_of_variables_1D}
+\frac{Y''}{Y} = \frac{T''}{c_0 T} = -\gamma^2
+\end{equation}
+
+جواب این معادله برای $y(x,t)$ برابر است با:
+\begin{equation}
+	y = (A_1 \sin \gamma x + A_2 \cos \gamma x)(A_3 \sin \omega t + A_4 \cos \omega t)
+\end{equation}
+
+در حل هارمونیک، به ضریبی که در متغیر زمان $t$ ضرب می‌شود، فرکانس زاویه‌ای\LTRfootnote{Pulsation} می‌گوئیم، همچنین به ضریب متغیر مکان $x$، با همان متغیر $\gamma$ عدد موج گفته می‌شود. در معادله‌ی فوق $\omega = \gamma c_0$ است. از ضرب کردن تمامی جملات می‌توان به معادله‌ی زیر رسید:
+
+\begin{equation}\label{eq:standing_wave}
+	y = A_1 A_4 \sin \gamma x  \cos \omega t + A_2 A_3 \cos \gamma x \sin \omega t + A_2 A_4 \cos \gamma x \cos \omega t + A_1  A_3 \sin \gamma x \sin \omega t
+\end{equation}
+اگر یکی از جملات تیپیکال را از این حل در نظر بگیریم، مثلا جمله‌ی $y = A \cos \gamma x \sin \omega t$ و تغییر شکل طناب را در زمان‌های مختلف ترسیم کنیم، 
+
+\begin{figure}
+\begin{tikzpicture}[
+	>={Stealth[length=3mm,width=2mm]},
+	line width=0.8pt,
+	% shape of the standing wave: cos(gamma x), shifted so that x=1 is a node
+	declare function={shape(\x) = -cos(90*\x);}
+	]
+	
+	%---------------------------------------------------------------- parameters
+	\def\A{2.4}      % amplitude A on the page
+	\def\xL{1}       % first node
+	\def\xR{9}       % last node (four half-wavelengths in between)
+	
+	% the three instants: y = A sin(omega t_i) * cos(gamma x)
+	\def\sone{1.00}  % sin(omega t_1) = 1   -> full amplitude
+	\def\stwo{0.45}  % sin(omega t_2) > 0   -> same sign, smaller
+	\def\sthree{-0.78} % sin(omega t_3) < 0 -> opposite sign
+	
+	%--------------------------------------------------------------------- axes
+	% the axis is broken where the zigzag sits, so the two do not overlap
+	\draw     (-1.9,0) -- (0.18,0);
+	\draw[->] (0.92,0) -- (10.4,0) node[below left=1pt] {$x$};
+	\draw[<->] (0,-3.25) -- (0,3.25) node[above left=1pt] {$y$};
+	
+	% amplitude ticks
+	\draw (-0.12,\A)  -- (0.12,\A)  node[anchor=east,xshift=-6pt] {$A$};
+	\draw (-0.12,-\A) -- (0.12,-\A) node[anchor=east,xshift=-6pt] {$-A$};
+	
+	% break symbol filling that gap
+	\draw[decorate,decoration={zigzag,segment length=6.2pt,amplitude=4pt,
+		pre length=1pt,post length=1pt}]
+	(0.18,0) -- (0.92,0);
+	
+	%------------------------------------------------------------- the three curves
+	\draw[line width=1.1pt,smooth,samples=200,domain=\xL:\xR]
+	plot (\x,{\A*\sone*shape(\x)});                              % t_1
+	\draw[line width=0.7pt,densely dashed,smooth,samples=200,domain=\xL:\xR]
+	plot (\x,{\A*\stwo*shape(\x)});                              % t_2
+	\draw[line width=1.2pt,dash pattern=on 8pt off 4pt,
+	smooth,samples=200,domain=\xL:\xR]
+	plot (\x,{\A*\sthree*shape(\x)});                            % t_3
+	
+	%----------------------------------------------------------------- annotations
+	% each label is tied to its own curve by a thin leader line
+	\node[anchor=east] (Lone) at (1.55,3.00) {$t=t_1$};
+	\draw[line width=0.5pt] (Lone.east) -- (1.52,{\A*\sone*shape(1.52)});
+	
+	\node[anchor=south] (Ltwo) at (3.95,2.75) {$t_2$};
+	\draw[line width=0.5pt] (Ltwo.south) -- (2.40,{\A*\stwo*shape(2.40)});
+	
+	\node[anchor=south] (Lthree) at (6.05,2.75) {$t_3$};
+	\draw[line width=0.5pt] (Lthree.south) -- (4.62,{\A*\sthree*shape(4.62)});
+	
+\end{tikzpicture}
+\caption{الگوی نوسان امواج ایستاده، که برای تابع
+$y = A \cos \gamma x \sin \omega t$
+نمایش داده شده است.
+}
+\label{fig:standing_waves}
+\end{figure}
+
+در شکل \ref{fig:standing_waves} دقت کنید که نقاط دارای دامنه‌ی نوسان صفر، که به آنها گره\LTRfootnote{Nodes} گفنه می‌شود و نقاط دارای بیشینه‌ی دامنه که به آنها پادگره\LTRfootnote{Antinodes} گفته می‌شود، در بازه‌های متناوب و منظم\LTRfootnote{Regular} قرار دارند و با گذشت زمان مکان آنها تغییری نمی‌کند. به نوسانی از این جنس امواج ایستاده گفته می‌شود.
+
+با استفاده از مثلثات مقدماتی می‌توان حل \ref{eq:standing_wave} را به صورت 
+
+\begin{equation}\label{eq:traveling_waves}
+	y = B_1 \sin(\gamma x + \omega t) + B_2 \sin(\gamma x - \omega t) + B_3 \cos(\gamma x + \omega t) - B_4 \cos(\gamma x - \omega t)
+\end{equation}
+نوشت. اگر یک جمله‌ی تیپیکال در جواب بالا را در نظر بگیریم، 
+\begin{equation}\label{eq:traveling_waves_1}
+y = A \cos(\gamma x - \omega t) = A \cos \gamma(x-c_0 t)
+\end{equation}
+این جمله نشان دهنده‌ی یک موج منتشر شونده در جهت مثبت در محور $x$‌ها خواهد بود. به عبارت دیگر، اگر به آرگومان رابطه‌ی \ref{eq:traveling_waves_1} توجه کنیم و آن را تابع فاز $\phi$ بنامیم، به نوعی که 
+\begin{equation}
+	\phi = \gamma x - \omega t = \gamma(x-c_0 t)
+\end{equation}
+باشد، با افزایش یافتن زمان، باید مقدار $x$ افزایش یابد تا مقدار متغیر فاز ثابت بماند. سرعت انتشار یک مقدار فاز ثابت برابر $c_0$ است و به این مقدار سرعت فاز گفته می‌شود. برای اینکه فاز با افزایش زمان ثابت بماند، باید $x=c_0 t$ باشد. همچنین توجه کنید که رابطه‌ی بین $\gamma$ و $\gamma$ به صورت $\omega = c_0 \gamma$ می‌باشد که این رابطه از جداسازی متغیرها \ref{eq:separation_of_variables_1D} نیز برداشت می‌شود. توجه کنید که رابطه‌‌ی \ref{eq:traveling_waves} موجی با طول بی‌نهایت را نشان می‌دهد. در این موج هیچ‌گونه جبهه‌ی موجی\LTRfootnote{Wave front} یا ابتدای موجی وجود ندارد، بنابراین فقط با در نظر گرفتن فاز می‌توان سرعت انتشار را به حرکت طناب مرتبط کرد. 
+\begin{figure}
+	\begin{tikzpicture}[
+		>={Stealth[length=3mm,width=2mm]},
+		line width=0.8pt,
+		% the wave profile, shifted to the right by \d = c_0 t
+		declare function={w(\x,\d) = cos(90*(\x-\d));}
+		]
+		
+		%---------------------------------------------------------------- parameters
+		\def\A{2.4}      % amplitude A on the page
+		\def\lam{4}      % wavelength (period of w is 4 units)
+		\def\xL{1.0}     % left end of the plotted window
+		\def\xR{12.0}    % right end of the plotted window
+		
+		% the three instants: the profile has travelled a distance c_0 t_i
+		\def\done{0}     % t_1 : reference position
+		\def\dtwo{0.55}  % t_2
+		\def\dthree{1.5} % t_3
+		
+		%--------------------------------------------------------------------- axes
+		% the axis is broken where the zigzag sits, so the two do not overlap
+		\draw     (-1.0,0) -- (0.22,0);
+		\draw[->] (0.86,0) -- (13.3,0) node[below left=1pt] {$x$};
+		\draw[<->] (0,-3.10) -- (0,3.30) node[above left=1pt] {$y$};
+		
+		% break symbol filling that gap
+		\draw[decorate,decoration={zigzag,segment length=5.4pt,amplitude=3pt,
+			pre length=1pt,post length=1pt}]
+		(0.22,0) -- (0.86,0);
+		
+		% amplitude ticks
+		\draw (-0.12,\A)  -- (0.12,\A)  node[anchor=east,xshift=-6pt] {$A$};
+		\draw (-0.12,-\A) -- (0.12,-\A) node[anchor=east,xshift=-6pt] {$-A$};
+		
+		%------------------------------------------------------------- the three curves
+		\draw[line width=1.1pt,smooth,samples=250,domain=\xL:\xR]
+		plot (\x,{\A*w(\x,\done)});                                  % t_1
+		\draw[line width=0.7pt,densely dashed,smooth,samples=250,domain=\xL:\xR]
+		plot (\x,{\A*w(\x,\dtwo)});                                  % t_2
+		\draw[line width=1.2pt,dash pattern=on 8pt off 4pt,
+		smooth,samples=250,domain=\xL:\xR]
+		plot (\x,{\A*w(\x,\dthree)});                                % t_3
+		
+		%----------------------------------------------------------------- annotations
+		% each label is tied to its own curve by a thin leader ending on the curve
+		\node[anchor=east] (Lone) at (3.90,3.15) {$t=t_1$};
+		\draw[line width=0.5pt] (Lone.east) -- (4.15,{\A*w(4.15,\done)});
+		
+		\node[anchor=south] (Ltwo) at (5.15,3.05) {$t_2$};
+		\draw[line width=0.5pt] (Ltwo.south) -- (4.95,{\A*w(4.95,\dtwo)});
+		
+		\node[anchor=south] (Lthree) at (6.75,3.05) {$t_3$};
+		\draw[line width=0.5pt] (Lthree.south) -- (6.05,{\A*w(6.05,\dthree)});
+		
+		%------------------------------------------------- direction of propagation
+		\draw[->] (8.9,2.95) -- (11.6,2.95);
+		\node[anchor=south,inner sep=3pt] at (10.25,3.00) {$c_0$};
+		
+		%--------------------------------------------------- wavelength of the profile
+		% measured between two consecutive troughs of the t_1 curve
+		\def\ta{6}   \def\tb{10}                  % troughs of w(x,0)
+		\draw[line width=0.5pt] (\ta,-\A) -- (\ta,-3.95);
+		\draw[line width=0.5pt] (\tb,-\A) -- (\tb,-3.95);
+		\draw[line width=0.6pt,
+		{Stealth[length=2mm,width=1.4mm]}-{Stealth[length=2mm,width=1.4mm]}]
+		(\ta,-3.60) -- (\tb,-3.60);
+		\node[fill=white,inner sep=2pt] at ({0.5*(\ta+\tb)},-3.60) {$\lambda$};
+		
+	\end{tikzpicture}
+	\caption{
+		نمایش جمله‌ی	 $A \cos \gamma(x-c_0 t)$ که نشان‌دهنده‌ی یک موج منتشر شونده در راستای	$+x$ با سرعت فاز $c_0$	است. 
+	}
+	\label{fig:propagating_wave}
+\end{figure}
+با توجه به شکل \ref{fig:propagating_wave}، فاصله‌ی بین دو نقطه با اختلاف فاز $2\pi$ را برابر با $\lambda$ تعریف می‌کنیم. این دو نقطه می‌‌توانند دو نقطه‌ی کمینه، نقاط بیشینه یا هر دو نقطه‌ی دیگری با اختلاف فاز $2\pi$ باشند.  بر این اساس می‌توان رابطه بین عدد موج و طول موج را به دست آورد:
+
+\begin{equation}
+	2 \pi = \gamma(x_0 + \lambda - c_0 t_0) - \gamma(x_0  - c_0 t_0) = \gamma \lambda
+\end{equation}
+در نتیجه $\lambda = 2\pi /  \gamma$. به شکل مشابه، به دوره‌ی زمانی که طول می‌کشد تا یک نقطه‌ی ثابت بر روی طناب به فاز قبلی برسد، پریود $T$ گفته می‌شود:
+
+\begin{equation}
+	2 \pi = \gamma(x_0 + - c_0 (t_0+T)) - \gamma(x_0  - c_0 t_0) = \gamma c_0 T = \omega T
+\end{equation}
+در نتیجه $T = \frac{2 \pi}{\omega}$ می‌باشد. اگر فرکانس را برابر $f = \frac{\omega}{2\pi}$ تعریف بکنیم، پریود برابر است با $T = \frac{1}{T}$. 
+% TO CLD: make a table that summerizes the relations of \omega, f, T, \lambda, based on \gamma and c_0
+سایر جملات در رابطه‌ی \ref{eq:traveling_waves} دارای خصوصیات مشابهی هستند. فقط توجه کنید که جملات دارای آرگومان $(\gamma x + \omega t)$ به سمت $x$های منفی منتشر می‌شود. از آنجا که جواب منتشر شونده \ref{eq:traveling_waves} از امواج ایستاده \ref{eq:standing_wave} به دست آمده است، می‌توان نتیجه گرفت که تداخل\LTRfootnote{Interference} سازنده\LTRfootnote{Constructive} و مخرب\LTRfootnote{Destructive} امواج ایستاده به امواجی که به دو سوی محور مختصات منتشر می‌شوند، می‌انجامد. این خصوصیت با در نظر گرفتن دو موج با دامنه‌ی بکسان که دو سوی مقابل منتشر می‌شوند، به دست می‌آید:
+
+\begin{equation}
+	y = \frac{A}{2} \sin(\gamma x + \omega t) + \frac{A}{2} \sin(\gamma x - \omega t) = A \cos \gamma x \ \cos \omega t. 
+\end{equation}
+همچنین می‌توان به جای توابع $\sin \omega t$ و $\cos \omega t$ از توابع نمایی مختلط استفاده بکنیم، به عبارت دیگر: $y = Y(x) \mathrm{e}^{i \omega t}$.
+با جایگذاری کردن این حل در \ref{eq:separation_of_variables_1D} جواب به صورت
+\begin{equation}
+	y = A_1 \mathrm{e}^{i (\gamma x + \omega t)} + B_1 \mathrm{e}^{-i (\gamma x - \omega t)}
+\end{equation}
+در خواهد آمد که یکی به سمت $x$های منفی و دیگری به سمت $x$های مثبت منتشر خواهند شد. اگر رفتار زمانی با تابع $\mathrm{e}^{-i \omega t}$ در نظر گرفته شود، جواب به صورت
+
+\begin{equation}
+	y = A_1 \mathrm{e}^{i (\gamma x - \omega t)} + B_1 \mathrm{e}^{-i (\gamma x + \omega t)}
+\end{equation}
+خواهد بود. 
+
+\subsection{حل دالامبر}
+جوابی که در بخش قبلی به دست آوردیم، با توابع هارمونیک که دارای حوزه‌ی نامحدود بودند توصیف شده بود. با این حال، حل دیگری هم برای معادلات انتشار موج \ref{eq:wave_eq_1D} وجود دارد که نشان می‌دهد چگونه یک پالس توسط معادله‌ی موج، منتشر می‌شود و به حل دالامبر\LTRfootnote{D'Alembert} مشهور است. دو تغییر متغیر زیر را در نظر بگیرید:
+
+\begin{equation}
+	\xi = x - c_0 t, \quad \eta = x + c_0 t
+\end{equation}
+با استفاده از قانون مشتق زنجیره‌ای 
+\begin{eqnarray}
+	\frac{\partial y}{\partial x} = \frac{\partial y}{\partial \xi}\frac{\partial \xi}{\partial x} + \frac{\partial y}{\partial \eta}\frac{\partial \eta}{\partial x} = \frac{\partial y}{\partial \xi}  + \frac{\partial y}{\partial \eta} \nonumber \\
+	\frac{\partial y}{\partial t} = \frac{\partial y}{\partial \xi}\frac{\partial \xi}{\partial t} + \frac{\partial y}{\partial \eta}\frac{\partial \eta}{\partial t} = -c_0 \frac{\partial y}{\partial \xi} + c_0 \frac{\partial y}{\partial \eta}	
+\end{eqnarray}
+و مشتق دوم برابر است با:
+\begin{equation}
+	\frac{\partial^2 y}{\partial x^2} = \frac{\partial^2 y}{\partial \xi^2} + 2 \frac{\partial^2 y}{\partial \xi \partial \eta} +  \frac{\partial^2 y}{\partial \eta^2} \quad \frac{\partial^2 y}{\partial t^2} = c_0^2 \big(\frac{\partial^2 y}{\partial \xi^2} - 2 \frac{\partial^2 y}{\partial \xi \partial \eta} +  \frac{\partial^2 y}{\partial \eta^2} \big)
+\end{equation}
+
+در نتیجه معادله‌ی انتشار موج \ref{eq:wave_eq_1D} به شکل زیر درمی‌آید:
+\begin{equation}
+	\frac{\partial^2 y}{\partial \xi \partial \eta} = 0 
+\end{equation}
+اگر از این معادله نسبت به به هریک از متغیرهای $\xi$ یا $\eta$ انتگرال بگیریم، به دو معادله‌ی زیر می‌رسیم:
+
+\begin{equation}
+	\frac{\partial y}{\partial \xi} = F(\xi) \quad \frac{\partial y}{\partial \eta} = G(\eta)
+\end{equation}
+در نتیجه:
+\begin{eqnarray}
+	y = f(\xi) + c(\eta) \nonumber \\
+	y = g(\eta) + c(\xi) \nonumber \\
+	y = f(\xi) + g(\eta) 
+\end{eqnarray}
+به عبارت دیگر:
+
+\begin{equation}\label{eq:DAlembert_solution}
+	y(x,t) = f(x-c_0 t) + g(x+c_0 t)
+\end{equation}
+
+\begin{figure}
+	\begin{tikzpicture}[
+		>={Stealth[length=3mm,width=2mm]},
+		line width=0.8pt,
+		% an arbitrary compact pulse, defined on the reduced variable u in [-1,1]:
+		%   taper  -> a flat top with steep shoulders, exactly zero at u = +-1
+		%   ripple -> the two humps, with a dip between them
+		%   skew   -> makes the right hump slightly higher than the left one
+		declare function={
+			taper(\u)  = max(0,min(1,(abs(\u)-0.68)/0.32));
+			window(\u) = 0.5*(1+cos(180*taper(\u)));
+			pulse(\u)  = window(\u)*(1-0.10*cos(480*\u))*(1+0.05*\u);
+		}
+		]
+		
+		%---------------------------------------------------------------- parameters
+		\def\A{2.30}     % height of the pulse
+		\def\L{1.60}     % half-width of the pulse
+		\def\cA{3.30}    % position of the pulse at the first instant
+		\def\cB{8.80}    % position of the same pulse one instant later
+		
+		%--------------------------------------------------------------------- axes
+		% the axis is broken where the zigzag sits, so the two do not overlap
+		\draw     (-0.80,0) -- (0.55,0);
+		\draw[->] (1.25,0) -- (12.7,0) node[below left=1pt] {$x$};
+		\draw[->] (0,-0.15) -- (0,3.35) node[above left=1pt] {$y$};
+		
+		% break symbol filling that gap
+		\draw[decorate,decoration={zigzag,segment length=5.4pt,amplitude=3pt,
+			pre length=1pt,post length=1pt}]
+		(0.55,0) -- (1.25,0);
+		
+		%------------------------------------------------- the pulse, drawn twice
+		% identical shape, simply translated: y = f(x - c_0 t)
+		\draw[line width=1.1pt,smooth,samples=200,domain=\cA-\L:\cA+\L]
+		plot (\x,{\A*pulse((\x-\cA)/\L)});
+		\draw[line width=1.1pt,smooth,samples=200,domain=\cB-\L:\cB+\L]
+		plot (\x,{\A*pulse((\x-\cB)/\L)});
+		
+		%--------------------------------------------- direction of propagation
+		\node[anchor=east,inner sep=3pt] at (\cA-1.05,2.95) {$c_0$};
+		\draw[->] (\cA-0.95,2.95) -- (\cA+0.60,2.95);
+		
+		\node[anchor=east,inner sep=3pt] at (\cB-1.05,2.95) {$c_0$};
+		\draw[->] (\cB-0.95,2.95) -- (\cB+0.60,2.95);
+		
+	\end{tikzpicture}
+\caption{پالس منشتر شونده به سمت $+x$ به دست آمده از حل دالامبر.}
+\label{fig:DAlember_pulse}
+\end{figure}
+
+در نگاه اول توجه کنید که $f$ و $g$ توابعی دلخواه هستند که انتگرال گیری به دست آمده‌اند و از شرایط اولیه به دست می‌آیند. این پالس در شکل \ref{fig:DAlember_pulse} نمایش داده شده است. مهمتر اینکه دقت کنید این توابع آشفتگی‌های منتشر شونده را نشان می‌دهند. اگر در تابع $f(x-c_0 t)$، آرگومان تابع ثابت باشد، $x-c_0 t = \text{\lr{const.}}$، آنگاه تابع ثابت خواهد ماند. به عبارت دیگر $f(x-c_0 t)$، یک پالس منتشر شونده به سمت $+x$ است. با استدلال مشابه $g(x+c_0 t)$، یک پالس منتشر شونده به سمت $-x$ است. نتیجه گیری مهم این است که معادله‌ی انتشار موج، ماهیت پالس را عوض نمی‌کند، فقط آن را به سمت بی‌نهایت منتشر می‌کند. حتی تابع پالس دچار اعواج هم نمی‌شود. 
+
+\begin{example}
+با در نظر گرفتن حل دالامبر \ref{eq:DAlembert_solution}، و شروط اولیه‌ی
+\begin{equation}
+	y(x,0) = U(x) \quad \dot{y}(x,0) = V(x)
+\end{equation}
+توابع $f(x,t)$ و $g(x,t)$ را تعیین کنید. 
+\end{example}	
+
+\begin{solution}
+\begin{eqnarray}
+f(x) = \frac{U(x)}{2} - \frac{1}{2 c_0}	\int_{b}^{x} V(\zeta) \mathrm{d}\zeta \\
+g(x) = \frac{U(x)}{2} + \frac{1}{2 c_0}	\int_{b}^{x} V(\zeta) \mathrm{d}\zeta \\
+\end{eqnarray}
+
+\begin{equation}
+	y(x,t) =  \frac{1}{2} \{ U(x-c_0 t) + U(x+c_0 t) \} - \frac{1}{2 c_0} \{H(x-c_0 t) - H(x+c_0 t) \}
+\end{equation}
+\end{solution}	
+
+\section{معادلات انتشار موچ در محیط پیوسته}
+
+\subsection{معادلات ناویه}
+در یک محیط پیوسته، تانسور کرنش به صورت زیر تعریف می‌شود:
+\begin{equation}\label{eq:strain_tensor}
+	\epsilon_{ij}(\mathbf{x},t) = \frac{1}{2} [\frac{\partial u_i(\mathbf{x},t)}{\partial x_j} + \frac{\partial u_j(\mathbf{x},t)}{\partial x_i} ]
+\end{equation}
+
+همچنین معادله‌ی رفتاری یک جامد الاستیک، که میدان تنش را به میدان کرنش تبدیل میکند، به صورت زیر تعریف می‌شود:
+\begin{equation}
+	\sigma_{ij} (\mathbf{x},t) = C_{ijkl} \epsilon_{kl}(\mathbf{x},t)
+\end{equation}
+که در آن $C_{ijkl}$ مولفه‌های تانسور الاستیسیته را نشان می‌دهند. این تانسور یک تانسور مرتبه 4 است. تانسور تنش و کرنش، تانسورهای متقارن هستند. تانسور الاستیسیته دارای تفارن‌های زیر است:
+\begin{equation}
+	C_{ijkl} = C_{jikl} = C_{ijlk} = C_{klij}
+\end{equation}
+در یک جامد ایزوتروپ معادله‌ی رفتاری به صورت زیر است:
+\begin{equation}
+	C_{ijkl} = \lambda \delta_{ij}\delta_{kl} + \mu (\delta_{ik} \delta_{jl} + \delta_{il} \delta_{jk})
+\end{equation}
+که در آن $\lambda$ و $\mu$ ضرایب لامه و $\delta_{ij}$ دلتای کرونیکر است. با این رابطه، رابطه‌ی تنش-کرنش به صورت 
+\begin{equation}\label{eq:stress_strain}
+	\sigma_{ij}(\mathbf{x},t) = \lambda \epsilon_{kk}(\mathbf{x},t) \delta_{ij} + 2 \mu \epsilon_{ij}(\mathbf{x},t)
+\end{equation}
+تانسور تنش باید در معادلات تعادل صدق کند:
+
+\begin{equation}
+	\rho \frac{\partial^2 u_i}{\partial t^2} = \rho B_i + \frac{\partial \sigma_{ij}}{\partial x_j}
+\end{equation}
+با جایگذاری $\sigma_{ij}$ از \ref{eq:stress_strain} خواهیم داشت:
+
+\begin{equation}
+	\sigma_{ij} = \lambda \epsilon_{kk} \delta_{ij}+ \mu (\frac{\partial u_i}{\partial x_j}+\frac{\partial u_j}{\partial x_i})
+\end{equation}
+در نتیجه 
+\begin{equation}
+\frac{\partial \sigma_{ij}}{\partial x_j} = \lambda \frac{\partial \epsilon_{kk}}{\partial x_j} \delta_{ij} + \mu (\frac{\partial^2 u_i}{\partial x_j \partial x_j} + \frac{\partial^2 u_j}{\partial x_j \partial x_i})
+\end{equation}
+حال،
+\begin{equation}
+	\frac{\partial \epsilon_{kk}}{\partial x_j}\,\delta_{ij}
+	= \frac{\partial \epsilon_{kk}}{\partial x_i},
+	\qquad
+	\frac{\partial^2 u_j}{\partial x_j \partial x_i}
+	= \frac{\partial}{\partial x_i}\!\left( \frac{\partial u_j}{\partial x_j} \right)
+	= \frac{\partial \epsilon_{kk}}{\partial x_i}.
+\end{equation}
+در نتیجه از جایگذاری معادلات رفتاری در معادلات تعادل خواهیم داشت
+\begin{equation}
+	\rho \frac{\partial^2 u_i}{\partial t^2} = \rho B_i + (\lambda + \mu) \frac{\partial \epsilon_{kk}}{\partial x_j} + \mu (\frac{\partial^2 u_i}{\partial x_j \partial x_j})
+\end{equation}
+این معادلات به معادلات ناویه معروف هستند. به بیان اپراتورها می‌توان این معادلات را به صورت زیر نوشت:
+\begin{equation}\label{eq:navier_equations}
+	\rho \frac{\partial^2 \mathbf{u}}{\partial t^2} = \rho B_i + (\lambda + \mu) \nabla \div \mathbf{u} + \mu (\nabla^2 \mathbf{u})
+\end{equation}
+
+\subsection{تجزیه‌ی هلم هولتز}
+اپراتور لاپلاسین $\nabla^2$ را می‌توان به صورت زیر بسط داد:
+\begin{equation}
+		\nabla^2 \mathbf{u}=\nabla(\nabla \cdot \mathbf{u}) - \nabla \times (\nabla \times \mathbf{u})
+\end{equation}
+با این جایگذاری، با فرض نیروی حجمی صفر، معادلات ناویه \ref{eq:navier_equations} به صورت زیر در می‌آید:
+\begin{equation}\label{eq:navier_equations_2}
+	\rho \frac{\partial^2 \mathbf{u}}{\partial t^2} = + (\lambda + 2 \mu) \nabla \nabla \cdot \mathbf{u} - \mu \nabla \times (\nabla \times \mathbf{u})
+\end{equation}
+
+حال میدان تغییر مکان را به صورت جمع دو میدان در نظر می‌گیریم:
+\begin{equation}
+\mathbf{u} = \mathbf{u}_L + \mathbf{u}_T
+\end{equation}
+که در آن 
+\begin{eqnarray*}
+\mathbf{u}_L  = \nabla \varphi	\\
+\mathbf{u}_T  = \nabla \times \mathbf{\psi}
+\end{eqnarray*}
+که در آن $\varphi$ یک میدان اسکالر و $\mathbf{\psi}$ یک میدان برداری می‌باشد. توجه کنید که 
+\begin{eqnarray}
+	\nabla \times \nabla \mathbf{u} = 0\\
+	\nabla \cdot \nabla \times \mathbf{u} = 0
+\end{eqnarray}
+بر اساس تعریف‌های بالا، میدان $\mathbf{u}_L$ غیر چرخشی $ \nabla \times \mathbf{u}_L = 0$ و میدان $\mathbf{u}_T$ دارای دیورژانس صفر است $\nabla \cdot \mathbf{u}_T =0 $.
+
+با چایگذاری این تجزیه در معادلات ناویه خواهیم داشت:
+\begin{equation}
+	\rho \frac{\partial^2 \mathbf{u}_L}{\partial t^2} + \rho \frac{\partial^2 \mathbf{u}_T}{\partial t^2} = + (\lambda + 2 \mu) \nabla \nabla \cdot \mathbf{u}_L - \mu \nabla \times (\nabla \times \mathbf{u}_T)
+\end{equation}
+
+اگر بخش چرخشی و بخش دیگر معادله‌ی بالا را از تفکیک کنیم به معادلات زیر میرسیم
+\begin{eqnarray}
+\frac{\partial^2 \mathbf{u}_L}{\partial t^2} - c_L^2 \nabla \nabla \cdot \mathbf{u}_L = 0 \\
+\frac{\partial^2 \mathbf{u}_T}{\partial t^2} + c_T^2 \nabla \times (\nabla \times \mathbf{u}_T) = 0 \\
+\end{eqnarray}	
+که در آن $c_L = \sqrt{\frac{\lambda+2\mu}{\rho}}$ و $c_T = \sqrt{\frac{\mu}{\rho}}$ می‌باشد و همچنین:
+\begin{eqnarray}
+	\nabla \nabla \cdot \mathbf{u}_L= \nabla^2 \mathbf{u}_L\\
+	\nabla \times (\nabla \times \mathbf{u}_T) = -\nabla^2  \mathbf{u}_T
+\end{eqnarray}
+است و از این رو به دو معادله‌ی موج زیر می‌رسیم:
+\begin{eqnarray}
+	\frac{\partial^2 \mathbf{u}_L}{\partial t^2} - c_L^2 \nabla^2 \mathbf{u}_L = 0 \\
+	\frac{\partial^2 \mathbf{u}_T}{\partial t^2} - c_T^2 \nabla^2 \mathbf{u}_T = 0 \\
+\end{eqnarray}	
+
+\begin{eqnarray}
+	\frac{\partial^2 \varphi}{\partial t^2} - c_L^2 \nabla^2 \varphi = 0 \\
+	\frac{\partial^2 \mathbf{\psi}}{\partial t^2} - c_T^2 \nabla^2 \mathbf{\psi}0= 0 \\
+\end{eqnarray}	
+این دستگاه معادلات نیاز به یک معادله‌ی اضافی $\nabla \cdot \mathbf{\psi} = 0$ نیز برای حل دارد.
+
+\subsection{امواج \lr{P}, \lr{P-SV}, \lr{P-SH}}
+وضعیتی را در نظر بگیرید که در آن دو نیم‌فضا با خصوصیات الاستیک متفاوت در تراز
+$z=0$
+از یکدیگر جدا شده باشند (شکل~\ref{fig:twohalfspaces}). ما علاقه‌مند به مطالعه‌ی تغییر شکل در این محیط در راستای محورهای مختصات نمایش داده شده در شکل~\ref{fig:twohalfspaces} هستیم که در آن صفحه‌ی $x-z$ منطبق بر صفحه‌ی کاغذ و محور $y$ عمود بر صفحه در نظر گرفته شود. لازم به ذکر است که انتخاب محورهای مختصات دلبخواه بوده و با هر فرضی در مورد محورهای مختصات می‌بایست نتیجه‌ی یکسانی در مورد تغییر شکل محیط به دست آید، لکن مهم این است که جهت محورهای مختصات به عنوان قرارداد، مشخص شوند. هر یک از نیم‌فضاهای مورد مطالعه، یک محیط پیوسته‌ی الاستیک خطی، همگن و ایزوتروپ و دارای مدول برشی $\mu$، مدول لامه $\lambda$، و چگالی $\rho$ می‌باشند. برای نیم‌فضای 1، از اندیس 1 برای مقادیر مدول برشی، چکالی و مدوا لامه استفاده می‌کنیم و برای محیط 2 از اندیس 2 استفاده می‌گردد. سرعت موج برشی و فشاری نیز به ترتیب بر اساس این مشخصات برابر با $\beta = \sqrt{\frac{\mu}{\rho}}$ و $\alpha=\sqrt{\frac{\mu+\lambda}{\rho}}$ می‌باشند.
+
+% شکل: دستگاه مختصات x-z با دو نیم‌فضا (z مثبت رو به پایین)
+% محور y عمود بر صفحه، با نماد دایره‌ونقطه نمایش داده شده است.
+% نیازمند: \usetikzlibrary{arrows.meta} در پیش‌گفتار
+% در صورت آینه‌شدن شکل در سند، آن را داخل \begin{LTR}...\end{LTR} قرار دهید.
+\begin{figure}[htb]
+	\centering
+	\begin{tikzpicture}[line cap=round,
+		% استایل نوک فلش‌ها: Stealth بزرگ با گوشه‌های نرم
+		>={Stealth[length=3.4mm, width=2.6mm, inset=0.7mm, round]}]
+		% محور z (جهت مثبت رو به پایین)
+		\draw[->, line width=0.9pt] (0,3.4) -- (0,-3.4) node[below right] {$z$};
+		% محور x
+		\draw[->, line width=0.9pt] (-5.2,0) -- (5.2,0) node[above left] {$x$};
+		% برچسب z=0 در انتهای چپ محور
+		\node[left] at (-5.2,0) {$z=0$};
+		% محور y عمود بر صفحه: دایره با نقطه در مرکز
+		\draw[line width=0.7pt] (-0.75,0.75) circle (0.14);
+		\fill (-0.75,0.75) circle (0.04);
+		\node[above left=0pt] at (-0.82,0.82) {$y$};
+		% خصوصیات کشسان دو نیم‌فضا
+		\node[above=2pt] at (1.4,0) {$\alpha_1,\beta_1,\rho_1,\lambda_1,\mu_1$};
+		\node[below=2pt] at (1.4,0) {$\alpha_2,\beta_2,\rho_2,\lambda_2,\mu_2$};
+		% برچسب‌های فارسی نیم‌فضاها
+		\node[above=3pt, font=\small] at (3.8,0) {\RL{نیم‌فضای ۱}};
+		\node[below=3pt, font=\small] at (3.8,0) {\RL{نیم‌فضای ۲}};
+	\end{tikzpicture}
+	\caption{
+		هندسه‌ی مسئله: دو نیم‌فضای کشسان با مرز مشترک $z=0$.
+		}
+	\label{fig:twohalfspaces}
+\end{figure}
+
+بردار جابجایی $\vec{u}$ در هر یک از نقاط محیط پیوسته را به صورت یک میدان برداری دارای سه مولفه $\vec{u} = \begin{bmatrix}	u_x \\ u_y \\ u_z \end{bmatrix}$ می‌باشد. بیایید فرض کنیم این میدان تغییر مکان مستقل از $y$ باشد، به عبارت دیگر به ازای تمامی $y$ها دارای میدان تغییر مکان یکسانی هستیم و در نتیجه با یک مسئله‌ی مسطح که در آن تغییر مکان تنها تابعی از مختصات $x$  و $z$ می‌باشد، مواجهیم. به بیان دیگر،
+\begin{eqnarray*}
+	u_x=u_x(x,z)\\
+	u_y=u_y(x,z)\\
+	u_z=u_z(x,z).
+\end{eqnarray*}
+
+در این صورت تمامی مشتق‌گیری‌ها نسبت به $y$ برابر با صفر خواهد بود. برای آنکه میدان تغییر مکان $\vec{u}$ جواب یک مسئله‌ی الاستیسته‌ی خطی باشد، این میدان برداری باید در معادلات ناویه صدق کند. برای حل معادلات ناویه در الاستیسته از تجزیه‌ی هلم‌هولتز (رابطه‌ی‌ \ref{eq:helmholtz}) استفاده می‌شود. با استفاده از تجزیه‌ی هلم‌هولتز میدان تغییر مکان را برحسب دو میدان که یکی فقط شامل تغییر حجم $(\Phi)$ (بدون اعوجاج) و دیگری فقط شامل اعوجاج $(\Psi)$ (بدون تغییر حجم) باشد می‌نویسیم.
+
+\begin{equation}\label{eq:helmholtz}
+	\vec{u} = \vec{\nabla}\Phi + \vec{\nabla}\times\vec{\Psi}
+	\qquad , \qquad
+	u_i = \Phi_{,i} + \varepsilon_{ijk}\,\Psi_{k,j}
+\end{equation}
+بنابراین مولفه‌های بردار تغییرمکان $\vec{u}$ بصورت
+\RTLmarginnote[-7cm]
+{
+	میدان تغییر مکان ناشی از $\vec{\Psi}$ از $\varepsilon_{ijk}\,\Psi_{k,j}$ به دست می‌آید که در آن	$\varepsilon_{ijk}$ نماد جایگشت مطابق با \textcolor{red}{شکل زیر} می‌باشد، از روابط زیر به دست می‌آید:
+	\begin{eqnarray*}
+		u_x = u_1 =  \cancelto{0}{\varepsilon_{123}\,\Psi_{3,2}} +  \cancelto{+1}{\varepsilon_{132}}\,\Psi_{2,3}\\
+		u_y = u_2 = \cancelto{-1}{\varepsilon_{213}}\,\Psi_{3,1} + \cancelto{+1}{\varepsilon_{231}}\,\Psi_{1,3}\\
+		u_z = u_3 = \cancelto{+1}{\varepsilon_{312}}\,\Psi_{2,1} +  \cancelto{0}{\varepsilon_{321}\,\Psi_{1,2}}
+	\end{eqnarray*} 
+	که در آن جملاتی که در آنها مشتقگیری نسبت به اندیس 2 یا مختصات $y$ شده است، برابر با صفر هستند.
+}
+
+% شکل: قاعده‌ی چرخه‌ای نماد جایگشت (لوی-چیویتا) — هر دو جهت در یک دایره
+% حلقه‌ی بیرونی (آبی): جایگشت زوج (+)، حلقه‌ی درونی (قرمز): جایگشت فرد (-)
+% نیازمند: \usetikzlibrary{arrows.meta} در پیش‌گفتار
+% در صورت آینه‌شدن شکل در سند، آن را داخل \begin{LTR}...\end{LTR} قرار دهید.
+\begin{marginfigure}[-2cm]
+	\centering
+	\begin{tikzpicture}[line cap=round, scale=1.0,
+		>={Stealth[length=2.6mm, width=2mm, inset=0.5mm, round]}]
+		\def\radnum{1.5}   % شعاع جای‌گیری اعداد
+		\def\radout{1.6}   % شعاع حلقه‌ی بیرونی (زوج)
+		\def\radin{1.4}    % شعاع حلقه‌ی درونی (فرد)
+		
+		% اعداد روی پیرامون دایره
+		\node[circle, draw, font=\Large] at (90:\radnum)  {$1$};
+		\node[circle, draw, font=\Large] at (330:\radnum) {$2$};
+		\node[circle, draw, font=\Large] at (210:\radnum) {$3$};
+		% حلقه‌ی بیرونی (آبی): 1 → 2 → 3 → 1 ، جایگشت زوج (+1)
+		\draw[->, blue, line width=0.8pt]
+		(78:\radout)  arc[start angle=78,  end angle=-18,  radius=\radout];
+		\draw[->, blue, line width=0.8pt]
+		(318:\radout) arc[start angle=318, end angle=222, radius=\radout];
+		\draw[->, blue, line width=0.8pt]
+		(198:\radout) arc[start angle=198, end angle=102, radius=\radout];
+		
+		% حلقه‌ی درونی (قرمز): 1 → 3 → 2 → 1 ، جایگشت فرد (-1)
+		\draw[->, red, line width=0.8pt]
+		(108:\radin) arc[start angle=108, end angle=192, radius=\radin];
+		\draw[->, red, line width=0.8pt]
+		(228:\radin) arc[start angle=228, end angle=312, radius=\radin];
+		\draw[->, red, line width=0.8pt]
+		(348:\radin) arc[start angle=348, end angle=432, radius=\radin];
+		
+		% علامت‌های + و - در حوالی مرکز، بزرگ و خوانا
+		\node[text=blue, font=\LARGE\bfseries] at (-0.35, 0.05) {$+$};
+		\node[text=red,  font=\LARGE\bfseries] at ( 0.35,-0.05) {$-$};
+		
+		% راهنمای رنگ‌ها
+		\node[text=blue] at (0,-2.55)
+		{\small \RL{$\varepsilon_{ijk} = +1$}};
+		\node[text=red]  at (0,-3.05)
+		{\small \RL{$\varepsilon_{ijk} = -1$}};
+	\end{tikzpicture}
+	\caption{قاعده‌ی چرخه‌ای نماد جایگشت: حرکت در جهت حلقه‌ی بیرونی (آبی)
+		مثبت ($+1$) و حرکت در جهت حلقه‌ی درونی (قرمز) جایگشت منفی ($-1$)
+		می‌دهد.}
+	\label{fig:levi-civita-cycle}
+\end{marginfigure}
+
+\begin{equation}\label{eq:helmholtz-2d}
+	\begin{aligned}
+		u_x &= \frac{\partial \Phi}{\partial x} - \frac{\partial \Psi_2}{\partial z} \\[4pt]
+		u_y &= \frac{\partial \Psi_1}{\partial z} - \frac{\partial \Psi_3}{\partial x} \\[4pt]
+		u_z &= \frac{\partial \Phi}{\partial z} + \frac{\partial \Psi_2}{\partial x}
+	\end{aligned}
+\end{equation}
+ خواهد بود. تغییر مکان‌ها در امتداد محورهای $x$ و $z$ به دو تابع پتانسیل $\Phi$ و $(0, \Psi_2, 0)$ وابسته هستند. یعنی تغییر مکان در صفحه قائم توسط تابع پتانسیل موج \lr{P} و بخشی از تابع پتانسیل موج \lr{S} به وجود می‌آید. از این رو به این میدان تغییر مکان، موج \lr{P-SV} می‌گوئیم. از سوی دیگر تغییر مکان در امتداد عمود بر صفحه $(y)$   توسط تابع پتانسیل $(\Psi_1,0,\Psi_3)$ به‌وجود می‌آید. توابع پتانسیلی که $u_y$ را می‌سازند کاملاً از توابع پتانسیل سازنده $u_x$ و $u_z$ مجزا هستند و می‌توان گفت که جدا از هم منتشر می‌شوند. چون تغییر مکان $u_y$ توسط بخشی از تابع پتانسیل موج برشی $(\Psi_1, 0, \Psi_3)$ ایجاد می‌شود، آنرا بخش افقی موج برشی یا \lr{SH} می‌نامیم. با این حساب می‌توان نتیجه گرفت که موج \lr{P-SV} دارای تغییر مکان $(u_x, 0, u_z)$ و موج \lr{SH} دارای تغییر مکان $(0, u_y, 0)$ می‌باشد.
+
+چنانچه میدان تغییر مکان موج \lr{SH} را به تنهایی در معادله حرکت (معادله‌ی ناویه) قرار دهیم:
+
+
+
+\begin{equation}\label{eq:navier-y}
+	\rho \frac{\partial^2 u_y}{\partial t^2}
+	= (\lambda+\mu)\cancelto{0}{\frac{\partial}{\partial y}}\!\left(
+	\frac{\partial u_x}{\partial x} + \frac{\partial u_y}{\partial y}
+	+ \frac{\partial u_z}{\partial z}
+	\right)
+	+ \mu \nabla^2 u_y + f_2
+\end{equation}
+
+در رابطه‌ی بالا $f_2$ نیروی حجمی در راستای $y$ است، فرض می‌کنیم مسئله ما فاقد نیروی حجمی باشد، با این فرض رابطه‌ی \ref{eq:navier-y} به شکل زیر درمی‌آید
+
+\begin{equation}\label{eq:sh-wave}
+	\rho \frac{\partial^2 u_y}{\partial t^2} = \mu \nabla^2 u_y
+\end{equation}
+
+\begin{equation}\label{eq:sh-wave-beta}
+	\nabla^2 u_y = \frac{1}{\beta^2}\,\frac{\partial^2 u_y}{\partial t^2}
+\end{equation}
+
+بنابراین مسئله دارای سه تابع پتانسیل $\Phi$، $\Psi_2$ و $u_y$ خواهد بود که با به دست آوردن آنها می‌توان تغییر مکان هر نقطه را در مکان و هر زمان به دست آورد. از این به بعد $\Psi_2$ را با $\Psi$ نشان می‌دهیم. رابطه‌ی تنش با میدان تغییر مکان و توابع پتانسیل آن به صورت در خواهد آمد.
+
+\begin{flalign}\label{eq:sigma-zz}
+	\sigma_{zz}
+	= \lambda\,\vec{\nabla}\!\cdot\!\vec{u} + 2\mu\frac{\partial u_z}{\partial z}
+	= \frac{\lambda}{\alpha^2}\frac{\partial^2\Phi}{\partial t^2}
+	+ 2\mu\!\left(\frac{\partial^2\Phi}{\partial z^2}
+	+ \frac{\partial^2\Psi}{\partial x\,\partial z}\right) &&
+\end{flalign}
+
+\begin{flalign}\label{eq:sigma-zx}
+	\sigma_{zx}
+	= \mu\!\left(\frac{\partial u_z}{\partial x} + \frac{\partial u_x}{\partial z}\right)
+	= \mu\!\left(2\frac{\partial^2\Phi}{\partial x\,\partial z}
+	+ \frac{\partial^2\Psi}{\partial x^2}
+	- \frac{\partial^2\Psi}{\partial z^2}\right) &&
+\end{flalign}
+
+\begin{flalign}\label{eq:sigma-zy}
+	\sigma_{zy} = \mu\frac{\partial u_y}{\partial z} &&
+\end{flalign}
+
+\section{به دست آوردن تابع پتانسیل موج \lr{SH} در محیط دو لایه}
+حل معادله دیفرانسیل \ref{eq:sh-wave} به صورت زیر است. این جواب را با چندین روش از جمله استفاده از \textbf{تبدیل لاپلاس} می‌توان به دست آورد.
+
+\begin{equation}\label{eq:sh-plane-waves}
+	u_y = C_1 \exp\!\left[\, i\omega\!\left(t - \frac{\vec{x}\cdot\vec{k}_1}{\beta}\right)\right]
+	+ C_2 \exp\!\left[\, i\omega\!\left(t + \frac{\vec{x}\cdot\vec{k}_2}{\beta}\right)\right]
+\end{equation}
+
+فرق $\vec{k}_1$ و $\vec{k}_2$ در چیست؟ رابطه‌ی بالا را به عنوان تمرین به دست بیاورید.
+
+در رابطه‌ی \ref{eq:sh-plane-waves}، $\vec{x}$ بردار مکان در صفحه \lr{xz} می‌باشد، $\vec{k}_1$ و $\vec{k}_2$ بردارهای یکه و نشان دهنده امتداد انتشار موج هستند، $C_1$ و $C_2$ نیز دامنه این امواج می‌باشند. می‌توان بردارهای $\vec{k}_1$ و  $\vec{k}_2$ را به صورت زیر نیز نشان داد. 
+\begin{eqnarray*}
+\vec{k}_1=(\sin \phi_1⁡, \cos⁡ \phi_1) \\
+\vec{k}_2=(\sin \phi_2⁡, \cos⁡ \phi_2)
+\end{eqnarray*}
+
+می‌توان $\phi_1$ و $\phi_2$ را زاویه انتشار نسبت به امتداد قائم \lr{z} نامید. به مسئله خودمان باز می‌گردیم، فرض می‌کنیم موج $(u_y)_0$ را در نیم فضای 1 تولید کرده‌ایم، می‌خواهیم در هر یک از دو نیم فضای 1 و 2 تابع پتانسیل مربوط به آن نیم فضا را به دست آوریم. 
+
+% شکل: بازتاب و عبور موج SH در مرز دو نیم‌فضا (z=0)
+% نیازمند: \usetikzlibrary{angles, arrows.meta} در پیش‌گفتار
+% در صورت آینه‌شدن شکل در سند، آن را داخل \begin{LTR}...\end{LTR} قرار دهید.
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[line cap=round, scale=1.1,
+    % استایل نوک فلش‌ها: Stealth بزرگ با گوشه‌های نرم
+    >={Stealth[length=3.4mm, width=2.6mm, inset=0.7mm, round]}]
+    % زاویه‌ها نسبت به قائم
+    \def\angin{35}   % زاویه موج تابشی و بازتابی
+    \def\angtr{42}   % زاویه موج عبوری
+    \def\raylen{3.2} % طول پرتوها
+
+    % نقاط مرجع
+    \coordinate (O) at (0,0);
+    \coordinate (Zup)   at (0,3.6);
+    \coordinate (Zdown) at (0,-3.6);
+    \coordinate (I) at ({-\raylen*sin(\angin)},{\raylen*cos(\angin)});
+    \coordinate (R) at ({\raylen*sin(\angin)},{\raylen*cos(\angin)});
+    \coordinate (T) at ({\raylen*sin(\angtr)},{-\raylen*cos(\angtr)});
+
+    % محورهای مختصات (با خطوط ضخیم‌تر)
+    \draw[->, line width=0.9pt] (Zup) -- (Zdown) node[below right] {$z$};
+    \draw[->, line width=0.9pt] (-4.6,0) -- (4.6,0) node[below left] {$x$};
+    \node[left] at (-4.6,0) {$z=0$};
+
+    % پرتوها (انتهای فلش‌ها دقیقاً روی مبدأ)
+    \draw[->, line width=0.7pt] (I) -- (O);                          % موج تابشی
+    \node[above left] at (I) {$(u_y)_0$};
+    \draw[->, line width=0.7pt] (O) -- (R) node[above right] {$(u_y)_1$}; % موج بازتابی
+    \draw[->, line width=0.7pt] (O) -- (T) node[below right] {$(u_y)_2$}; % موج عبوری
+
+    % کمان زاویه‌ها؛ pic کمان را دقیقاً بین محور و پرتو رسم می‌کند
+    \pic [draw, angle radius=11mm, angle eccentricity=1.35,
+          pic text={$\varphi$}]   {angle = Zup--O--I};
+    \pic [draw, angle radius=8mm,  angle eccentricity=1.45,
+          pic text={$\varphi_1$}] {angle = R--O--Zup};
+    \pic [draw, angle radius=9mm,  angle eccentricity=1.42,
+          pic text={$\varphi_2$}] {angle = Zdown--O--T};
+
+    % خصوصیات دو محیط
+    \node[above=2pt] at (3.1,0) {$\mu_1,\rho_1,\beta_1$};
+    \node[below=2pt] at (3.1,0) {$\mu_2,\rho_2,\beta_2$};
+\end{tikzpicture}
+\caption{بازتاب و عبور موج SH تخت در مرز مشترک دو نیم‌فضای کشسان.}
+\label{fig:sh-reflection}
+\end{figure}
+
+بر اساس شرط تشعشع هیچ موجی نمی‌تواند از بینهایت به سوی حد فاصل دو محیط $(z=0)$ بتابد. توابع پتانسیل مربوط به موج‌های  $(u_y)_0$،  $(u_y)_1$  و $(u_y)_2$  عبارتند از
+
+\begin{align}
+	(u_y)_0 &= C_0 \exp\!\left[\, i\omega\!\left(
+	t - \frac{x\sin\varphi}{\beta_1} - \frac{z\cos\varphi}{\beta_1}
+	\right)\right] \label{eq:sh-incident} \\
+	(u_y)_1 &= C_1 \exp\!\left[\, i\omega\!\left(
+	t - \frac{x\sin\varphi_1}{\beta_1} + \frac{z\cos\varphi_1}{\beta_1}
+	\right)\right] \label{eq:sh-reflected} \\
+	(u_y)_2 &= C_2 \exp\!\left[\, i\omega\!\left(
+	t - \frac{x\sin\varphi_2}{\beta_2} - \frac{z\cos\varphi_2}{\beta_2}
+	\right)\right] \label{eq:sh-transmitted}
+\end{align}
+
+برای تعیین $\phi_1$ ،$\phi_2$ ، $C_1$ و $C_2$ سراغ شرایط مرزی در حد فاصل دو لایه می‌رویم، این شرایط مرزی عبارتند از پیوستگی تنش و پیوستگی تغییرمکان. 
+
+% شرط مرزی اول: پیوستگی تغییرمکان
+% شرط مرزی دوم: پیوستگی تنش برشی
+
+\begin{alignat}{2}
+	(u_y)_0 + (u_y)_1 &= (u_y)_2
+	&\;\biggr|_{z=0} \qquad & \text{(پیوستگی تغییرمکان)}
+	\label{eq:bc-displacement} \\
+	\mu_1 \frac{\partial}{\partial z}\bigl((u_y)_0 + (u_y)_1\bigr)
+	&= \mu_2 \frac{\partial (u_y)_2}{\partial z}
+	&\;\biggr|_{z=0} \qquad & \text{(پیوستگی تنش)}
+	\label{eq:bc-stress}
+\end{alignat}
+% یادداشت توضیحی درباره‌ی مؤلفه‌های تنش
+\begin{ntpoint}[مؤلفه‌های تنش روی مرز]
+	در موج SH تنها مؤلفه‌ی ناصفر تنش روی مرز، $\tau_{zy}$ است و همین
+	مؤلفه باید پیوسته باشد. دو مؤلفه‌ی دیگر به‌طور خودکار صفرند:
+\begin{equation*}
+	\tau_{zx} = \mu\left(\frac{\partial u_z}{\partial x}
+	+ \frac{\partial u_x}{\partial z}\right) = 0
+	\qquad , \qquad
+	\sigma_{zz} = \lambda\,\vec{\nabla}\!\cdot\!\vec{u}
+	+ 2\mu\frac{\partial u_z}{\partial z} = 0
+\end{equation*}
+		زیرا در این حالت $u_x = u_z = 0$ است و بنابراین شرط پیوستگی تنش به
+	رابطه‌ی~\eqref{eq:bc-stress} فرو می‌کاهد.
+\end{ntpoint}
+
+از جایگذاری \ref{eq:sh-incident}، \ref{eq:sh-reflected} و \ref{eq:sh-transmitted} در \ref{eq:bc-displacement} خواهیم داشت:
+
+\begin{equation}\label{eq:bc-disp-substituted}
+\begin{split}
+C_0 \exp\!\left[\, i\omega\!\left(t - \frac{x\sin\varphi}{\beta_1}\right)\right]
+&+ C_1 \exp\!\left[\, i\omega\!\left(t - \frac{x\sin\varphi_1}{\beta_1}\right)\right] \\
+&= C_2 \exp\!\left[\, i\omega\!\left(t - \frac{x\sin\varphi_2}{\beta_2}\right)\right]
+\end{split}
+\end{equation}
+
+از آنجا که این شرط مرزی باید در تمامی زمان‌ها و به ازای تمامی $x$ها برقرار باشد، $C_0$، $C_1$ و $C_2$ مستقل از مکان هستند و در نتیجه به شرط اِسنل\LTRfootnote{Snell} (رابطه‌ی \ref{eq:snell}) می‌رسیم. 
+
+\begin{equation}\label{eq:snell}
+	\frac{\sin\varphi}{\beta_1}
+	= \frac{\sin\varphi_1}{\beta_1}
+	= \frac{\sin\varphi_2}{\beta_2}
+\end{equation}
+
+بنابراین شرط اِسنل از پیوستگی تغییر مکان در امتداد یک لایه‌ی افقی به دست می‌آید. همچنین، 
+
+\begin{equation}\label{eq:snell-consequences}
+	\varphi_1 = \varphi
+	\qquad , \qquad
+	\frac{\sin\varphi_2}{\sin\varphi} = \frac{\beta_2}{\beta_1}
+\end{equation}
+
+بر اساس شرط پیوستگی تغییرمکان~\eqref{eq:bc-displacement}، پس از حذف
+عامل‌های نمایی مشترک از دو طرف رابطه‌ی~\eqref{eq:bc-disp-substituted}
+خواهیم داشت:
+\begin{equation}\label{eq:amplitude-continuity}
+	C_2 = C_0 + C_1
+\end{equation}
+
+برای جایگذاری \ref{eq:sh-incident}، \ref{eq:sh-reflected} و \ref{eq:sh-transmitted} در \ref{eq:bc-stress} نیز باید عبارت‌های زیر محاسبه شوند. 
+
+\begin{align}
+	\frac{\partial (u_y)_0}{\partial z}
+	&= C_0 \, i\omega\!\left(-\frac{\cos\varphi}{\beta_1}\right)
+	\exp\!\left[\, i\omega\!\left(
+	t - \frac{x\sin\varphi}{\beta_1} - \frac{z\cos\varphi}{\beta_1}
+	\right)\right] \label{eq:dv0dz} \\[4pt]
+	\frac{\partial (u_y)_1}{\partial z}
+	&= C_1 \, i\omega\!\left(+\frac{\cos\varphi}{\beta_1}\right)
+	\exp\!\left[\, i\omega\!\left(
+	t - \frac{x\sin\varphi}{\beta_1} + \frac{z\cos\varphi}{\beta_1}
+	\right)\right] \label{eq:dv1dz} \\[4pt]
+	\frac{\partial (u_y)_2}{\partial z}
+	&= C_2 \, i\omega\!\left(-\frac{\cos\varphi_2}{\beta_2}\right)
+	\exp\!\left[\, i\omega\!\left(
+	t - \frac{x\sin\varphi_2}{\beta_2} - \frac{z\cos\varphi_2}{\beta_2}
+	\right)\right] \label{eq:dv2dz}
+\end{align}
+
+در نتیجه:
+\begin{equation}\label{eq:bc-stress-substituted}
+	\mu_1\!\left(
+	-\,C_0\,\frac{\cos\varphi}{\beta_1}
+	+ C_1\,\frac{\cos\varphi}{\beta_1}
+	\right)
+	= -\,\mu_2\, C_2\, \frac{\cos\varphi_2}{\beta_2}
+\end{equation}
+
+دقت کنید که
+$\beta = \sqrt{\frac{\mu}{\rho}}
+\;\Longrightarrow\;
+\beta^2 = \frac{\mu}{\rho}
+\;\Longrightarrow\;
+\rho\beta = \frac{\mu}{\beta}$
+به حاصل ضرب چگالی در سرعت موج امپدانس\LTRfootnote{Impedance} گفته می‌شود. رابطه‌ی \ref{eq:bc-stress-substituted} به شکل زیر در می‌آید:
+
+\begin{equation}\label{eq:bc-stress-impedance}
+	-\,C_0\,\rho_1\beta_1\cos\varphi
+	+ C_1\,\rho_1\beta_1\cos\varphi
+	= -\,C_2\,\rho_2\beta_2\cos\varphi_2
+\end{equation}
+
+با جایگزین کردن $C_2$ از رابطه‌ی \ref{eq:amplitude-continuity} در رابطه‌ی \ref{eq:bc-stress-impedance}:
+
+\begin{align}
+	-\,C_0\,\rho_1\beta_1\cos\varphi
+	+ C_1\,\rho_1\beta_1\cos\varphi
+	&= -\,C_0\,\rho_2\beta_2\cos\varphi_2
+	- C_1\,\rho_2\beta_2\cos\varphi_2 \nonumber \\
+	C_0\bigl(-\rho_1\beta_1\cos\varphi + \rho_2\beta_2\cos\varphi_2\bigr)
+	&= -\,C_1\bigl(\rho_1\beta_1\cos\varphi + \rho_2\beta_2\cos\varphi_2\bigr) \nonumber \\
+	r_{ss} = \frac{C_1}{C_0}
+	&= \frac{\rho_1\beta_1\cos\varphi - \rho_2\beta_2\cos\varphi_2}
+	{\rho_1\beta_1\cos\varphi + \rho_2\beta_2\cos\varphi_2}
+	\label{eq:rss}
+\end{align}	
+
+نسبت دامنه‌ی موج بازتابیده از سطح به دامنه‌ی موج تابیده به سطح است 
+(شکل~\ref{fig:sh-reflection}). می‌توان گفت که که این نسبت دامنه‌ی موج تابیده شده را به دامنه موج بازتابیده تبدیل می‌کند. این ضریب را ضریب بازتاب می‌نامیم. اگر $C_1$ را از رابطه‌ی \ref{eq:amplitude-continuity} در رابطه‌ی \ref{eq:bc-stress-impedance} کنیم:
+
+\begin{equation}
+	2\,C_0\,\rho_1\beta_1\cos\varphi
+	= C_2\bigl(\rho_2\beta_2\cos\varphi_2 + \rho_1\beta_1\cos\varphi\bigr)
+\end{equation}
+در نتیجه:
+\begin{equation}\label{eq:bss}
+	b_{ss} = \frac{C_2}{C_0}
+	= \frac{2\,\rho_1\beta_1\cos\varphi}
+	{\rho_2\beta_2\cos\varphi_2 + \rho_1\beta_1\cos\varphi}
+\end{equation}
+
+$b_{ss}$ هم دامنه موج تابیده شده از محیط 1 را به دامنه‌ی موج انتقال یافته به محیط 2 تبدیل می‌کند (شکل~\ref{fig:sh-reflection}). به این ضریب، ضریب انتقال می‌گوئیم. همچنین:
+
+\begin{equation}\label{eq:cos-phi2}
+	\cos\varphi_2
+	= \sqrt{\,1 - \left(\frac{\beta_2}{\beta_1}\right)^{\!2}\sin^2\varphi\,}
+\end{equation}
+
+\subsection{بررسی حالات خاص برخورد موج \lr{SH} با حد فاصل دولایه}
+
+\begin{itemize}
+	\item چنانچه 	$\phi=0$ باشد، یعنی زاویه‌ی برخورد موج با مرز دو ناحیه به صورت قائم باشد، 
+
+\begin{align}
+	\varphi = 0 &\;\Longrightarrow\; \varphi_2 = 0 \nonumber \\
+	r_{ss} &= \frac{\rho_1\beta_1 - \rho_2\beta_2}{\rho_1\beta_1 + \rho_2\beta_2} \\
+	b_{ss} &= \frac{2\,\rho_1\beta_1}{\rho_1\beta_1 + \rho_2\beta_2}
+\end{align}
+	
+	\item چنانچه$\phi=\frac{\pi}{2}$ باشد، یعنی زاویه‌ی برخورد موج با مرز دو ناحیه به صورت افقی باشد آنگاه:
+
+\begin{align}
+	r_{ss} &= \frac{-\rho_2\beta_2\cos\varphi_2}{+\rho_2\beta_2\cos\varphi_2} = -1 \\
+	b_{ss} &= \frac{2\,\rho_1\beta_1\cos\varphi}
+	{\rho_2\beta_2\cos\varphi_2 + \rho_1\beta_1\cos\varphi} = 0
+\end{align}
+
+یعنی در این وضعیت تمامی موج با دامنه منفی بازتابیده و هیچ موجی انتقال نمی‌یابد.
+مقدار قدر مطلق دامنه‌ی موج بازتاب یافته هرگز بزرگتر از موج برخورد کننده نیست، اما دامنه‌ی موج شکسته شده می‌تواند بزرگتر از دامنه‌ی موج برخورد کننده باشد. (مثلاً در صورتیکه $\rho_1 \beta_1 > \rho_2 \beta_2$ در $\phi=0$) به عبارت دیگر اگر نیم‌فضای 2 از نیم‌فضای 1 نرم‌تر باشد، دامنه‌ی موج در نیم فضای 2 بیشتر از دامنه‌ی موج در نیم فضای 1 می‌شود. ضرایب $r_{ss}$ و $b_{ss}$ برای حالتی که $\beta_2<\beta_1$ باشد، در شکل \ref{fig:beta1_gt_beta2} نشان داده شده است.
+\begin{figure}
+	\includegraphics[width=0.5\textwidth]{reflectivity_transmittivity_coefficients_beta1_gt_beta2.png}
+	\caption{
+	ضرایب بازتاب $r_ss$ و انتقال $b_ss$ برای موج برخود کننده‌ی \lr{SH} در حالتی که $\beta_2<\beta_1$ باشد.
+	}
+	\label{fig:beta1_gt_beta2}
+\end{figure}
+\subsection{بازتاب کلی موج \lr{SH}}
+
+دقت کنید که بازتاب کلی یعنی
+ $\abs{r_{ss}}=1$،
+پیشتر دیدیم که بر اساس \ref{eq:snell-consequences}،
+$\frac{\sin \phi_2}{\sin \phi_1}=\frac{\beta_2}{\beta_1}$.
+بنابراین همچنانکه در \ref{eq:cos-phi2} دیدیم، 
+$\cos\varphi_2
+= \sqrt{\,1 - \left(\frac{\beta_2}{\beta_1}\right)^{\!2}\sin^2\varphi\,}$.
+
+حال، در شکل~\ref{fig:sh-reflection}، دو حالت زیر را در نظر بگیرید:
+\begin{itemize}
+	\item حالت 1 $\beta_2<\beta_1$:
+در این حالت $\cos⁡ \phi_2$، به ازای تمامی زوایای $\phi_1$ حقیقی است. در این حالت بازتاب کلی فقط به ازای
+ $\phi_1=\frac{\pi}{2}$
+  رخ می‌دهد.
+\end{itemize}
+\item حالت 2 $\beta_2>\beta_1$:
+در این حالت $\cos⁡ \phi_2$ تنها هنگامی حقیقی است که:
+
+\begin{align}
+	1 - \left(\frac{\beta_2}{\beta_1}\right)^{\!2}\sin^2\varphi_1 &> 0
+	\nonumber \\[3pt]
+	\Longrightarrow\quad
+	\left(\frac{\beta_2}{\beta_1}\right)^{\!2}\sin^2\varphi_1 &< 1
+	\nonumber \\[3pt]
+	\Longrightarrow\quad
+	\sin^2\varphi_1 &< \left(\frac{\beta_1}{\beta_2}\right)^{\!2}
+	\nonumber \\[3pt]
+	\Longrightarrow\quad
+	\sin\varphi_1 &< \frac{\beta_1}{\beta_2}
+	\nonumber \\[3pt]
+	\Longrightarrow\quad
+	\varphi_1 &< \arcsin\frac{\beta_1}{\beta_2} = \varphi^{*}
+	\qquad \text{زاویه‌ی بحرانی}
+	\label{eq:critical-angle}
+\end{align}
+
+% شکل: دو حالت شکست موج SH بر حسب نسبت سرعت دو محیط
+% نیازمند: \usetikzlibrary{angles, arrows.meta} و تعریف \abs با mathtools در پیش‌گفتار
+% در صورت آینه‌شدن شکل در سند، آن را داخل \begin{LTR}...\end{LTR} قرار دهید.
+\begin{figure}[htb]
+	\centering
+	\begin{tabular}{@{}p{0.46\linewidth}@{\hskip 12pt}p{0.46\linewidth}@{}}
+		% ----- شکل ۱ (ستون نخست: در متن راست‌به‌چپ، سمت راست) -----
+		\centering
+		\begin{tikzpicture}[line cap=round, scale=0.62,
+			>={Stealth[length=2.6mm, width=2mm, inset=0.5mm, round]}]
+			\def\angone{30} \def\angtwo{62} \def\raylen{2.9}
+			\coordinate (O)   at (0,0);
+			\coordinate (Zup) at (0,3.1);
+			\coordinate (Zdn) at (0,-3.1);
+			\coordinate (I) at ({-\raylen*sin(\angone)},{\raylen*cos(\angone)});
+			\coordinate (T) at ({\raylen*sin(\angtwo)},{-\raylen*cos(\angtwo)});
+			\draw[line width=0.8pt] (Zup) -- (Zdn);          % محور قائم
+			\draw[line width=0.8pt] (-3.1,0) -- (3.1,0);     % مرز مشترک
+			\draw[->, line width=0.7pt] (I) -- (O);          % پرتو برخوردی
+			\draw[->, line width=0.7pt] (O) -- (T);          % پرتو انتقالی
+			\pic [draw, angle radius=9mm, angle eccentricity=1.55,
+			pic text={$\varphi_1$}] {angle = Zup--O--I};
+			\pic [draw, angle radius=9mm, angle eccentricity=1.55,
+			pic text={$\varphi_2$}] {angle = Zdn--O--T};
+		\end{tikzpicture}
+		&
+		% ----- شکل ۲ (ستون دوم: سمت چپ) -----
+		\centering
+		\begin{tikzpicture}[line cap=round, scale=0.62,
+			>={Stealth[length=2.6mm, width=2mm, inset=0.5mm, round]}]
+			\def\angone{30} \def\angtwo{13} \def\raylen{2.9}
+			\coordinate (O)   at (0,0);
+			\coordinate (Zup) at (0,3.1);
+			\coordinate (Zdn) at (0,-3.1);
+			\coordinate (I) at ({-\raylen*sin(\angone)},{\raylen*cos(\angone)});
+			\coordinate (T) at ({\raylen*sin(\angtwo)},{-\raylen*cos(\angtwo)});
+			\draw[line width=0.8pt] (Zup) -- (Zdn);
+			\draw[line width=0.8pt] (-3.1,0) -- (3.1,0);
+			\draw[->, line width=0.7pt] (I) -- (O);          % پرتو برخوردی
+			\draw[->, line width=0.7pt] (O) -- (T);          % پرتو انتقالی
+			\pic [draw, angle radius=9mm, angle eccentricity=1.55,
+			pic text={$\varphi_1$}] {angle = Zup--O--I};
+			\pic [draw, angle radius=14mm, angle eccentricity=1.35,
+			pic text={$\varphi_2$}] {angle = Zdn--O--T};
+		\end{tikzpicture}
+		\tabularnewline[6pt]
+		% ----- رابطه‌ی سرعت‌ها -----
+		\centering $\beta_2 > \beta_1$
+		&
+		\centering $\beta_2 < \beta_1$
+		\tabularnewline[4pt]
+		% ----- توضیح زیر هر شکل -----
+		\small
+		در این حالت بازتاب کلی رخ می‌دهد، بازتاب کلی یعنی
+		$\abs{r_{ss}} = 1$.
+		&
+		\small
+		در این حالت $\cos\varphi_2$ به ازای تمامی زوایای $\varphi_1$
+		حقیقی است. در این حالت بازتاب کلی فقط به ازای
+		$\varphi_1 = \frac{\pi}{2}$ رخ می‌دهد.
+	\end{tabular}
+	\caption{دو حالت شکست موج SH بر حسب نسبت سرعت برشی دو محیط.}
+	\label{fig:refraction-cases}
+\end{figure}
+
+در حالت بازتاب کلی، موج انتقالی در لایه‌ی 2، همچنان از رابطه‌ی \ref{eq:sh-transmitted} پیروی می‌کند. پیشتر در رابطه‌ی اِسنل \ref{eq:snell} دیدیم
+$\frac{\sin\varphi_1}{\beta_1}=\frac{\sin\varphi_2}{\beta_2}$. 
+از جایگذاری \ref{eq:cos-phi2} و \ref{eq:snell} در رابطه‌ی \ref{eq:sh-transmitted} داریم
+
+\begin{equation}\label{eq:v2-postcritical}
+(u_y)_2 = C_2 \exp\!\left[\, i\omega\!\left(
+t - \frac{x\sin\varphi_1}{\beta_1}
+- \frac{1}{\beta_2}
+\underbrace{\left(1 - \left(\frac{\beta_2}{\beta_1}\right)^{\!2}
+\sin^2\varphi_1\right)^{\!\frac{1}{2}}}_{\text{موهومی}}
+\, z \right)\right]
+\end{equation}
+
+از آنجا که
+$\left(\frac{1}{\beta_2}\left(1 -
+\left(\frac{\beta_2}{\beta_1}\right)^{\!2}
+\sin^2\varphi_1\right)\right)^{\!\frac{1}{2}}$
+موهومی است،
+\begin{equation}\label{eq:imaginary-slowness}
+	\frac{1}{\beta_2}\left(1 -
+	\left(\frac{\beta_2}{\beta_1}\right)^{\!2}
+	\sin^2\varphi_1\right)^{\!\frac{1}{2}}
+	= \left(\left(\frac{1}{\beta_2}\right)^{\!2}
+	- \left(\frac{1}{\beta_1}\right)^{\!2}\sin^2\varphi_1\right)^{\!\frac{1}{2}}
+	= \pm\, i\left(\frac{\sin^2\varphi_1}{\beta_1^2}
+	- \frac{1}{\beta_2^2}\right)^{\!\frac{1}{2}}.
+\end{equation}
+در نتیجه
+\begin{equation}\label{eq:v2-factored}
+	\begin{split}
+		(u_y)_2 &= C_2 \exp\!\left[\, i\omega\!\left(
+		t - \frac{x\sin\varphi_1}{\beta_1}
+		- (\pm i)\left(\frac{\sin^2\varphi_1}{\beta_1^2}
+		- \frac{1}{\beta_2^2}\right)^{\!\frac{1}{2}} z
+		\right)\right] \\
+		&= C_2 \exp\!\left[\, i\omega\!\left(
+		t - \frac{x\sin\varphi_1}{\beta_1}\right)\right]
+		\times
+		\exp\!\left[\, -\,i\omega\,(\pm i)\left(
+		\frac{\sin^2\varphi_1}{\beta_1^2}
+		- \frac{1}{\beta_2^2}\right)^{\!\frac{1}{2}} z \right]
+	\end{split}
+\end{equation}
+
+\begin{equation}\label{eq:v2-evanescent}
+	\begin{split}
+		(u_y)_2 &= C_2 \exp\!\left[\, i\omega\!\left(
+		t - \frac{x\sin\varphi_1}{\beta_1}
+		- (\pm i)\left(\frac{\sin^2\varphi_1}{\beta_1^2}
+		- \frac{1}{\beta_2^2}\right)^{\!\frac{1}{2}} z
+		\right)\right] \\
+		&= C_2 \exp\!\left[\, i\omega\!\left(
+		t - \frac{x\sin\varphi_1}{\beta_1}\right)\right]
+		\times
+		\exp\!\left[\, \pm\,\omega\left(
+		\frac{\sin^2\varphi_1}{\beta_1^2}
+		- \frac{1}{\beta_2^2}\right)^{\!\frac{1}{2}} z \right]
+	\end{split}
+\end{equation}
+
+در رابطه‌ی \ref{eq:v2-factored} براساس شرط تشعشع تنها علامت $-$ برای $\omega$های مثبت و علامت $+$ برای $\omega$های منفی قابل قبول است. آرگومان مثبت برای تابع
+$\exp\!\left[\, \pm\,\omega\left(
+\frac{\sin^2\varphi_1}{\beta_1^2}
+- \frac{1}{\beta_2^2}\right)^{\!\frac{1}{2}} z \right]$
+ به معنای بزرگ شدن دامنه‌ی موج با افزایش عمق به سوی بینهایت می‌باشد. از این رو می‌توان به جای $\pm$ در این آرگومان از $-\frac{\omega}{\abs{\omega}}$ استفاده کرد. همچنین این به معنای استفاده از علامت $-$ در رابطه‌ی~\ref{eq:imaginary-slowness}
+  به ازای $\omega$های مثبت و استفاده از علامت $+$ به ازای $\omega$های منفی است یعنی در رابطه‌ی \ref{eq:imaginary-slowness} به جای $\pm$،   $-\frac{\omega}{\abs{\omega}}$
+  را قرار دهیم. برای محاسبه‌ی $r_{ss}$ نیز:
+
+\begin{equation}\label{eq:rss-postcritical}
+	\begin{split}
+		r_{ss} &= \frac{\rho_1\beta_1\cos\varphi_1 - \rho_2\beta_2\cos\varphi_2}
+		{\rho_1\beta_1\cos\varphi_1 + \rho_2\beta_2\cos\varphi_2} \\[6pt]
+		&= \frac{\rho_1\beta_1\cos\varphi_1
+			- i\left(-\dfrac{\omega}{\abs{\omega}}\right)\rho_2\beta_2
+			\left(\left(\dfrac{\beta_2}{\beta_1}\right)^{\!2}\sin^2\varphi_1 - 1\right)^{\!\frac{1}{2}}}
+		{\rho_1\beta_1\cos\varphi_1
+			+ i\left(-\dfrac{\omega}{\abs{\omega}}\right)\rho_2\beta_2
+			\left(\left(\dfrac{\beta_2}{\beta_1}\right)^{\!2}\sin^2\varphi_1 - 1\right)^{\!\frac{1}{2}}}
+	\end{split}
+\end{equation}
+از ریاضی مقدماتی می‌دانیم که
+
+\begin{equation*}
+	\frac{a - ib}{a + ib} = \exp\!\left[-2i\tan^{-1}\!\left(\frac{b}{a}\right)\right]
+\end{equation*}
+که در آن:
+\begin{align*}
+	a &= \rho_1\beta_1\cos\varphi_1 \\
+	b &= -\frac{\omega}{\abs{\omega}}\,\rho_2\beta_2
+	\left(\left(\frac{\beta_2}{\beta_1}\right)^{\!2}\sin^2\varphi_1 - 1\right)^{\!\frac{1}{2}} \\
+	b_1 &= -\rho_2\beta_2
+	\left(\left(\frac{\beta_2}{\beta_1}\right)^{\!2}\sin^2\varphi_1 - 1\right)^{\!\frac{1}{2}} \\
+	r_{ss} &= R(\varphi_1, \omega) + i\,I(\varphi_1, \omega) \\
+	R(\varphi_1) &= \frac{a^2 - b^2}{a^2 + b^2} \\
+	I(\varphi_1, \omega) &= \frac{-2ab}{a^2 + b^2}
+	= \frac{-2a b_1}{a^2 + b^2}\,\frac{\omega}{\abs{\omega}} \\
+	I(\varphi_1) &= \frac{-2a b_1}{a^2 + b^2}
+\end{align*}
+
+دقت کنید که $R$ مستقل از $\omega$ و $I$ وابسته به $\omega$ است. همانطور که انتظار داشتیم در حالتی که زاویه‌ی تابش از زاویه‌ی بحرانی بیشتر است $\abs{r_{ss}}=1$ می‌باشد. فاز این تابع به زاویه‌ی تابش بستگی دارد.   ضرایب $r_{ss}$ و $b_{ss}$ برای حالتی که $\beta_2>\beta_1$ باشد، در شکل \ref{fig:beta2_gt_beta1} نشان داده شده است، همچنین زاویه‌ی بحرانی بازتاب کلی $\phi^{*}$  نیز در این شکل‌ها مشخص شده است.
+
+
+\begin{figure}
+	\includegraphics[width=0.5\textwidth]{reflectivity_transmittivity_coefficients_beta2_gt_beta1.png}
+	\caption{
+		ضرایب بازتاب $r_ss$ و انتقال $b_ss$ برای موج برخود کننده‌ی \lr{SH} در حالتی که $\beta_2>\beta_1$ باشد. در این شکل‌، زاویه‌ی بحرانی $\phi^{*}$ نیز نمایش داده شده است.
+	}
+	\label{fig:beta2_gt_beta1}
+\end{figure}
+
+\subsection{تبدیل حل هارمونیک به حل برای ضربه‌ی واحد}
+
+
+برای آنکه از حالت \textbf{بار هارمونیک} به حالت \textbf{ضربه واحد} برسیم، از آموخته‌هایمان در تبدیل فوریه (روابط \ref{eq:fourier-inverse} و \ref{eq:fourier-forward}) استفاده می‌کنیم. این بار به جای رابطه‌ی هارمونیک موج وارد آمده به حد فاصل دو محیط~\ref{eq:sh-incident}، رابطه‌ی زیر را داریم:
+
+\begin{equation}
+	(u_y)_0 = F\!\left(t - \frac{x\sin\varphi}{\beta_1} - \frac{z\cos\varphi}{\beta_1}\right)
+\end{equation}
+
+تبدیل فوریه‌ی تابع $F(t)$ از رابطه‌ی~\ref{eq:fourier-inverse} به دست می‌آید:
+
+\begin{equation}\label{eq:fourier-inverse}
+	F(t) = \frac{1}{2\pi}
+	\int_{-\infty}^{+\infty} \bar{F}(\omega)\,
+	\exp(i\omega t)\, \mathrm{d}\omega
+\end{equation}
+و تبدیل معکوس فوریه‌ی تابع $\bar{F}(\omega)$ از رابطه‌ی~\ref{eq:fourier-forward} به دست می‌آید:
+\begin{equation}\label{eq:fourier-forward}
+	\bar{F}(\omega) =
+	\int_{-\infty}^{+\infty} F(t)\,
+	\exp(-i\omega t)\, \mathrm{d}t
+\end{equation}
+
+پس از آنکه $F(t)$ را به مولفه‌های فرکانسی تجزیه کردیم بازتاب و شکست هر مؤلفه‌ی آن را بررسی می‌کنیم. مولفه‌های فرکانسی تابع
+ $F\!\left(t - \frac{x\sin\varphi}{\beta_1} - \frac{z\cos\varphi}{\beta_1}\right)$
+ عبارتند از:
+\begin{equation}
+	\mathrm{d}(u_y)_0 = \frac{1}{2\pi}\,\bar{F}(\omega)
+	\exp\!\left(i\omega\!\left(
+	t - \frac{x\sin\varphi}{\beta_1} - \frac{z\cos\varphi}{\beta_1}
+	\right)\right) \mathrm{d}\omega
+\end{equation} 
+و بازتابیده‌ی آن،
+\begin{equation}
+	\mathrm{d}(u_y)_1 = \frac{1}{2\pi}\, r_{ss}\,\bar{F}(\omega)
+	\exp\!\left(i\omega\!\left(
+	t - \frac{x\sin\varphi}{\beta_1} - \frac{z\cos\varphi}{\beta_1}
+	\right)\right) \mathrm{d}\omega
+\end{equation}
+تا زمانی که $r_ss$ مستقل از فرکانس است (مثلا حالت $\beta_2<\beta_1$ یا $\phi<\phi^{*}$) حاصل انتگرال برابر است با:
+\begin{equation}
+	(u_y)_1 = r_{ss}\, F\!\left(t - \frac{x\sin\varphi}{\beta_1}
+	- \frac{z\cos\varphi}{\beta_1}\right)
+\end{equation}
+
+در این حالت شکل تابع بازتاب یافته مثل شکل تابع وارد آمده است. در زوایای بیشتر از زاویه‌ی بحرانی اما، 
+
+\begin{equation}
+	(u_y)_1 = \int_{-\infty}^{+\infty} \frac{1}{2\pi}
+	\bigl(R(\varphi) + i\,I(\varphi, \omega)\bigr)\,
+	\bar{F}(\omega)
+	\exp\!\left(i\omega\!\left(
+	t - \frac{x\sin\varphi}{\beta_1} - \frac{z\cos\varphi}{\beta_1}
+	\right)\right) \mathrm{d}\omega
+\end{equation}
+به ازای $x=0$  و $z=0$، 
+\begin{equation}\label{eq:v1-hilbert}
+	(u_y)_1 = R(\varphi_1)\, F(t)
+	+ I(\varphi)
+	\underbrace{\frac{1}{2\pi}
+		\int_{-\infty}^{+\infty} i\,\frac{\omega}{\abs{\omega}}\,
+		\bar{F}(\omega) \exp(i\omega t)\, \mathrm{d}\omega}_{\text{\lr{Hilbert Transform of}} F(t)}
+\end{equation}
+
+جمله‌ی دوم در رابطه‌ی \ref{eq:v1-hilbert} تبدیل هیلبرت $F(t)$ را نشان می‌دهد. به طور ساده می‌توان در حالت بازتاب کلی رابطه‌ی \ref{eq:v1-hilbert} را به صورت زیر نوشت.
+
+\begin{equation}
+	(u_y)_1 = R(\varphi_1)\, F(t) + I(\varphi)\, F_H(t)
+\end{equation}
+
+\begin{example}
+	فرض کنید دو لایه‌ی متوالی به مشخصات زیر داریم
+
+\begin{table}[htb]
+	\centering
+	\begin{tabular}{l|c|c}
+		\toprule
+		لایه ۱ & $\rho_1 = 2.8~\mathrm{g/cm^3}$ & $\beta_1 = 3.5~\mathrm{km/s}$ \\ \hline
+		لایه ۲ & $\rho_2 = 3.3~\mathrm{g/cm^3}$ & $\beta_2 = 4.7~\mathrm{km/s}$ \\
+		\bottomrule
+	\end{tabular}
+
+	\label{tab:layer-properties}
+\end{table}
+فرض کنید موج زیر به حد فاصل این دو لایه برخورد کند،
+\begin{marginfigure}
+	\centering
+	\includegraphics[width=\linewidth]{Fig_example1.pdf}
+	\caption{پالس تابیده شده به حد فاصل دو لایه}
+	\label{fig:example1}
+\end{marginfigure}
+
+\begin{latin}
+\begin{lstlisting}[language=Python, caption={Incident Pulse},
+	label={exmpl1:incident_wave}]
+	dt = 0.01
+	t = np.arange(0, 1.01, dt)
+	pad_length = 200
+	pad = np.zeros(pad_length)
+	signal = np.sin(2 * np.pi * t)
+	pulse = np.concatenate([pad, signal, pad])
+	time = np.arange(0,(2*pad.shape[0]+t.shape[0])*dt,dt)
+\end{lstlisting}
+\end{latin}
+پالس بازتاب یافته از سطح حد فاصل را بیابید.
+
+\end{example}
+
+\begin{solution}
+برای این منظور برنامه زیر را می‌نویسیم
+
+\begin{latin}
+\begin{lstlisting}[language=Python, caption={Reflected Pulse},
+	label={exmpl1:reflect_wave}]
+# ساخت پالس ورودی
+t = np.arange(0, 1.01, 0.01)
+pad = np.zeros(200)
+signal = np.sin(2 * np.pi * t)
+pulse = np.concatenate([pad, signal, pad])
+hpulse = hilbert(pulse)
+
+
+t = np.arange(0, 5.01, 0.01)
+beta1 = 3.5
+beta2 = 4.7
+rho1 = 2.8
+rho2 = 3.3
+phi_star = np.degrees(np.arcsin(beta1 / beta2))   # ~48.13
+phi_step = 5
+
+
+phi_list = np.arange(0, 90 + phi_step, phi_step)
+phi_list = np.sort(np.append(phi_list, phi_star))
+n_plot = len(phi_list)
+
+fig, axes = plt.subplots(n_plot, 1, figsize=(3, 6), sharey=True)
+
+for i_plot, phi in enumerate(phi_list):
+if np.sin(np.radians(phi)) < np.sin(np.radians(phi_star)):
+phi2 = np.degrees(np.arcsin(beta2 * np.sin(np.radians(phi)) / beta1))
+rss = ((rho1 * beta1 * np.cos(np.radians(phi))
+- rho2 * beta2 * np.cos(np.radians(phi2)))
+/ (rho1 * beta1 * np.cos(np.radians(phi))
++ rho2 * beta2 * np.cos(np.radians(phi2))))
+rpulse = rss * pulse
+else:
+a = rho1 * beta1 * np.cos(np.radians(phi))
+b1 = -rho2 * beta2 * np.sqrt(
+(beta2 / beta1)**2 * np.sin(np.radians(phi))**2 - 1)
+R = (a**2 - b1**2) / (a**2 + b1**2)
+I = -2 * a * b1 / (a**2 + b1**2)
+rpulse = R * pulse + I * np.imag(hpulse)
+
+
+is_critical = np.isclose(phi, phi_star)
+color = 'red' if is_critical else 'tab:blue'
+
+ax = axes[i_plot]
+ax.plot(t, rpulse, color=color,clip_on=False)
+ax.set_ylim(-1.1, 1.1)
+ax.text(-0.15, 0, f'{phi:.2f}', ha='right', va='center',
+color=color, fontweight='bold' if is_critical else 'normal')
+ax.axis('off')
+
+\end{lstlisting}
+\end{latin}
+
+\begin{marginfigure}
+	\centering
+	\includegraphics[width=\linewidth]{Fig_example1_results.pdf}
+	\caption{تا رسیدن به زاویه‌ی بحرانی هیچگونه به هم ریختگی در فاز موج بازتاب یافته مشاهده نمی‌شود، در زاویه‌ی بحرانی (حدود $48.13$ درجه) فاز به هم می‌ریزد}
+	\label{fig:example1_results}
+\end{marginfigure}
+
+همانطور که در شکل~\ref{fig:example1_results} دیده می‌شود تا رسیدن به زاویه‌ی بحرانی هیچگونه به هم ریختگی در فاز موج بازتاب یافته مشاهده نمی‌شود، در زاویه‌ی بحرانی (حدود $48.13$ درجه) فاز به هم می‌ریزد 
+
+\end{solution}
+
+\subsection{بازتاب امواج \lr{P} از سطح آزاد}
+
+\begin{align}
+	\phi_0 &= A_0 \exp\!\left[\, i\omega\!\left(
+	t - \frac{x\sin\varphi}{\alpha} - \frac{z\cos\varphi}{\alpha}
+	\right)\right]
+	&& \text{موج P تابیده}
+	\label{eq:p-incident} \\[4pt]
+	\phi_1 &= A_1 \exp\!\left[\, i\omega\!\left(
+	t - \frac{x\sin\varphi_1}{\alpha} + \frac{z\cos\varphi_1}{\alpha}
+	\right)\right]
+	&& \text{موج P بازتابیده}
+	\label{eq:p-reflected} \\[4pt]
+	\psi_1 &= B_1 \exp\!\left[\, i\omega\!\left(
+	t - \frac{x\sin\varphi'_1}{\beta} + \frac{z\cos\varphi'_1}{\beta}
+	\right)\right]
+	&& \text{موج SV بازتابیده}
+	\label{eq:sv-reflected}
+\end{align}
+در $z=0$ شرط مرزی عبارتست از صفر شدن تنش قائم و مماسی، یعنی $\sigma_{zz}=0$ و $\sigma_{zx}=0$ و هیچ شرط مرزی تغییرمکان نداریم. پیشتر دیدیم که روابط تنش را می‌توان برحسب توابع پتانسیل ناشی از تجزیه هلم‌هولتز به صورت روابط‍‍~\ref{eq:sigma-zz} و \ref{eq:sigma-zx} نوشت. توابع پتانسیلی که در روابط تنش قرار می‌گیرد به شرح زیر هستند:
+
+\begin{align*}
+	\phi &= \phi_0 + \phi_1 \\
+	\psi &= \psi_1
+\end{align*}
+
+\begin{equation*}
+	\begin{split}
+		\phi &= A_0 \exp\!\left[\, i\omega\!\left(
+		t - \frac{\sin\varphi}{\alpha}x - \frac{\cos\varphi}{\alpha}z
+		\right)\right] \\
+		&\quad + A_1 \exp\!\left[\, i\omega\!\left(
+		t - \frac{\sin\varphi_1}{\alpha}x + \frac{\cos\varphi_1}{\alpha}z
+		\right)\right]
+	\end{split}
+\end{equation*}
+
+\begin{equation}\label{eq:d2phi-dt2}
+	\begin{split}
+		\frac{\partial^2\phi}{\partial t^2}
+		&= -A_0\,\omega^2 \exp\!\left[\, i\omega\!\left(
+		t - \frac{\sin\varphi}{\alpha}x - \frac{\cos\varphi}{\alpha}z
+		\right)\right] \\
+		&\quad - A_1\,\omega^2 \exp\!\left[\, i\omega\!\left(
+		t - \frac{\sin\varphi_1}{\alpha}x + \frac{\cos\varphi_1}{\alpha}z
+		\right)\right]
+	\end{split}
+\end{equation}
+
+\begin{equation}\label{eq:d2phi-dz2}
+	\begin{split}
+		\frac{\partial^2\phi}{\partial z^2}
+		&= -A_0\,\omega^2\,\frac{\cos^2\varphi}{\alpha^2}
+		\times \exp\!\left[\, i\omega\!\left(
+		t - \frac{\sin\varphi}{\alpha}x - \frac{\cos\varphi}{\alpha}z
+		\right)\right] \\
+		&\quad - A_1\,\omega^2\,\frac{\cos^2\varphi_1}{\alpha^2}
+		\times \exp\!\left[\, i\omega\!\left(
+		t - \frac{\sin\varphi_1}{\alpha}x + \frac{\cos\varphi_1}{\alpha}z
+		\right)\right]
+	\end{split}
+\end{equation}
+
+\begin{equation}\label{eq:d2psi-dxdz}
+	\frac{\partial^2\psi}{\partial x\,\partial z}
+	= \frac{\cos\varphi'_1 \sin\varphi'_1}{\beta^2}\,
+	B_1\,\omega^2 \exp\!\left[\, i\omega\!\left(
+	t - \frac{\sin\varphi'_1}{\beta}x + \frac{\cos\varphi'_1}{\beta}z
+	\right)\right]
+\end{equation}
+
+\begin{equation}\label{eq:d2phi-dxdz}
+	\begin{split}
+		\frac{\partial^2\phi}{\partial x\,\partial z}
+		&= -A_0\,\omega^2\,\frac{\sin\varphi\cos\varphi}{\alpha^2}
+		\exp\!\left[\, i\omega\!\left(
+		t - \frac{\sin\varphi}{\alpha}x - \frac{\cos\varphi}{\alpha}z
+		\right)\right] \\
+		&\quad + A_1\,\omega^2\,\frac{\sin\varphi_1\cos\varphi_1}{\alpha^2}
+		\exp\!\left[\, i\omega\!\left(
+		t - \frac{\sin\varphi_1}{\alpha}x + \frac{\cos\varphi_1}{\alpha}z
+		\right)\right]
+	\end{split}
+\end{equation}
+
+\begin{equation}\label{eq:d2psi-dx2}
+	\frac{\partial^2\psi}{\partial x^2}
+	= -B_1\,\omega^2\,\frac{\sin^2\varphi'_1}{\beta^2}
+	\exp\!\left[\, i\omega\!\left(
+	t - \frac{x\sin\varphi'_1}{\beta} + \frac{z\cos\varphi'_1}{\beta}
+	\right)\right]
+\end{equation}
+
+\begin{equation}\label{eq:d2psi-dz2}
+	\frac{\partial^2\psi}{\partial z^2}
+	= -B_1\,\omega^2\,\frac{\cos^2\varphi'_1}{\beta^2}
+	\exp\!\left[\, i\omega\!\left(
+	t - \frac{x\sin\varphi'_1}{\beta} + \frac{z\cos\varphi'_1}{\beta}
+	\right)\right]
+\end{equation}
+
+بر اساس روابط فوق می‌توان شرایط مرزی را در $z=0$ اعمال کرد، برای شرط $σ_{zz}=0$ با جایگذاری \ref{eq:d2phi-dt2}،  \ref{eq:d2phi-dz2} و \ref{eq:d2psi-dxdz} در \ref{eq:sigma-zz} داریم:
+
+\begin{equation}\label{eq:free-surface-szz}
+	\begin{split}
+		\frac{\lambda}{\alpha^2}\biggl\{
+		&-A_0\,\omega^2 \exp\!\left[\, i\omega\!\left(
+		t - \frac{\sin\varphi}{\alpha}x\right)\right]
+		- A_1\,\omega^2 \exp\!\left[\, i\omega\!\left(
+		t - \frac{\sin\varphi_1}{\alpha}x\right)\right]
+		\biggr\} \\
+		+ 2\mu\biggl\{
+		&-A_0\,\omega^2\,\frac{\cos^2\varphi}{\alpha^2}
+		\times \exp\!\left[\, i\omega\!\left(
+		t - \frac{\sin\varphi}{\alpha}x\right)\right] \\
+		&- A_1\,\omega^2\,\frac{\cos^2\varphi_1}{\alpha^2}
+		\times \exp\!\left[\, i\omega\!\left(
+		t - \frac{\sin\varphi_1}{\alpha}x\right)\right] \\
+		&+ B_1\,\frac{\cos\varphi'_1 \sin\varphi'_1}{\beta^2}\,
+		\omega^2 \exp\!\left[\, i\omega\!\left(
+		t - \frac{\sin\varphi'_1}{\beta}x\right)\right]
+		\biggr\} = 0
+	\end{split}
+\end{equation}
+
+ و همچنین برای شرط  $\sigma_{zx}=0$ با جایگذاری \ref{eq:d2psi-dxdz}، \ref{eq:d2psi-dx2}، \ref{eq:d2psi-dz2} در \ref{eq:sigma-zx} خواهیم داشت،
+ 
+\begin{equation}\label{eq:free-surface-szx}
+	\begin{split}
+		\mu\biggl(2\frac{\partial^2\Phi}{\partial x\,\partial z}
+		+ \frac{\partial^2\Psi}{\partial x^2}
+		- \frac{\partial^2\Psi}{\partial z^2}\biggr)
+		= \mu\biggl\{
+		&-2A_0\,\omega^2\,\frac{\sin\varphi\cos\varphi}{\alpha^2}
+		\exp\!\left[\, i\omega\!\left(
+		t - \frac{\sin\varphi}{\alpha}x\right)\right] \\
+		&+ 2A_1\,\omega^2\,\frac{\sin\varphi_1\cos\varphi_1}{\alpha^2}
+		\exp\!\left[\, i\omega\!\left(
+		t - \frac{\sin\varphi_1}{\alpha}x\right)\right] \\
+		&- B_1\,\omega^2\,\frac{\sin^2\varphi'_1}{\beta^2}
+		\exp\!\left[\, i\omega\!\left(
+		t - \frac{\sin\varphi'_1}{\beta}x\right)\right] \\
+		&+ B_1\,\omega^2\,\frac{\cos^2\varphi'_1}{\beta^2}
+		\exp\!\left[\, i\omega\!\left(
+		t - \frac{\sin\varphi'_1}{\beta}x\right)\right]
+		\biggr\}
+	\end{split}
+\end{equation}
+
+از دو معادله‌ی~\ref{eq:free-surface-szz} و \ref{eq:free-surface-szx} نتیجه می‌گیریم که:
+\begin{equation}\label{eq:snell-psv}
+	\frac{\sin\varphi}{\alpha}
+	= \frac{\sin\varphi_1}{\alpha}
+	= \frac{\sin\varphi'_1}{\beta}
+\end{equation}
+که از آن نتیجه می‌شود: 	$\varphi_1 = \varphi$ و $\frac{\sin\varphi'_1}{\sin\varphi_1} = \frac{\beta}{\alpha}$ و
+ \begin{equation*}
+ \varphi'_1 = \sin^{-1}\!\Biggl(\,
+\underbrace{\frac{\beta}{\alpha}}_{<\,1}
+\sin\varphi_1 \Biggr) < \varphi_1	
+ \end{equation*}
+ بدین ترتیب معادلات $\sigma_{zz}$ و $\sigma_{zx}$ به شکل زیر در می‌آیند، به طور خاص رابطه‌ی 
+ \ref{eq:free-surface-szz} به صورت:
+ \begin{equation}
+ 	\frac{\lambda}{\alpha^2}(A_0 + A_1)
+ 	+ 2\mu\biggl\{(A_0 + A_1)\frac{\cos^2\varphi}{\alpha^2}
+ 	- B_1\,\frac{\cos\varphi'_1 \sin\varphi'_1}{\beta^2}\biggr\} = 0
+ \end{equation}
+و \ref{eq:free-surface-szz} بصورت
+ \begin{equation}
+ 	\frac{1}{\alpha^2}(A_0 + A_1)
+ 	+ \frac{2\mu}{\lambda}\biggl\{(A_0 + A_1)\frac{\cos^2\varphi}{\alpha^2}
+ 	- B_1\,\frac{\cos\varphi'_1 \sin\varphi'_1}{\beta^2}\biggr\} = 0
+ \end{equation}
+ در خواهند آمد. با توجه به اینکه
+ $\alpha^2 = \frac{\lambda + 2\mu}{\rho}$
+ نتیجه می‌شود
+ $\lambda = \rho\alpha^2 - 2\mu$
+ و همچنین از 
+ $\beta^2 = \frac{\mu}{\rho}$
+ نتیجه می‌شود
+ $\mu = \rho\beta^2$
+و رابطه‌ی بین مدول برشی و مدول حجمی به صورت زیر بین سرعت موج برشی و سرعت موج فشاری در می‌آید.
+\begin{equation}
+	\frac{2\mu}{\lambda}
+	= \frac{2\rho\beta^2}{\rho\alpha^2 - 2\rho\beta^2}
+	= \frac{2\beta^2}{\alpha^2 - 2\beta^2}
+\end{equation}
+ از این رو معادلات~\ref{eq:free-surface-szz} و \ref{eq:free-surface-szx} به صورت زیر در می‌آیند
+ 
+\begin{align}
+\frac{1}{\alpha^2}(A_0 + A_1)
++ \frac{2\beta^2}{\alpha^2 - 2\beta^2}
+\biggl\{(A_0 + A_1)\frac{\cos^2\varphi}{\alpha^2}
+- B_1\,\frac{\cos\varphi'_1 \sin\varphi'_1}{\beta^2}\biggr\} &= 0
+\tag{\ref{eq:free-surface-szz} مجدد} \\[6pt]
+\left(\frac{A_0 + A_1}{\alpha^2}\right)
+\left(1 + \frac{2\beta^2}{\alpha^2 - 2\beta^2}
+\times \cos^2\varphi\right)
+- \frac{B_1}{\beta^2}
+\times \left(\frac{2\beta^2}{\alpha^2 - 2\beta^2}
+\cos\varphi'_1 \sin\varphi'_1\right) &= 0
+\tag{\ref{eq:free-surface-szz} مجدد}
+\end{align}
+دقت کنید،
+\begin{equation}
+	\begin{split}
+		1 + \frac{2\beta^2}{\alpha^2 - 2\beta^2} \times \cos^2\varphi
+		&= \frac{2\beta^2}{\alpha^2 - 2\beta^2}
+		\left(\frac{\alpha^2 - 2\beta^2}{2\beta^2} + \cos^2\varphi\right) \\
+		&= \frac{\beta^2}{\alpha^2 - 2\beta^2}
+		\Biggl(\,
+		\underbrace{\frac{\alpha^2}{\beta^2}}_{\gamma}
+		\underbrace{\,-\,2 + 2\times\cos^2\varphi\,}_{-2\sin^2\varphi}
+		\Biggr)
+	\end{split}
+\end{equation}
+
+\begin{equation}
+	\frac{\alpha^2 - 2\beta^2}{\beta^2} = \gamma - 2
+	\;\Longrightarrow\;
+	\frac{\beta^2}{\alpha^2 - 2\beta^2} = \frac{1}{\gamma - 2}
+\end{equation}
+در نتیجه
+\begin{equation}
+	1 + \frac{2\beta^2}{\alpha^2 - 2\beta^2} \times \cos^2\varphi
+	= \frac{\gamma - 2\sin^2\varphi}{\gamma - 2}
+\end{equation}
+در نهایت رابطه‌ی \ref{eq:free-surface-szz} به شکل زیر در می‌آید:
+
+\begin{align}
+	\left(\frac{A_0 + A_1}{\alpha^2}\right)
+	\left(\frac{\gamma - 2\sin^2\varphi}{\gamma - 2}\right)
+	- \frac{B_1}{\beta^2}
+	\times \left(\frac{2}{\gamma - 2}\cos\varphi'_1 \sin\varphi'_1\right)
+	&= 0
+	\tag{\ref{eq:free-surface-szz} مجدد} \\[6pt]
+	(A_0 + A_1)\bigl(\gamma - 2\sin^2\varphi\bigr)
+	- B_1 \times \bigl(2\gamma\cos\varphi'_1 \sin\varphi'_1\bigr)
+	&= 0
+	\tag{\ref{eq:free-surface-szz} مجدد} \\[6pt]
+	\left(\frac{A_1}{A_0}\right)\bigl(\gamma - 2\sin^2\varphi\bigr)
+	- \left(\frac{B_1}{A_0}\right)
+	\times \bigl(2\gamma\cos\varphi'_1 \sin\varphi'_1\bigr)
+	&= 2\sin^2\varphi - \gamma
+	\tag{\ref{eq:free-surface-szz} مجدد}
+\end{align}
+همچنین 
+\begin{align}
+	\sigma_{zx}
+	= 2\times(A_1 - A_0)\frac{\sin\varphi\cos\varphi}{\alpha^2}
+	+ B_1\left(\frac{\cos^2\varphi'_1}{\beta^2}
+	- \frac{\sin^2\varphi'_1}{\beta^2}\right)
+	&= 0
+	\tag{\ref{eq:free-surface-szx} مجدد} \\[6pt]
+	2\sin\varphi\cos\varphi\times(A_1 - A_0)
+	+ \gamma B_1\bigl(1 - 2\sin^2\varphi'_1\bigr)
+	&= 0
+	\tag{\ref{eq:free-surface-szx} مجدد}
+\end{align}
+بر اساس رابطه‌ی~\ref{eq:snell-psv}، $\frac{\sin\varphi_1}{\alpha} = \frac{\sin\varphi'_1}{\beta}$ و $2\times\sin^2\varphi'_1 = \frac{2\sin^2\varphi_1}{\gamma}$
+
+\begin{align}
+	2\sin\varphi\cos\varphi\times(A_1 - A_0)
+	+ B_1\bigl(\gamma - 2\sin^2\varphi_1\bigr)
+	&= 0
+	\tag{\ref{eq:free-surface-szx} مجدد} \\[6pt]
+	\left(\frac{A_1}{A_0}\right)2\sin\varphi\cos\varphi
+	+ \left(\frac{B_1}{A_0}\right)\bigl(\gamma - 2\sin^2\varphi_1\bigr)
+	&= 2\sin\varphi\cos\varphi
+	\tag{\ref{eq:free-surface-szx} مجدد}
+\end{align}
+
+چنانچه روابط‍~\ref{eq:free-surface-szz} و \ref{eq:free-surface-szx} را در یک ماتریس بچینیم:
+
+\begin{equation}\label{eq:psv-matrix}
+	\begin{bmatrix}
+		2\sin\varphi\cos\varphi & \gamma - 2\sin^2\varphi_1 \\[6pt]
+		\gamma - 2\sin^2\varphi & -2\sin\varphi\,(\gamma - \sin^2\varphi)^{\frac{1}{2}}
+	\end{bmatrix}
+	\begin{bmatrix}
+		\dfrac{A_1}{A_0} \\[10pt]
+		\dfrac{B_1}{A_0}
+	\end{bmatrix}
+	=
+	\begin{bmatrix}
+		2\sin\varphi\cos\varphi \\[6pt]
+		2\sin^2\varphi - \gamma
+	\end{bmatrix}
+\end{equation}
+و نتیجه‌ی آن عبارتست از:
+\begin{equation}\label{eq:pp-reflection}
+	\frac{A_1}{A_0}
+	= \frac{4\sin^2\varphi\cos\varphi\,(\gamma - \sin^2\varphi)^{\frac{1}{2}}
+		- \bigl(\gamma - 2\sin^2\varphi_1\bigr)^2}
+	{4\sin^2\varphi\cos\varphi\,(\gamma - \sin^2\varphi)^{\frac{1}{2}}
+		+ \bigl(\gamma - 2\sin^2\varphi_1\bigr)^2}
+\end{equation}
+
+\begin{equation}\label{eq:ps-conversion}
+	\frac{B_1}{A_0}
+	= \frac{4\sin\varphi\cos\varphi\,\bigl(\gamma - 2\sin^2\varphi_1\bigr)}
+	{4\sin^2\varphi\cos\varphi\,(\gamma - \sin^2\varphi)^{\frac{1}{2}}
+		+ \bigl(\gamma - 2\sin^2\varphi_1\bigr)^2}
+\end{equation}
+
+نسبت‌های $\frac{A_0}{A_1}$ و $\frac{B_1}{A_0}$ نسبت توابع پتانسیل $\Phi$ و $\Psi$ هستند، حال آنکه دامنه‌ی امواج $P$ و $S$ به ترتیب از $\vec{\nabla}\Phi$ و $\vec{\nabla}\times\vec{\Psi}$
+به دست می‌آید. 
+\begin{table}[htb]
+	\centering
+	\begin{tabular}{rc}
+		\toprule
+		دامنه‌ی موج P وارده & $-\dfrac{i\omega}{\alpha}A_0$ \\[8pt]
+		دامنه‌ی موج P بازتابیده & $-\dfrac{i\omega}{\alpha}A_1$ \\[8pt]
+		دامنه‌ی موج SV بازتابیده & $-\dfrac{i\omega}{\beta}B_1$ \\
+		\bottomrule
+	\end{tabular}
+	\caption{دامنه‌ی جابه‌جایی امواج در مسئله‌ی بازتاب از سطح آزاد.}
+	\label{tab:wave-amplitudes}
+\end{table}
+از این روی:
+\begin{align}
+	R_{PP} &= \frac{-\dfrac{i\omega}{\alpha} A_1}{-\dfrac{i\omega}{\alpha} A_0}
+	= \frac{A_1}{A_0} \\[8pt]
+	R_{PS} &= \frac{-\dfrac{i\omega}{\beta} B_1}{-\dfrac{i\omega}{\alpha} A_0}
+	= \frac{\alpha}{\beta}\,\frac{B_1}{A_0}
+\end{align}
+
+$R_{PP}$ و $R_{PS}$ به ازای تمامی فرکانس‌ها حقیقی و مستقل از فرکانس
+هستند، $R_{PS}$ هم همواره مثبت است. در $\varphi = 0$ و $\varphi = \frac{\pi}{2}$، $R_{PP} = -1$ و $R_{PS} = 0$ است. در این حالت‌ها تنها موج P وجود دارد. با این اوصاف جابجایی موج تابیده‌شده‌ی \lr{P}، موج بازتابیده \lr{P} و موج بازتابیده SV برابر است با:
+
+\begin{align}
+	\vec{u}_0 &= \vec{\nabla}\Phi_0
+	= -\frac{i\omega}{\alpha} A_0
+	\exp\!\left[\, i\omega\!\left(
+	t - \frac{\sin\varphi}{\alpha}x - \frac{\cos\varphi}{\alpha}z
+	\right)\right] \vec{K}_0 \\[6pt]
+	\vec{u}_1 &= \vec{\nabla}\Phi_1
+	= -\frac{i\omega}{\alpha}\, R_{PP}\, A_0
+	\exp\!\left[\, i\omega\!\left(
+	t - \frac{\sin\varphi}{\alpha}x + \frac{\cos\varphi}{\alpha}z
+	\right)\right] \vec{K}_1 \\[6pt]
+	\vec{u}\,'_1 &= \vec{\nabla}\times\vec{\Psi}
+	= -\frac{i\omega}{\alpha}\, R_{PS}\, A_0
+	\exp\!\left[\, i\omega\!\left(
+	t - \frac{\sin\varphi'}{\alpha}x + \frac{\cos\varphi'}{\alpha}z
+	\right)\right] \vec{K}'_1
+	\times \Bigl(0,\,
+	\underbrace{1}_{\text{Related to } \psi_2 \text{ indicating SV-wave}}
+	,\, 0\Bigr)
+\end{align}
+\end{itemize}
+

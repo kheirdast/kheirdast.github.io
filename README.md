@@ -10,7 +10,7 @@ GitHub builds the site by itself. Save a file here and the page updates a minute
 2. Change the title and write the text.
 3. Press **Commit changes**.
 
-The post appears on the Posts page and on the home page.
+The post appears on the Posts page.
 
 - **Image:** upload it to `images/`, then write `![what it shows](/images/my-figure.png)`
 - **Equations:** add the line `math: true` under the title, then write `$$ \tau = \mu \sigma_n $$`
@@ -25,8 +25,15 @@ Use **Edit this page** at the bottom of any page, or open the file directly:
 | About, Contact, فارسی | `About.md`, `Contact.md`, `Persian.md` |
 | Publications | `_data/publications.yml` |
 | CV | `_data/cv.yml` (its publications come from `publications.yml`) |
-| Courses | `_data/courses.yml`, with the PDFs in `courses/english` and `courses/french` |
+| Codes | `Codes.md` |
+| Courses | `_data/courses.yml`, with one folder per topic in `courses/` |
 | Menu, links, job title | `_config.yml` |
 | Colours | the first lines of `assets/style.css` |
 
 In the `.md` pages, every line that starts with `##` opens a new box.
+
+## Folders
+
+- `courses/`: course PDFs. LaTeX sources are in each topic's `source/` folder and are not published on the site.
+- `persian/`: Persian documents, organised the same way.
+- `files/`: papers and older documents. `images/` and `media/`: figures and videos.

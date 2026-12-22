@@ -1,0 +1,1676 @@
+\chapter{روش بازتاب، روش بازتاب و انتقال از محیط لایه لایه}
+نتایج فصل قبل با کمی تغییرات برای جبهه موج کروی نیز قابل استفاده است. به منظور ساده‌سازی فرمولاسیون، فرض می‌کنیم با موج \lr{P} در محیط مایع سر و کار داریم.
+
+\section{ضرایب بازتاب و انتشار موج \lr{P-SV} و موج \lr{SH}}
+تا اینجا مسئله‌ای که شامل یک تابع پتانسیل بود را مورد مطالعه قرار
+دادیم، در ادامه می‌خواهیم انتشار موج \lr{P-SV} و \lr{SH} را 
+مورد مطالعه قرار دهیم. برای این منظور ابتدا یک حد فاصل را در نظر می‌گیریم که دو نیم‌فضای همگن را از بکدیگر جداکرده‌اند و برای این حدفاصل، ضرایب بازتاب و انتشار را با فرض برخورد امواج مسطح به آن، به دست می‌آوریم. محاسبه‌ی این ضرایب برای حل مسائل انتشار امواج در محیط لایه لایه ضروری است و در بخش بعدی با اهمیت آن آشنا خواهیم شد. با این حال، به دلیل اینکه با محاسبه‌ی این ضرایب می‌توان یک تقریب اولیه از دامنه‌ی امواج حجمی به دست آورد، زلزله‌شناسان به محاسبه‌ی آن علاقه‌مندند. در این قسمت از دستگاه مختصات کارتزین و میدان تغییرمکان مرتبط با آن استفاده کرده و فرض می‌کنیم حدفاصل در عمق $z=0$ قرار گرفته باشد.
+
+برای شروع باید ضرایب بازتاب و انتقال را برای دو حالت نمایش داده شده در شکل~\ref{fig:psv-incidence-cases} به دست بیاوریم که در آن حالت~\lr{I} یک موج پایین رونده و حالت~\lr{II} یک موج بالارونده را نشان می‌دهد. در حالت~\lr{I} موج  برخوردی در نیم‌فضای $1$ حرکت می‌کند و در حالت~\lr{II} موج برخوردی در نیم‌فضای $2$ حرکت می‌کند. در اینجا حالت~\lr{I} را با جزئیات بررسی می‌کنیم و حالت~\lr{II} که بسیار مشابه حالت~\lr{I} است را به صورت تمرین به خواننده واگذار می‌کنیم.
+
+% ------------------------------------------------------------------
+% فصل: بازتاب و انتشار موج P-SV در محیط لایه‌لایه
+% تبدیل‌شده از Reflectivity_Method (فصل پنجم، از صفحه‌ی ۳۴ تا انتها)
+%
+% پیش‌نیازها (در پیش‌گفتار سند):
+%   \usetikzlibrary{angles, arrows.meta}
+%   \usepackage{mathtools}
+%
+% برچسب‌های بیرونی که این فصل به آن‌ها ارجاع می‌دهد
+% (باید در فصل ۱ تعریف شده باشند؛ در صورت تفاوت، نامشان را تطبیق بده):
+%   eq:helmholtz-2d  ← مؤلفه‌های تغییرمکان بر حسب پتانسیل‌ها (3-1)
+%   eq:sigma-zz      ← رابطه‌ی تنش قائم (5-1)
+%   eq:sigma-zx      ← رابطه‌ی تنش برشی (6-1)
+%
+% قراردادها: زاویه‌ها \varphi، پتانسیل‌ها \phi و \psi،
+% توان‌های نیم \frac{1}{2}، برچسب‌ها معنایی (نه شماره‌ای)
+% ------------------------------------------------------------------
+
+% ---------- شکل: دو حالت تابش به حدفاصل ----------
+\begin{figure}[htb]
+	\centering
+	\begin{tabular}{@{}p{0.46\linewidth}@{\hskip 12pt}p{0.46\linewidth}@{}}
+		% ----- حالت I (ستون نخست: در متن راست‌به‌چپ، سمت راست) -----
+		\centering
+		\begin{tikzpicture}[line cap=round, scale=0.75,
+			>={Stealth[length=2.8mm, width=2.2mm, inset=0.6mm, round]}]
+			\coordinate (O) at (0,0);
+			\coordinate (Zdn) at (0,-2.2);
+			\coordinate (Zup) at (0,+2.2);
+			% محورها و حدفاصل
+			\draw[->, line width=0.9pt] (-2.6,0) -- (2.6,0)
+			node[above left] {$x$};
+			\draw[->, line width=0.9pt] (0,2.2) -- (Zdn)
+			node[below right] {$z$};
+			% شماره‌ی دو محیط
+			\node at (1.7, 0.35)  {$1$};
+			\node at (1.7,-0.45)  {$2$};
+			% موج تابیده از بالا به پایین
+			\coordinate (I) at (-1.9,1.6);
+			\draw[->, line width=0.9pt] (I) -- (O);
+			\draw[dashed, line width=0.5pt] (O) -- (1.4,-1.2);
+			\pic [draw, angle radius=7mm, angle eccentricity=1.5,
+			pic text={$\varphi$}] {angle = Zup--O--I};
+		\end{tikzpicture}
+		&
+		% ----- حالت II (ستون دوم: سمت چپ) -----
+		\centering
+		\begin{tikzpicture}[line cap=round, scale=0.75,
+			>={Stealth[length=2.8mm, width=2.2mm, inset=0.6mm, round]}]
+			\coordinate (O) at (0,0);
+			\coordinate (Zdn) at (0,-2.2);
+			\draw[->, line width=0.9pt] (-2.6,0) -- (2.6,0)
+			node[above left] {$x$};
+			\draw[->, line width=0.9pt] (0,2.2) -- (Zdn)
+			node[below right] {$z$};
+			\node at (1.7, 0.35)  {$1$};
+			\node at (1.7,-0.45)  {$2$};
+			% موج تابیده از پایین به بالا
+			\coordinate (I) at (-1.9,-1.6);
+			\draw[->, line width=0.9pt] (I) -- (O);
+			\draw[dashed, line width=0.5pt] (O) -- (1.4,1.2);
+			\pic [draw, angle radius=7mm, angle eccentricity=1.5,
+			pic text={$\varphi$}] {angle = I--O--Zdn};
+		\end{tikzpicture}
+		\tabularnewline[4pt]
+		\centering حالت \lr{I}: موج تابیده‌شده از بالا به پایین
+		&
+		\centering حالت \lr{II}: موج تابیده‌شده از پایین به بالا
+	\end{tabular}
+	\caption{برخورد موج تخت با حدفاصل دو نیم‌فضای $1$ و $2$ در $z=0$،
+		زاویه‌ی برخورد موج به حدفاصل دو محیط $\varphi$ است.}
+	\label{fig:psv-incidence-cases}
+\end{figure}
+
+در حالت \lr{I} موج تابیده‌شده در نیم‌فضای $1$ منتشر می‌شود؛ حالت \lr{I} را با جزئیات بیشتری مطالعه می‌کنیم. چنانچه موج تابیده‌شده به محیط، موج \lr{P} باشد، امواج ثانویه‌ی ایجادشده در اثر برخورد این موج با حدفاصل دو محیط از نوع \lr{P} و \lr{SV} خواهند بود. می‌توانیم توابع پتانسیل زیر را برای امواج در هر دو لایه در نظر بگیریم.
+
+\begin{table}[htbp]
+	\centering
+	\caption{پتانسیل‌های موجی در مسئلهٔ برخورد موج \lr{P} فرودی با حدفاصل دو محیط}
+	\label{tab:psv-potentials}
+	\begin{tabular}{p{0.30\linewidth} p{0.62\linewidth}}
+		\toprule
+		توضیح & تابع پتانسیل \\
+		\midrule
+		موج \lr{P} تابانیده‌شده $+$ موج \lr{P} بازتابیده &
+		\lr{$\begin{aligned}[t]
+				\phi_1 = {} & \exp\!\left[\, i\bigl(\omega t - kx - l_1 z\bigr)\right] \\
+				& + R^d_{PP} \exp\!\left[\, i\bigl(\omega t - kx + l_1 z\bigr)\right]
+			\end{aligned}$}\hfill\tabeqnum\csname ltx@label\endcsname{eq:psv-pot-medium1-p} \\
+		\addlinespace
+		موج \lr{SV} بازتابیده &
+		\lr{$\psi_1 = R^d_{PS} \exp\!\left[\, i\bigl(\omega t - kx + l'_1 z\bigr)\right]$}\hfill\tabeqnum\label{eq:psv-pot-medium1-sv} \\
+		\addlinespace
+		موج \lr{P} عبورکرده از حدفاصل دو محیط &
+		\lr{$\phi_2 = T^d_{PP} \exp\!\left[\, i\bigl(\omega t - kx - l_2 z\bigr)\right]$}\hfill\tabeqnum\label{eq:psv-pot-medium2-p} \\
+		\addlinespace
+		موج \lr{SV} عبورکرده از حدفاصل دو محیط &
+		\lr{$\psi_2 = T^d_{PS} \exp\!\left[\, i\bigl(\omega t - kx - l'_2 z\bigr)\right]$}\hfill\tabeqnum\label{eq:psv-pot-medium2-sv} \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+نکات زیر در مورد توابع پتانسیل بالا قابل ذکر است:
+\begin{itemize}
+	\item موج \lr{P} تابانیده‌شده دارای دامنه‌ی واحد ($1$) است.
+	\item دامنه‌ی امواج بازتابیده و عبورکرده برابر ضرایب بازتاب و شکست
+	است.
+	\item بالانویس $d$ به موج حرکت‌کننده به سمت پایین اشاره دارد.
+	\item تمامی امواج بالا، امواج مسطح هستند که در معادلات انتشار موج
+	\lr{P} و \lr{SV} صدق می‌کنند.
+	\item عدد موج افقی در تمامی این امواج یکسان است (قاعده‌ی اسنل).
+	\item رابطه‌ی بین عدد موج افقی $k$ و زاویه‌ی تابش برابر است با
+	\begin{equation}\label{eq:psv-snell}
+		k = \frac{\omega}{\alpha}\sin\varphi
+	\end{equation}
+	عدد موج قائم برابر است با:
+	\begin{align}
+		l_{1,2} &= \left(\frac{\omega^2}{\alpha_{1,2}^2}
+		- k^2\right)^{\!\frac{1}{2}}
+		\label{eq:psv-vertical-k-p} \\
+		l'_{1,2} &= \left(\frac{\omega^2}{\beta_{1,2}^2}
+		- k^2\right)^{\!\frac{1}{2}}
+		\label{eq:psv-vertical-k-s}
+	\end{align}
+	\item علامت $l_{1,2}$ و $l'_{1,2}$ با توجه به جهت انتشار تعیین
+	می‌شود.
+	\item شرایط مرزی عبارت است از پیوستگی تنش‌های $\sigma_{zx}$ و
+	$\sigma_{zz}$ و تغییرمکان‌ها در امتداد محورهای $x$ و $z$.
+\end{itemize}
+
+$R_{PS}$ ضریبی است که موج \lr{P} را به موج \lr{S} تبدیل می‌کند.
+
+
+\section*{پیوستگی تغییرمکان افقی}
+
+تغییرمکان در امتداد $x$ در هر دو ناحیه یکسان است:
+\begin{equation}\label{eq:bc-u-continuity}
+	u_1 = u_2
+\end{equation}
+
+از فصل اول به خاطر داریم:
+\begin{align}
+	u &= \frac{\partial\Phi}{\partial x} - \frac{\partial\psi}{\partial z}
+	\notag \\
+	w &= \frac{\partial\Phi}{\partial z} + \frac{\partial\psi}{\partial x}
+	\tag{\ref{eq:helmholtz-2d} مجدد}
+\end{align}
+
+بنابراین:
+\begin{equation}
+	\frac{\partial\Phi_1}{\partial x} - \frac{\partial\psi_1}{\partial z}
+	= \frac{\partial\Phi_2}{\partial x} - \frac{\partial\psi_2}{\partial z}
+	\tag{\ref{eq:bc-u-continuity} مجدد}
+\end{equation}
+
+با جای‌گذاری~\eqref{eq:psv-pot-medium1-p}
+تا~\eqref{eq:psv-pot-medium2-sv} در~\eqref{eq:bc-u-continuity}
+خواهیم داشت:
+\begin{fullwidth}
+	\small
+	\begin{equation}
+		\begin{split}
+			-k \exp\!\left[\, i\bigl(\omega t - kx - l_1 z\bigr)\right]
+			&+ R^d_{PP} \times (-k) \times
+			\exp\!\left[\, i\bigl(\omega t - kx + l_1 z\bigr)\right] \\
+			&- \bigl(l'_1\bigr) \times R^d_{PS} \times
+			\exp\!\left[\, i\bigl(\omega t - kx + l'_1 z\bigr)\right] \\
+			= (-k) \times T^d_{PP} \times
+			\exp\!&\left[\, i\bigl(\omega t - kx - l_2 z\bigr)\right]
+			+ \bigl(l'_2\bigr) \times T^d_{PS} \times
+			\exp\!\left[\, i\bigl(\omega t - kx - l'_2 z\bigr)\right]
+		\end{split}
+		\tag{\ref{eq:bc-u-continuity} مجدد}
+	\end{equation}
+\end{fullwidth}
+
+در $z = 0$ خواهیم داشت:
+\begin{equation}
+	-k + R^d_{PP} \times (-k) - \bigl(l'_1\bigr) \times R^d_{PS}
+	= (-k) \times T^d_{PP} + \bigl(l'_2\bigr) \times T^d_{PS}
+	\tag{\ref{eq:bc-u-continuity} مجدد}
+\end{equation}
+\begin{equation}
+	R^d_{PP} \times (-k) - \bigl(l'_1\bigr) \times R^d_{PS}
+	+ k \times T^d_{PP} - \bigl(l'_2\bigr) \times T^d_{PS} = k
+	\tag{\ref{eq:bc-u-continuity} مجدد}
+\end{equation}
+\begin{equation}
+	\begin{bmatrix} -k & -l'_1 & k & -l'_2 \end{bmatrix}
+	\begin{bmatrix}
+		R^d_{PP} \\[2pt] R^d_{PS} \\[2pt] T^d_{PP} \\[2pt] T^d_{PS}
+	\end{bmatrix}
+	= k
+	\tag{\ref{eq:bc-u-continuity} مجدد}
+\end{equation}
+
+\section*{پیوستگی تغییرمکان قائم}
+
+تغییرمکان در امتداد $z$ در هر دو ناحیه یکسان است:
+\begin{equation}\label{eq:bc-w-continuity}
+	w_1 = w_2
+\end{equation}
+
+یک بار دیگر با استفاده از رابطه‌ی~\eqref{eq:helmholtz-2d} داریم:
+\begin{equation}
+	\frac{\partial\Phi_1}{\partial z} + \frac{\partial\psi_1}{\partial x}
+	= \frac{\partial\Phi_2}{\partial z} + \frac{\partial\psi_2}{\partial x}
+	\tag{\ref{eq:bc-w-continuity} مجدد}
+\end{equation}
+
+با جای‌گذاری~\eqref{eq:psv-pot-medium1-p}
+تا~\eqref{eq:psv-pot-medium2-sv} در~\eqref{eq:bc-w-continuity}
+خواهیم داشت:
+\begin{fullwidth}
+	\small
+	\begin{equation}
+		\begin{split}
+			-l_1 \times \exp\!\left[\, i\bigl(\omega t - kx - l_1 z\bigr)\right]
+			&+ l_1 \times R^d_{PP} \times
+			\exp\!\left[\, i\bigl(\omega t - kx + l_1 z\bigr)\right] \\
+			&+ (-k) \times R^d_{PS} \times
+			\exp\!\left[\, i\bigl(\omega t - kx + l'_1 z\bigr)\right] \\
+			= -l_2 \times T^d_{PP} \times
+			\exp\!&\left[\, i\bigl(\omega t - kx - l_2 z\bigr)\right]
+			- k \times T^d_{PS} \times
+			\exp\!\left[\, i\bigl(\omega t - kx - l'_2 z\bigr)\right]
+		\end{split}
+		\tag{\ref{eq:bc-w-continuity} مجدد}
+	\end{equation}
+\end{fullwidth}
+\begin{equation}
+	-l_1 + l_1 \times R^d_{PP} + (-k) \times R^d_{PS}
+	= -l_2 \times T^d_{PP} - k \times T^d_{PS}
+	\tag{\ref{eq:bc-w-continuity} مجدد}
+\end{equation}
+\begin{equation}
+	l_1 \times R^d_{PP} + (-k) \times R^d_{PS}
+	+ l_2 \times T^d_{PP} + k \times T^d_{PS} = l_1
+	\tag{\ref{eq:bc-w-continuity} مجدد}
+\end{equation}
+\begin{equation}
+	\begin{bmatrix} l_1 & -k & l_2 & k \end{bmatrix}
+	\begin{bmatrix}
+		R^d_{PP} \\[2pt] R^d_{PS} \\[2pt] T^d_{PP} \\[2pt] T^d_{PS}
+	\end{bmatrix}
+	= l_1
+	\tag{\ref{eq:bc-w-continuity} مجدد}
+\end{equation}
+
+\section*{پیوستگی تنش نرمال}
+
+تنش نرمال بر حدفاصل دو محیط پیوسته است:
+\begin{equation}\label{eq:bc-normal-stress}
+	\sigma_{zz,1} = \sigma_{zz,2}
+\end{equation}
+
+با یادآوری روابط تنش از فصل اول:
+\begin{equation}
+	\sigma_{zz}
+	= \lambda\,\vec{\nabla}\!\cdot\!\vec{u} + 2\mu\frac{\partial w}{\partial z}
+	= \lambda\nabla^2\Phi + 2\mu\frac{\partial w}{\partial z}
+	= \frac{\lambda}{\alpha^2}\frac{\partial^2\Phi}{\partial t^2}
+	+ 2\mu\!\left(\frac{\partial^2\Phi}{\partial z^2}
+	+ \frac{\partial^2\Psi}{\partial x\,\partial z}\right)
+	\tag{\ref{eq:sigma-zz} مجدد}
+\end{equation}
+\begin{equation}
+	\sigma_{zx}
+	= \mu\!\left(\frac{\partial w}{\partial x} + \frac{\partial u}{\partial z}\right)
+	= \mu\!\left(2\frac{\partial^2\Phi}{\partial x\,\partial z}
+	+ \frac{\partial^2\Psi}{\partial x^2}
+	- \frac{\partial^2\Psi}{\partial z^2}\right)
+	\tag{\ref{eq:sigma-zx} مجدد}
+\end{equation}
+
+با جای‌گذاری رابطه‌ی تنش قائم در~\eqref{eq:bc-normal-stress} خواهیم
+دید:
+\begin{equation}
+	\frac{\lambda_1}{\alpha_1^2}\frac{\partial^2\phi_1}{\partial t^2}
+	+ 2\mu_1\!\left(\frac{\partial^2\phi_1}{\partial z^2}
+	+ \frac{\partial^2\psi_1}{\partial x\,\partial z}\right)
+	= \frac{\lambda_2}{\alpha_2^2}\frac{\partial^2\phi_2}{\partial t^2}
+	+ 2\mu_2\!\left(\frac{\partial^2\phi_2}{\partial z^2}
+	+ \frac{\partial^2\psi_2}{\partial x\,\partial z}\right)
+	\tag{\ref{eq:bc-normal-stress} مجدد}
+\end{equation}
+
+با جای‌گذاری~\eqref{eq:psv-pot-medium1-p}
+تا~\eqref{eq:psv-pot-medium2-sv}، رابطه‌ی~\eqref{eq:bc-normal-stress}
+به شکل زیر درمی‌آید:
+\begin{fullwidth}
+	\small
+	\begin{equation}
+		\begin{split}
+			\frac{\lambda_1}{\alpha_1^2} \times (-\omega^2) \times
+			\exp\!&\left[\, i\bigl(\omega t - kx - l_1 z\bigr)\right]
+			+ \frac{\lambda_1}{\alpha_1^2} \times (-\omega^2) \times R^d_{PP}
+			\times \exp\!\left[\, i\bigl(\omega t - kx + l_1 z\bigr)\right] \\
+			&+ 2\mu_1\Bigl(
+			-l_1^2 \times \exp\!\left[\, i\bigl(\omega t - kx - l_1 z\bigr)\right]
+			- l_1^2 \times R^d_{PP} \times
+			\exp\!\left[\, i\bigl(\omega t - kx + l_1 z\bigr)\right] \\
+			&\qquad\quad
+			+ k \times l'_1 \times R^d_{PS} \times
+			\exp\!\left[\, i\bigl(\omega t - kx + l'_1 z\bigr)\right]\Bigr) \\
+			= \frac{\lambda_2}{\alpha_2^2} \times (-\omega^2)
+			&\times T^d_{PP} \times
+			\exp\!\left[\, i\bigl(\omega t - kx - l_2 z\bigr)\right] \\
+			&+ 2\mu_2\Bigl(
+			-l_2^2 \times T^d_{PP} \times
+			\exp\!\left[\, i\bigl(\omega t - kx - l_2 z\bigr)\right]
+			- k \times l'_2 \times T^d_{PS} \times
+			\exp\!\left[\, i\bigl(\omega t - kx - l'_2 z\bigr)\right]\Bigr)
+		\end{split}
+		\tag{\ref{eq:bc-normal-stress} مجدد}
+	\end{equation}
+\end{fullwidth}
+
+\begin{fullwidth}
+	\small
+	\begin{equation}
+		-\frac{\lambda_1}{\alpha_1^2}\omega^2
+		- \frac{\lambda_1}{\alpha_1^2} R^d_{PP}\,\omega^2
+		- 2\mu_1 l_1^2
+		- 2\mu_1 l_1^2 R^d_{PP}
+		+ 2\mu_1 k l'_1 R^d_{PS}
+		= -\frac{\lambda_2}{\alpha_2^2}\omega^2 T^d_{PP}
+		- 2\mu_2 l_2^2 T^d_{PP}
+		- 2\mu_2 k l'_2 T^d_{PS}
+		\tag{\ref{eq:bc-normal-stress} مجدد}
+	\end{equation}
+\end{fullwidth}
+
+\begin{fullwidth}
+	\small
+	\begin{equation}
+		\left(-\frac{\lambda_1}{\alpha_1^2}\omega^2 - 2\mu_1 l_1^2\right)
+		R^d_{PP}
+		+ \bigl(2\mu_1 k l'_1\bigr) R^d_{PS}
+		+ \left(\frac{\lambda_2}{\alpha_2^2}\omega^2 + 2\mu_2 l_2^2\right)
+		T^d_{PP}
+		+ \bigl(2\mu_2 k l'_2\bigr) T^d_{PS}
+		= \frac{\lambda_1}{\alpha_1^2}\omega^2 + 2\mu_1 l_1^2
+		\tag{\ref{eq:bc-normal-stress} مجدد}
+	\end{equation}
+\end{fullwidth}
+
+در این رابطه می‌توان تغییر متغیر زیر را اعمال کرد:
+\begin{align*}
+	l_1^2 &= \frac{\omega^2}{\alpha_1^2} - k^2 \\
+	l_2^2 &= \frac{\omega^2}{\alpha_2^2} - k^2
+\end{align*}
+که در نتیجه‌ی آن:
+\begin{align*}
+	-\frac{\lambda_1}{\alpha_1^2}\omega^2 - 2\mu_1 l_1^2
+	&= -\frac{\lambda_1}{\alpha_1^2}\omega^2
+	- 2\mu_1\!\left(\frac{\omega^2}{\alpha_1^2} - k^2\right) \\
+	&= -\frac{\lambda_1 + 2\mu_1}{\alpha_1^2}\omega^2 + 2\mu_1 k^2
+	= -\rho_1\omega^2 + 2\mu_1 k^2 \\
+	\frac{\lambda_2}{\alpha_2^2}\omega^2 + 2\mu_2 l_2^2
+	&= \rho_2\omega^2 - 2\mu_2 k^2 \\
+	\frac{\lambda_1}{\alpha_1^2}\omega^2 + 2\mu_1 l_1^2
+	&= \rho_1\omega^2 - 2\mu_1 k^2
+\end{align*}
+
+\begin{fullwidth}
+	\small
+	\begin{equation}
+		\begin{bmatrix}
+			-\rho_1\omega^2 + 2\mu_1 k^2 &
+			2\mu_1 k l'_1 &
+			\rho_2\omega^2 - 2\mu_2 k^2 &
+			2\mu_2 k l'_2
+		\end{bmatrix}
+		\begin{bmatrix}
+			R^d_{PP} \\[2pt] R^d_{PS} \\[2pt] T^d_{PP} \\[2pt] T^d_{PS}
+		\end{bmatrix}
+		= \rho_1\omega^2 - 2\mu_1 k^2
+		\tag{\ref{eq:bc-normal-stress} مجدد}
+	\end{equation}
+\end{fullwidth}
+
+\section*{پیوستگی تنش برشی}
+
+تنش برشی بر حدفاصل دو محیط پیوسته است:
+\begin{equation}\label{eq:bc-shear-stress}
+	\sigma_{zx,1} = \sigma_{zx,2}
+\end{equation}
+\begin{equation}
+	\mu_1\!\left(2\frac{\partial^2\Phi_1}{\partial x\,\partial z}
+	+ \frac{\partial^2\Psi_1}{\partial x^2}
+	- \frac{\partial^2\Psi_1}{\partial z^2}\right)
+	= \mu_2\!\left(2\frac{\partial^2\Phi_2}{\partial x\,\partial z}
+	+ \frac{\partial^2\Psi_2}{\partial x^2}
+	- \frac{\partial^2\Psi_2}{\partial z^2}\right)
+	\tag{\ref{eq:bc-shear-stress} مجدد}
+\end{equation}
+
+\begin{fullwidth}
+	\footnotesize
+	\begin{equation}
+		\begin{split}
+			\mu_1\Bigl(
+			2 \times (-k l_1) \times
+			&\exp\!\left[\, i\bigl(\omega t - kx - l_1 z\bigr)\right] \\
+			+ 2 R^d_{PP} \times \bigl(k l_1\bigr) \times
+			&\exp\!\left[\, i\bigl(\omega t - kx + l_1 z\bigr)\right] \\
+			+ R^d_{PS} \times \bigl(-k^2\bigr) \times
+			&\exp\!\left[\, i\bigl(\omega t - kx + l'_1 z\bigr)\right] \\
+			- R^d_{PS} \times \bigl(-{l'_1}^2\bigr) \times
+			&\exp\!\left[\, i\bigl(\omega t - kx + l'_1 z\bigr)\right]\Bigr) \\
+			= \mu_2\Bigl(
+			2 \times \bigl(-T^d_{PP}\bigr) \times \bigl(k l_2\bigr) \times
+			&\exp\!\left[\, i\bigl(\omega t - kx - l_2 z\bigr)\right] \\
+			+ T^d_{PS} \times \bigl(-k^2\bigr) \times
+			&\exp\!\left[\, i\bigl(\omega t - kx - l'_2 z\bigr)\right] \\
+			- T^d_{PS} \times \bigl(-{l'_2}^2\bigr) \times
+			&\exp\!\left[\, i\bigl(\omega t - kx - l'_2 z\bigr)\right]\Bigr)
+		\end{split}
+		\tag{\ref{eq:bc-shear-stress} مجدد}
+	\end{equation}
+\end{fullwidth}
+
+\begin{fullwidth}
+	\footnotesize
+	\begin{equation}
+		\begin{split}
+			-2\mu_1 k l_1 + 2\mu_1 R^d_{PP}\, k l_1
+			- \mu_1 R^d_{PS}\, k^2 &+ \mu_1 R^d_{PS}\, {l'_1}^2 \\
+			&= -2\mu_2 T^d_{PP}\, k l_2
+			- \mu_2 T^d_{PS}\, k^2 + \mu_2 T^d_{PS}\, {l'_2}^2
+		\end{split}
+		\tag{\ref{eq:bc-shear-stress} مجدد}
+	\end{equation}
+\end{fullwidth}
+
+\begin{equation}
+	\begin{bmatrix}
+		2\mu_1 k l_1 &
+		\mu_1\bigl({l'_1}^2 - k^2\bigr) &
+		2\mu_2 k l_2 &
+		\mu_2\bigl(k^2 - {l'_2}^2\bigr)
+	\end{bmatrix}
+	\begin{bmatrix}
+		R^d_{PP} \\[2pt] R^d_{PS} \\[2pt] T^d_{PP} \\[2pt] T^d_{PS}
+	\end{bmatrix}
+	= 2 k l_1 \mu_1
+	\tag{\ref{eq:bc-shear-stress} مجدد}
+\end{equation}
+
+در اینجا هم از تغییر متغیرهای زیر استفاده می‌کنیم:
+\begin{equation*}
+	{l'_1}^2 = \frac{\omega^2}{\beta_1^2} - k^2
+\end{equation*}
+در نتیجه:
+\begin{equation*}
+	\mu_1\bigl({l'_1}^2 - k^2\bigr)
+	= \mu_1\!\left(\frac{\omega^2}{\beta_1^2} - k^2 - k^2\right)
+	= \rho_1\beta_1^2\!\left(\frac{\omega^2}{\beta_1^2} - 2k^2\right)
+	= \rho_1\omega^2 - 2\mu_1 k^2
+\end{equation*}
+همچنین:
+\begin{equation*}
+	{l'_2}^2 = \frac{\omega^2}{\beta_2^2} - k^2
+\end{equation*}
+در نتیجه:
+\begin{equation*}
+	\begin{split}
+		\mu_2\bigl(k^2 - {l'_2}^2\bigr)
+		&= \mu_2\!\left(k^2 - \frac{\omega^2}{\beta_2^2} + k^2\right)
+		= \rho_2\beta_2^2\!\left(2k^2 - \frac{\omega^2}{\beta_2^2}\right) \\
+		&= 2\mu_2 k^2 - \rho_2\omega^2
+	\end{split}
+\end{equation*}
+که در نهایت شرط پیوستگی تنش برشی به شکل زیر درمی‌آید:
+\begin{equation}
+	\begin{bmatrix}
+		2\mu_1 k l_1 &
+		\rho_1\omega^2 - 2\mu_1 k^2 &
+		2\mu_2 k l_2 &
+		2\mu_2 k^2 - \rho_2\omega^2
+	\end{bmatrix}
+	\begin{bmatrix}
+		R^d_{PP} \\[2pt] R^d_{PS} \\[2pt] T^d_{PP} \\[2pt] T^d_{PS}
+	\end{bmatrix}
+	= 2 k l_1 \mu_1
+	\tag{\ref{eq:bc-shear-stress} مجدد}
+\end{equation}
+
+\section*{دستگاه معادلات شرایط مرزی}
+
+در نهایت معادلات ناشی از شرایط مرزی به شکل زیر درمی‌آید:
+\begin{fullwidth}
+	\small
+	\begin{equation}\label{eq:psv-boundary-system}
+		\begin{bmatrix}
+			-k & -l'_1 & k & -l'_2 \\[4pt]
+			l_1 & -k & l_2 & k \\[4pt]
+			-\rho_1\omega^2 + 2\mu_1 k^2 & 2\mu_1 k l'_1 &
+			\rho_2\omega^2 - 2\mu_2 k^2 & 2\mu_2 k l'_2 \\[4pt]
+			2\mu_1 k l_1 & \rho_1\omega^2 - 2\mu_1 k^2 &
+			2\mu_2 k l_2 & 2\mu_2 k^2 - \rho_2\omega^2
+		\end{bmatrix}
+		\begin{bmatrix}
+			R^d_{PP} \\[2pt] R^d_{PS} \\[2pt] T^d_{PP} \\[2pt] T^d_{PS}
+		\end{bmatrix}
+		=
+		\begin{bmatrix}
+			k \\[2pt] l_1 \\[2pt]
+			\rho_1\omega^2 - 2\mu_1 k^2 \\[2pt] 2 k l_1 \mu_1
+		\end{bmatrix}
+	\end{equation}
+\end{fullwidth}
+
+
+اگر وابستگی فرکانسی روابط فوق را با عدد موج جایگزین کنیم خواهیم داشت:
+
+\begin{align}
+	\shortintertext{کندی افقی:}
+	u &= \frac{k}{\omega} = \frac{\sin\nu}{\alpha_1}
+	\label{eq:horizontal-slowness} \\
+	\shortintertext{کندی قائم:}
+	a_{1,2} &= \frac{l_{1,2}}{\omega}
+	= \left(\alpha_{1,2}^{-2} - u^2\right)^{1/2}
+	\label{eq:vertical-slowness-p} \\
+	b_{1,2} &= \frac{l'_{1,2}}{\omega}
+	= \left(\beta_{1,2}^{-2} - u^2\right)^{1/2}
+	\label{eq:vertical-slowness-sv}
+\end{align}
+
+رابطه‌ی~\ref{eq:psv-boundary-system} به معادله‌ی~\ref{eq:psv-reflection-transmission-system} تبدیل خواهد شد.
+
+\begin{equation}
+	\begin{pmatrix}
+		-u & -b_1 & u & -b_2 \\
+		a_1 & -u & a_2 & u \\
+		\rho_1 - 2\mu_1 u^2 & -2\mu_1 u b_1 & 2\mu_2 u^2 - \rho_2 & -2\mu_2 u b_2 \\
+		2\mu_1 u a_1 & \rho_1 - 2\mu_1 u^2 & 2\mu_2 u a_2 & 2\mu_2 u^2 - \rho_2
+	\end{pmatrix}
+	\begin{pmatrix}
+		R^d_{PP} \\ R^d_{PS} \\ T^d_{PP} \\ T^d_{PS}
+	\end{pmatrix}
+	=
+	\begin{pmatrix}
+		u \\ a_1 \\ 2\mu_1 u^2 - \rho_1 \\ 2\mu_1 u a_1
+	\end{pmatrix}
+	\label{eq:psv-reflection-transmission-system}
+\end{equation}
+
+با حل معادلات فوق (مثلا با استفاده از قانون کرامر) می‌توان ضرایب بازتاب و انتقال را به دست آورد. خلاصه این نتایج  جدول~\ref{tab:rt-coefficients-downgoing} ارائه شده است:
+
+\begin{table}[htbp]
+	\centering
+\caption{ضرایب بازتاب و انتقال امواج مسطح بین دو نیم‌فضای همگن
+	(سرعت موج \lr{P}: \lr{$\alpha_{1,2}$}، سرعت موج \lr{S}: \lr{$\beta_{1,2}$}
+	و چگالی: \lr{$\rho_{1,2}$}).
+	ضرایب \lr{$R^d$} و \lr{$T^d$} ضرایب بازتاب و انتقال موج \lr{P-SV}
+	و ضرایب \lr{$r^d$} و \lr{$t^d$} ضرایب بازتاب و انتقال مربوط به موج \lr{SH} است.
+	موج برخوردکننده در محیط ۱ منتشر شده است.}
+	\label{tab:rt-coefficients-downgoing}
+	\begin{tabular}{p{0.10\linewidth} l}
+		\toprule
+		ضریب & عبارت \\
+		\midrule
+		\lr{$R^d_{PP}$} &
+		\lr{$\dfrac{D^d_2 - D^d_1}{D^d_1 + D^d_2}$} \\
+		\addlinespace
+		\lr{$R^d_{PS}$} &
+		\lr{$-\dfrac{2 u a_1}{D^d_1 + D^d_2}
+			\left\{ (c u^2 - \rho_1 + \rho_2)(c u^2 + \rho_2)
+			+ c\,(c u^2 - \rho_1)\, a_2 b_2 \right\}$} \\
+		\addlinespace
+		\lr{$T^d_{PP}$} &
+		\lr{$\dfrac{2 \rho_1 a_1}{D^d_1 + D^d_2}
+			\left\{ (c u^2 + \rho_2)\, b_1 - (c u^2 - \rho_1)\, b_2 \right\}$} \\
+		\addlinespace
+		\lr{$T^d_{PS}$} &
+		\lr{$-\dfrac{2 \rho_1 u a_1}{D^d_1 + D^d_2}
+			\left\{ c u^2 - \rho_1 + \rho_2 + c\, a_2 b_1 \right\}$} \\
+		\addlinespace
+		\lr{$R^d_{SS}$} &
+		\lr{$\dfrac{D^d_2 - D^d_1 - 2 \rho_1 \rho_2 (a_1 b_2 - a_2 b_1)}{D^d_1 + D^d_2}$} \\
+		\addlinespace
+		\lr{$R^d_{SP}$} &
+		\lr{$\dfrac{2 u b_1}{D^d_1 + D^d_2}
+			\left\{ (c u^2 - \rho_1 + \rho_2)(c u^2 + \rho_2)
+			+ c\,(c u^2 - \rho_1)\, a_2 b_2 \right\}$} \\
+		\addlinespace
+		\lr{$T^d_{SS}$} &
+		\lr{$\dfrac{2 \rho_1 b_1}{D^d_1 + D^d_2}
+			\left\{ (c u^2 + \rho_2)\, a_1 - (c u^2 - \rho_1)\, a_2 \right\}$} \\
+		\addlinespace
+		\lr{$T^d_{SP}$} &
+		\lr{$\dfrac{2 \rho_1 u b_1}{D^d_1 + D^d_2}
+			\left\{ c u^2 - \rho_1 + \rho_2 + c\, a_1 b_2 \right\}$} \\
+		\addlinespace
+		\lr{$r^d$} &
+		\lr{$\dfrac{\mu_1 b_1 - \mu_2 b_2}{\mu_1 b_1 + \mu_2 b_2}$} \\
+		\addlinespace
+		\lr{$t^d$} &
+		\lr{$\dfrac{2 \mu_1 b_1}{\mu_1 b_1 + \mu_2 b_2}$} \\
+		\bottomrule
+	\end{tabular}
+	
+	\medskip
+	\begin{minipage}{0.95\linewidth}
+		\raggedleft
+		\lr{$\begin{aligned}
+				D^d_1 &= (c u^2 - \rho_1 + \rho_2)^2\, u^2
+				+ (c u^2 - \rho_1)^2\, a_2 b_2 + \rho_1 \rho_2\, a_2 b_1 \\
+				D^d_2 &= c^2 u^2\, a_1 a_2 b_1 b_2
+				+ (c u^2 + \rho_2)^2\, a_1 b_1 + \rho_1 \rho_2\, a_1 b_2
+			\end{aligned}$}
+		
+		\medskip
+		\lr{$a_{1,2} = \left(\alpha_{1,2}^{-2} - u^2\right)^{1/2}$}،\quad
+		\lr{$b_{1,2} = \left(\beta_{1,2}^{-2} - u^2\right)^{1/2}$}
+		(حقیقیِ مثبت؛ یا موهومیِ منفی برای \lr{$\omega > 0$} و موهومیِ مثبت برای \lr{$\omega < 0$})
+		
+		\medskip
+		\lr{$c = 2(\mu_1 - \mu_2)$}،\quad
+		\lr{$\mu_{1,2} = \rho_{1,2}\, \beta_{1,2}^2$}
+	\end{minipage}
+\end{table}
+
+در حالتی که موج برخورد کننده از نوع موج~\lr{SV} باشد به شکلی مشابه قابل می‌توانیم ضرایب بازتاب و انتقال را به دست بیاوریم، ضرایب بازتاب و انتقال در این حالت از معادلات~\ref{eq:sv-reflection-transmission-system} به دست می‌آید:
+
+
+\begin{equation}
+	\begin{pmatrix}
+		-u & -b_1 & u & -b_2 \\
+		a_1 & -u & a_2 & u \\
+		\rho_1 - 2\mu_1 u^2 & -2\mu_1 u b_1 & 2\mu_2 u^2 - \rho_2 & -2\mu_2 u b_2 \\
+		2\mu_1 u a_1 & \rho_1 - 2\mu_1 u^2 & 2\mu_2 u a_2 & 2\mu_2 u^2 - \rho_2
+	\end{pmatrix}
+	\begin{pmatrix}
+		R^d_{SP} \\ R^d_{SS} \\ T^d_{SP} \\ T^d_{SS}
+	\end{pmatrix}
+	=
+	\begin{pmatrix}
+		-b_1 \\ u \\ -2\mu_1 u b_1 \\ 2\mu_1 u^2 - \rho_1
+	\end{pmatrix}
+	\label{eq:sv-reflection-transmission-system}
+\end{equation}
+
+این ضرایب نیز در جدول~\ref{tab:rt-coefficients-downgoing} فهرست شده است. حالتی که موج برخورد کننده از نوع~\lr{SH} باشد از حالت~\lr{P-SV} هم راحت‌تر است، در این حالت تبدیل موج \lr{P} به \lr{S} نداریم. جابجایی‌ها هم برابراند با:
+\begin{table}[htbp]
+	\centering
+	\caption{جابه‌جایی‌های موج \lr{SH} در مسئلهٔ برخورد موج \lr{SH} فرودی با حدفاصل دو محیط}
+	\label{tab:sh-displacements}
+	\begin{tabular}{p{0.30\linewidth} p{0.62\linewidth}}
+		\toprule
+		توضیح & تابع پتانسیل \\
+		\midrule
+		موج \lr{SH} برخوردکننده $+$ موج \lr{SH} بازتابیده &
+		\lr{$\begin{aligned}[t]
+				u_{y1} = {} & \exp\!\left[\, i\bigl(\omega t - kx - l'_1 z\bigr)\right] \\
+				& + r^d \exp\!\left[\, i\bigl(\omega t - kx + l'_1 z\bigr)\right]
+			\end{aligned}$}\hfill\tabeqnum\label{eq:sh-disp-medium1} \\
+		\addlinespace
+		موج \lr{SH} انتقال‌یافته &
+		\lr{$u_{y2} = t^d \exp\!\left[\, i\bigl(\omega t - kx - l'_2 z\bigr)\right]$}\hfill\tabeqnum\label{eq:sh-disp-medium2} \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+
+ضرایب بازتاب و انتقال که حالا ضرایب تبدیل جابه‌جایی هستند، از شرایط
+پیوستگی معادلات~\eqref{eq:helmholtz-2d}، \eqref{eq:sigma-zz}،
+\eqref{eq:sigma-zx} و \eqref{eq:sigma-zy} برای \lr{$u_y$} و
+\lr{$u_{y,z}$} به دست آمده‌اند. این ضرایب نیز در
+جدول~\ref{tab:rt-coefficients-downgoing} فهرست شده‌اند. ضرایب بازتاب و
+انتقال \lr{P-SV} برای جابه‌جایی و سرعت را از روی ضرایب بازتاب و انتقال
+توابع پتانسیل به دست بیاورید.
+
+ضرایب بازتاب و انتقال در جدول~\ref{tab:rt-coefficients-downgoing} تنها
+به سرعت‌های انتشار در دو محیط، چگالی دو محیط، ضرایب کندی و زاویهٔ تابش
+(رابطهٔ~\eqref{eq:horizontal-slowness}) بستگی دارند. اگر مقادیر کندی
+قائم، \lr{$a_{1,2}$} و \lr{$b_{1,2}$}، اعدادی موهومی
+باشند\todo{چطوری؟}، این ضرایب بازتاب و انتقال می‌توانند اعداد مختلط
+باشند. در چنین حالتی برخی از امواج ثانویه امواجی ناهمگن هستند که به
+صورت افقی منتشر می‌شوند و دامنهٔ آنها به شکل نمایی با افزایش فاصلهٔ
+قائم کاهش می‌یابد. در این حالت ضرایب بازتاب و انتقال اندکی به فرکانس
+وابسته‌اند\todo{توضیح بیشتری لازم است؛ فعلاً به زیرنویس
+	جدول~\ref{tab:rt-coefficients-downgoing} نگاه کنید}. برای اهداف
+محاسباتی کافی است محاسبات برای محدودهٔ فرکانسی \lr{$\omega \geq 0$}
+انجام شود؛ در این صورت ضرایب بازتاب و انتقال مستقل از فرکانس خواهند
+بود.
+
+ضرایب بازتاب و انتقال برای امواجی که از پایین تابیده می‌شوند در
+جدول~\ref{tab:rt-coefficients-upgoing} ارائه شده است؛ این ضرایب را به
+عنوان تمرین به دست بیاورید.
+
+
+\begin{table}[htbp]
+	\centering
+	\small
+	\setlength{\tabcolsep}{4pt}
+	\caption{ضرایب بازتاب و انتقال امواج مسطح بین دو نیم‌فضای همگن
+	(سرعت موج \lr{P}: \lr{$\alpha_{1,2}$}، سرعت موج \lr{S}: \lr{$\beta_{1,2}$}
+	و چگالی: \lr{$\rho_{1,2}$}).
+	ضرایب \lr{$R^u$} و \lr{$T^u$} ضرایب بازتاب و انتقال موج \lr{P-SV}
+	و ضرایب \lr{$r^u$} و \lr{$t^u$} ضرایب بازتاب و انتقال مربوط به موج \lr{SH} است.
+	موج برخوردکننده در محیط ۲ منتشر شده است.}
+	\label{tab:rt-coefficients-upgoing}
+	\begin{tabular}{c l}
+		\toprule
+		ضریب & عبارت \\
+		\midrule
+		\lr{$R^u_{PP}$} &
+		\lr{$\dfrac{D^u_2 - D^u_1}{D^u_1 + D^u_2}$} \\
+		\addlinespace
+		\lr{$R^u_{PS}$} &
+		\lr{$\dfrac{2 u a_2}{D^u_1 + D^u_2}\,\times$} \\
+		& \quad\lr{$\left\{ (c u^2 - \rho_1 + \rho_2)(c u^2 - \rho_1)
+			+ c\,(c u^2 + \rho_2)\, a_1 b_1 \right\}$} \\
+		\addlinespace
+		\lr{$T^u_{PP}$} &
+		\lr{$\dfrac{2 \rho_2 a_2}{D^u_1 + D^u_2}
+			\left\{ (c u^2 + \rho_2)\, b_1 - (c u^2 - \rho_1)\, b_2 \right\}$} \\
+		\addlinespace
+		\lr{$T^u_{PS}$} &
+		\lr{$-\dfrac{2 \rho_2 u a_2}{D^u_1 + D^u_2}
+			\left\{ c u^2 - \rho_1 + \rho_2 + c\, a_1 b_2 \right\}$} \\
+		\addlinespace
+		\lr{$R^u_{SS}$} &
+		\lr{$\dfrac{D^u_2 - D^u_1 - 2 \rho_1 \rho_2 (a_2 b_1 - a_1 b_2)}{D^u_1 + D^u_2}$} \\
+		\addlinespace
+		\lr{$R^u_{SP}$} &
+		\lr{$-\dfrac{2 u b_2}{D^u_1 + D^u_2}\,\times$} \\
+		& \quad\lr{$\left\{ (c u^2 - \rho_1 + \rho_2)(c u^2 - \rho_1)
+			+ c\,(c u^2 + \rho_2)\, a_1 b_1 \right\}$} \\
+		\addlinespace
+		\lr{$T^u_{SS}$} &
+		\lr{$\dfrac{2 \rho_2 b_2}{D^u_1 + D^u_2}
+			\left\{ (c u^2 + \rho_2)\, a_1 - (c u^2 - \rho_1)\, a_2 \right\}$} \\
+		\addlinespace
+		\lr{$T^u_{SP}$} &
+		\lr{$\dfrac{2 \rho_2 u b_2}{D^u_1 + D^u_2}
+			\left\{ c u^2 - \rho_1 + \rho_2 + c\, a_2 b_1 \right\}$} \\
+		\addlinespace
+		\lr{$r^u$} &
+		\lr{$\dfrac{\mu_2 b_2 - \mu_1 b_1}{\mu_1 b_1 + \mu_2 b_2}$} \\
+		\addlinespace
+		\lr{$t^u$} &
+		\lr{$\dfrac{2 \mu_2 b_2}{\mu_1 b_1 + \mu_2 b_2}$} \\
+		\bottomrule
+	\end{tabular}
+	
+	\medskip
+	\begin{minipage}{0.95\linewidth}
+		\raggedleft\small
+		\lr{$\begin{aligned}
+				D^u_1 &= (c u^2 - \rho_1 + \rho_2)^2\, u^2
+				+ (c u^2 + \rho_2)^2\, a_1 b_1 + \rho_1 \rho_2\, a_1 b_2 \\
+				D^u_2 &= c^2 u^2\, a_1 a_2 b_1 b_2
+				+ (c u^2 - \rho_1)^2\, a_2 b_2 + \rho_1 \rho_2\, a_2 b_1
+			\end{aligned}$}
+	\end{minipage}
+\end{table}
+
+ضرایب بازتاب و انتقال که در جداول~\ref{tab:rt-coefficients-downgoing} و
+\ref{tab:rt-coefficients-upgoing} ارائه شده‌اند، اهمیتی اساسی در محاسبه‌ی ضرایب
+بازتاب و انتقال برای مجموعه‌ای از لایه‌ها دارند. در قسمت بعدی روش محاسبه‌ی ضرایب
+بازتاب و انتقال را برای پشته‌ای از لایه‌ها ارائه خواهیم کرد. 
+
+\section{ضرایب بازتاب و انتقال در پشته‌ای از لایه‌ها}
+
+ 
+در این بخش پشته‌ای از $n-1$ لایه را بین دو نیم‌فضای الاستیک همگن در نظر
+می‌گیریم. وضعیت این پشته از لایه‌ها در شکل~\ref{fig:stack-of-layers} نمایش داده شده است. نیم‌فضای بالایی دارای اندیس $0$ است و نیم‌فضای پایینی دارای اندیس $n$ می‌باشد. سرعت موج‌های فشاری، برشی و چگالی لایه‌ی $i$ام را به ترتیب با علائم $\alpha_i$، $\beta_i$ و $\rho_i$ و ضخامت آن را با $d_i$ نمایش می‌دهیم. لایه‌های $i$ و $i+1$ در سطح $z = z_{i+1}$ از یکدیگر جدا می‌شوند. در ادامه‌ی مطالب، وضعیتی که موج برخوردی از نیم‌فضای بالایی به سمت پایین منتشر می‌شود، 
+\textcolor{red}{و به لایه‌ی $i$اُم برخورد می‌کند }
+ را با جزئیات ارائه می‌کنیم. حالتی که موج از نیم‌فضای پایینی به سمت بالا منتشر می‌شود نیز بسیار مشابه با حالت اول است و روابط و نتایج آن در ادامه ارائه خواهد شد.
+
+\begin{marginfigure}
+	\centering
+	\begin{tikzpicture}[
+		x=0.55cm,
+		y=0.55cm,
+		>=Stealth,
+		line cap=round,
+		every node/.style={font=\scriptsize}
+		]
+		
+		%------------------------------------------------
+		% Coordinates
+		%------------------------------------------------
+		\def\xL{0}
+		\def\xZ{1.8}
+		\def\xR{5.6}
+		
+		\def\zA{0}
+		\def\zB{-0.7}
+		\def\zC{-1.3}
+		\def\zD{-2.5}
+		\def\zE{-3.2}
+		\def\zS{-3.8}
+		\def\zF{-4.5}
+		\def\zG{-5.5}
+		\def\zH{-6.3}
+		\def\zN{-7.7}
+		
+		%------------------------------------------------
+		% z-axis
+		%------------------------------------------------
+		\draw[->] (\xZ,0.45)--(\xZ,-8.5);
+		\node[below] at (\xZ,-8.5){$z$};
+		
+		%------------------------------------------------
+		% Surface
+		%------------------------------------------------
+		\draw[->] (0,\zA)--(\xR,\zA);
+		\node[above right] at (\xR,\zA){$r$, $x$};
+		
+		%------------------------------------------------
+		% Interfaces
+		%------------------------------------------------
+		\foreach \y in {\zB,\zC,\zD,\zE,\zF,\zG,\zH,\zN}
+		\draw (\xL,\y)--(\xR,\y);
+		
+		%------------------------------------------------
+		% Depth labels
+		%------------------------------------------------
+		\node[right] at (\xR,\zA){$z_1=0$};
+		\node[right] at (\xR,\zB){$z_2$};
+		\node[right] at (\xR,\zE){$z_m$};
+		\node[right] at (\xR,\zS){$z_s$};
+		\node[right] at (\xR,\zG){$z_i$};
+		\node[right] at (\xR,\zH){$z_{i+1}$};
+		\node[right] at (\xR,\zN){$z_n$};
+		
+		%------------------------------------------------
+		% Receivers
+		%------------------------------------------------
+		\foreach \x in {2.9,3.3,3.7,4.1,4.5,4.9}
+		\node at (\x,0.18){$\times$};
+		
+		\node[above] at (4.0,0.45){\RL{گیرنده‌‌ها در	 $(z=0)$}};
+		
+		%------------------------------------------------
+		% Point source
+		%------------------------------------------------
+		\fill (\xZ,\zS) circle (1.4pt);
+		
+		\draw[dashed]
+		(-1.7,\zS)--(\xR,\zS);
+		
+		\node[above right] at (\xZ,\zS){\RL{چشمه‌ی نقطه‌ای}};
+		
+		%------------------------------------------------
+		% Layer index
+		%------------------------------------------------
+		\node at (0.5,0.35){\RL{اندیس لایه}};
+		
+		\node at (0.8,-0.35){$0$};
+		\node at (0.8,-1.0){$1$};
+		\node at (0.8,-1.7){$2$};
+		\node at (0.8,-2.9){$m-1$};
+		\node at (0.8,-3.5){$m$};
+		\node at (0.8,-4.2){$m+1$};
+		\node at (0.8,-5.9){$i$};
+		\node at (0.8,-7.9){$n$};
+		
+		%------------------------------------------------
+		% Material parameters
+		%------------------------------------------------
+		\node at (3.0,-6.0)
+		{$\alpha_i\quad\beta_i\quad\rho_i$};
+		
+		% Thickness annotate
+		\draw[<->, line width=0.5pt] (5.0,\zG) -- (5.0,\zH)
+		node[midway, right=1pt] {$d_i$};
+		
+		%------------------------------------------------
+		% Braces
+		%------------------------------------------------
+
+		\draw[decorate,
+		decoration={brace,amplitude=4pt}]
+		(-0.50,\zE)--(-0.50,\zA)
+		node[midway,left=0pt]{$T^{+}$};
+		
+	
+		
+		%------------------------------------------------
+		% Left vertical arrow
+		%------------------------------------------------
+		\fill (-1.7,\zE) circle (1.6pt);
+		\draw[->] (-1.7,\zE) -- (-1.7,-8.30) node[midway,left=2pt]{$R^{-}$};
+		\draw[->] (-1.7,\zE) -- (-1.7,+0.18) node[midway,left=2pt]{$R^{+}$};
+		
+	\end{tikzpicture}
+	
+	\caption{
+		محیط لایه‌ای متشکل از $n-1$ لایه‌ی همگن میان دو نیم‌فضای همگن.
+		پارامترهای هر لایه عبارت‌اند از: $\alpha_i$ سرعت موج $P$، $\beta_i$ سرعت
+		موج $S$، $\rho_i$ چگالی، $d_i$ ضخامت و $z_i$ عمق تراز بالایی لایه. در
+		سمت چپ مشخص شده است که ضرایب بازتاب $\mathbf{R}^{\pm}$، $R^{\pm}$ و
+		ضرایب انتقال $\mathbf{T}^{+}$، $T^{+}$ به کدام بخش از محیط مربوط
+		می‌شوند.}
+	\label{fig:stack-of-layers}
+\end{marginfigure}
+
+\subsection{موج \lr{P-SV}}
+
+در انتشار موج \lr{P-SV} در لایه‌ی $i$ام، یا $z_{i}<z<z_{i+1}$ (شکل~\ref{fig:stack-of-layers}) همانند معادلات~\ref{eq:sh-incident} تا \ref{eq:sh-transmitted}، توابع پتانسیل به صورت زیر قابل بیان است:
+
+\begin{equation}\label{eq:potentials-layer}
+	\left.
+	\begin{aligned}
+		\phi_i &= \mathrm{e}^{-\mathrm{j}kx}
+		\bigl[\, A_i\,\mathrm{e}^{-\mathrm{j}l_i(z-z_i)} + B_i\,\mathrm{e}^{+\mathrm{j}l_i(z-z_i)} \,\bigr] \\[2pt]
+		\psi_i &= \mathrm{e}^{-\mathrm{j}kx}
+		\bigl[\, C_i\,\mathrm{e}^{-\mathrm{j}l'_i(z-z_i)} + D_i\,\mathrm{e}^{+\mathrm{j}l'_i(z-z_i)} \,\bigr]
+	\end{aligned}
+	\right\}\quad i = 0,1,\dots,n
+\end{equation}
+در روابط بالا از بخشی از توابع پتانسیل که تغییرات زمانی را نمایندگی می‌کند، $\mathrm{e}^{\mathrm{j}\omega t}$ صرف‌نظر شده است. جملات دارای ضریب $A_i$ و $C_i$ بیانگر موج‌های پایین‌رونده در لایه‌ی $i$ام و جملات دارای ضریب $B_i$ و $D_i$ نشان‌دهنده‌ی موج‌های بالارونده در آن لایه هستند.  ضرایب \textbf{بازتاباننده}\LTRfootnote{Reflectivity} در \textbf{بالای} لایه‌ی $i$اُم را به صورت نسبت دامنه‌ی امواج بالارونده $\nearrow$ به پایین‌رونده $\searrow$ تعریف می‌کنیم:
+
+\RTLmarginnote[0cm]
+{\textbf{آرگومان موج پایین‌رونده}
+تابع پتانسیل یک موج مسطح را در نظر بگیرید. فرض کنید آرگومان این تابع به صورت $\mathrm{j}(\omega t-kx-l_i(z-z_i))$ باشد. جبهه‌ی موج را وضعیتی که مقدار آرگومان ثابت باشد، در نظر بگیرید. با فرض  افزایش یافتن زمان، $t$، و فرض ثابت بودن $x$، برای آنکه آرگومان ثابت بماند، باید $-(z-z_i)<0$ باشد. این یعنی با گذشته زمان $z>z_i$ می‌شود و موج به سمت $z$های بزرگتر که جهت پایین است گسترش می‌یابد. به این ترتیب، توابع پتانسیلی که با ضرایب $A_i$ و $C_i$ نمایش داده شده‌اند، امواجی پایین‌رونده و توابع پتانسیلی که با ضرایب $B_i$ و $D_i$ نمایش داده شده‌اند، امواج بالارونده رو نشان می‌‌دهند.
+}
+
+\begin{equation}\label{eq:refl-top}
+	\begin{aligned}
+		PPT_i &= \frac{B_i}{A_i} \,, &\qquad SPT_i &= \frac{B_i}{C_i} \,, \\[1ex]
+		PST_i &= \frac{D_i}{A_i} \,, &\qquad SST_i &= \frac{D_i}{C_i} \,.
+	\end{aligned}
+\end{equation}
+اولین کاراکتر در هر یک از ضرایب بازتاباننده جنس موج تابیده را مشخص می‌کند،
+کاراکتر دوم جنس موج بازتابیده را نشان می‌دهد و کاراکتر سوم($T$) نشان‌دهنده‌ی تراز بالا\LTRfootnote{Top}ی لایه‌ی مورد بحث است.
+می‌توانیم ضرایب بازتاباننده را در یک ماتریس (رابطه‌ی \eqref{eq:MT}) قرار
+دهیم:
+\begin{equation}\label{eq:MT}
+	\mathbf{MT}_i =
+	\begin{bmatrix}
+		PPT_i & SPT_i \\
+		PST_i & SST_i
+	\end{bmatrix}
+\end{equation}
+
+\begin{marginfigure}
+	\centering
+	\begin{tikzpicture}[>={Stealth[length=3mm]}, line cap=round, scale=1.1]
+		% interface
+		\draw[thick] (0,0) -- (4.5,0);
+		\node[below left] at (4.75,0.) {$z = z_{i}$};
+		
+		% arrows (unchanged)
+		\draw[->,thick] (0.50,-0.75) -- (1.0,-0.05);   % B up-going   (left)
+		\draw[->,thick] (1.25,-0.05) -- (1.75,-0.75);  % A down-going (right)
+		\draw[->,thick] (2.50,-0.75) -- (3.00,-0.05);  % D up-going   (left)
+		\draw[->,thick] (3.25,-0.05) -- (3.75,-0.75);  % C down-going (right)
+		
+		% labels: all on one level (y=-0.30), each on the OUTER side of its arrow
+		\node[anchor=east] at (0.70,-0.90) {$B_{i}$};  % up   -> outer-left
+		\node[anchor=west] at (1.53,-0.90) {$A_{i}$};  % down -> outer-right
+		\node[anchor=east] at (2.70,-0.90) {$D_{i}$};  % up   -> outer-left
+		\node[anchor=west] at (3.53,-0.90) {$C_{i}$};  % down -> outer-right
+	\end{tikzpicture}
+	\caption{
+		دامنه‌ی توابع پتانسیل امواج بالارونده و پایین‌رونده در تراز بالایی لایه‌ی $i$اُم.
+	}
+	\label{fig:MTi}
+\end{marginfigure}
+
+
+توجه کنید که ماتریس $\mathbf{MT}_i$ دامنه‌ی موج پایین‌رونده را به دامنه‌ی
+امواج بالارونده تبدیل می‌کند؛ به عبارت دیگر:
+\begin{equation}\label{eq:MT-action}
+	\begin{bmatrix} ‌B_i\, (\text{P}) \\ D_i\, (\text{SV}) \end{bmatrix}_{\text{\lr{up going}}}
+	= \mathbf{MT}_i
+	\begin{bmatrix} A_i\, (\text{P}) \\ C_i\, (\text{SV}) \end{bmatrix}_{\text{\lr{down going}}}
+\end{equation}
+
+\begin{figure}[htb]
+	\centering
+	\begin{tikzpicture}[>={Stealth[length=3mm]}, line cap=round, scale=1.1]
+		% interface
+		\draw[thick] (0,0) -- (10,0);
+		\node[below left] at (0.9,0) {$z = z_{i+1}$};
+		% layer labels
+		\node at (9.2, 1.6) {\RL{لایه‌ی $i$}};
+		\node at (9.2,-1.6) {\RL{لایه‌ی $i+1$}};
+		% above, incident (down-going toward interface)
+		\draw[->,thick] (2.0,1.5) -- (3.0,0.1) node[pos=0.25,left ] {$a_1$};
+		\draw[->,thick] (3.0,1.5) -- (4.0,0.1) node[pos=0.25,right] {$c_1$};
+		% above, reflected (up-going away from interface)
+		\draw[->,thick] (5.0,0.1) -- (6.0,1.5) node[pos=0.75,left ] {$b_1$};
+		\draw[->,thick] (6.0,0.1) -- (7.0,1.5) node[pos=0.75,right] {$d_1$};
+		% below, transmitted (down-going away from interface)
+		\draw[->,thick] (3.0,-0.1) -- (4.0,-1.5) node[pos=0.75,left ] {$a_2$};
+		\draw[->,thick] (4.0,-0.1) -- (5.0,-1.5) node[pos=0.75,right] {$c_2$};
+		% below, incident from below (up-going toward interface)
+		\draw[->,thick] (6.0,-1.5) -- (7.0,-0.1) node[pos=0.25,left ] {$b_2$};
+		\draw[->,thick] (7.0,-1.5) -- (8.0,-0.1) node[pos=0.25,right] {$d_2$};
+	\end{tikzpicture}
+	\caption{دامنه‌ی توابع پتانسیل امواج پایین‌رونده و بالارونده در بالا و
+		پایین حدفاصل تراز $z = z_{i+1}$}
+	\label{fig:interii+1}
+	
+\end{figure}
+
+برای تراز پایین لایه‌ی $i$ام هم داریم:
+\begin{equation}\label{eq:refl-bottom}
+	\begin{aligned}
+		PPB_i &= PPT_i\,\mathrm{e}^{+2\mathrm{j}l_i d_i}
+		&\quad
+		PSB_i &= PST_i\,\mathrm{e}^{+\mathrm{j}(l_i+l'_i)d_i} \\[1ex]
+		SPB_i &= SPT_i\,\mathrm{e}^{+\mathrm{j}(l_i+l'_i)d_i}
+		&\quad
+		SSB_i &= SST_i\,\mathrm{e}^{+2\mathrm{j}l'_i d_i} 
+	\end{aligned}
+\end{equation}
+
+\begin{marginfigure}
+	\centering
+	\begin{tikzpicture}[>={Stealth[length=3mm]}, line cap=round, scale=1.1,
+		font=\footnotesize]
+		% interface
+		\draw[thick] (0,0) -- (4.5,0);
+		\node[below left] at (4.75,0.) {$z = z_{i+1}$};
+		
+		% arrows (unchanged)
+		\draw[->,thick] (0.10,+0.75) -- (0.6,+0.05);   % A down-going
+		\draw[->,thick] (0.85,+0.05) -- (1.35,+0.75);  % B up-going
+		\draw[->,thick] (2.90,+0.75) -- (3.40,+0.05);  % C down-going
+		\draw[->,thick] (3.65,+0.05) -- (4.05,+0.75);  % D up-going
+		
+		% labels: all on one level (y=0.30)
+		% down-going -> anchored to arrow END x  (anchor=east, sits left)
+		% up-going   -> anchored to arrow BEGIN x (anchor=west, sits right)
+		\node[anchor=east] at (0.6 ,0.90) {$A_{i}\,\mathrm{e}^{-\mathrm{j}l_i d_i}$};
+		\node[anchor=west] at (0.80,0.90) {$B_{i}\,\mathrm{e}^{+\mathrm{j}l_i d_i}$};
+		\node[anchor=east] at (3.50,0.90) {$C_{i}\,\mathrm{e}^{-\mathrm{j}l'_i d_i}$};
+		\node[anchor=west] at (3.65,0.90) {$D_{i}\,\mathrm{e}^{+\mathrm{j}l'_i d_i}$};
+	\end{tikzpicture}
+	\caption{
+		دامنه‌ی توابع پتانسیل امواج بالارونده و پایین‌رونده در تراز پایینی لایه‌ی $1+i$اُم.
+	}
+	\label{fig:M‌Bi}
+\end{marginfigure}
+
+
+این ضرایب، به صورت \ref{eq:MB} در ماتریس $\mathbf{MB}_i$ چیده می‌شوند.
+\begin{equation}\label{eq:MB}
+	\begin{split}
+		\mathbf{MB}_i
+		&=
+		\begin{bmatrix}
+			PPB_i & SPB_i \\
+			PSB_i & SSB_i
+		\end{bmatrix} \\[1ex]
+		&=
+		\begin{bmatrix*}[l]
+			PPT_i\,\mathrm{e}^{+2\mathrm{j}l_i d_i}       & SPT_i\,\mathrm{e}^{+\mathrm{j}(l_i+l'_i)d_i} \\[2pt]
+			PST_i\,\mathrm{e}^{+\mathrm{j}(l_i+l'_i)d_i}  & SST_i\,\mathrm{e}^{+2\mathrm{j}l'_i d_i}
+		\end{bmatrix*} \\[1ex]
+		&=
+		\begin{bmatrix}
+			\mathrm{e}^{-\mathrm{j}l_i d_i} & 0 \\
+			0 & \mathrm{e}^{-\mathrm{j}l'_i d_i}
+		\end{bmatrix}
+		\begin{bmatrix}
+			PPT_i & SPT_i \\
+			PST_i & SST_i
+		\end{bmatrix}
+		\begin{bmatrix}
+			\mathrm{e}^{-\mathrm{j}l_i d_i} & 0 \\
+			0 & \mathrm{e}^{-\mathrm{j}l'_i d_i}
+		\end{bmatrix}
+	\end{split}
+\end{equation}
+رابطه میان ضرایب بازتاباننده در پایین و بالای لایه‌ی $i$ام به شکل زیر
+است:
+\begin{equation}\label{eq:MT-MB}
+	\mathbf{MT}_i = \mathbf{E}_i \, \mathbf{MB}_i \, \mathbf{E}_i
+\end{equation}
+که در آن ماتریس فاز $\mathbf{E}_i$ برابر است با:
+\begin{equation}\label{eq:phase}
+	\mathbf{E}_i =
+	\begin{bmatrix}
+		\mathrm{e}^{-jl_i d_i} & 0 \\
+		0 & \mathrm{e}^{-jl'_i d_i}
+	\end{bmatrix}
+\end{equation}
+
+رابطه میان ماتریس بازتاب در پایین لایه‌ی $i$ام، $\mathbf{MB}_i$، و بالای
+لایه‌ی $i+1$ام، $\mathbf{MT}_{i+1}$، کمی پیچیده‌تر است. در اینجا ضرایب
+بازتاب و انتقال مربوط به حدفاصل $z = z_{i+1}$ وارد محاسبات می‌شوند. برای
+محاسباتی که در زیر ارائه می‌دهیم، دامنه‌ی امواج پایین و بالارونده در پایین
+لایه‌ی $i$ام را با علائم $a_1$، $b_1$، $c_1$، $d_1$ و دامنه‌ی امواجی که در
+بالای لایه‌ی $i+1$ام، بلافاصله بعد از حدفاصل $z = z_{i+1}$، قرار دارند را
+با علائم $a_2$، $b_2$، $c_2$، $d_2$ نشان می‌دهیم. لطفاً این مقادیر را با
+ضریب کندی و ضخامت لایه اشتباه نگیرید! رابطه‌ی میان این ضرایب برابر است
+با:
+\begin{equation}\label{eq:interface-scalar}
+	\begin{aligned}
+		a_2 &= T^{d}_{pp}\, a_1 + R^{u}_{pp}\, b_2 + T^{d}_{sp}\, c_1 + R^{u}_{sp}\, d_2 \\
+		c_2 &= T^{d}_{ps}\, a_1 + R^{u}_{ps}\, b_2 + T^{d}_{ss}\, c_1 + R^{u}_{ss}\, d_2 \\
+		b_1 &= R^{d}_{pp}\, a_1 + T^{u}_{pp}\, b_2 + R^{d}_{sp}\, c_1 + T^{u}_{sp}\, d_2 \\
+		d_1 &= R^{d}_{ps}\, a_1 + T^{u}_{ps}\, b_2 + R^{d}_{ss}\, c_1 + T^{u}_{ss}\, d_2
+	\end{aligned}
+\end{equation}
+ضرایب $R^{d,u}$ و $T^{d,u}$ ضرایب بازتاب و انتقال برای امواج مسطح در تراز
+$z = z_{i+1}$ هستند. این ضرایب را بر اساس جداول ۱ و ۲ (از فایل ضرایب
+بازتاب و انتقال) به دست می‌آوریم. توجه کنید که برای محاسبه‌ی این ضرایب
+باید به جای $\alpha_1$، $\beta_1$ و $\rho_1$ مقادیر $\alpha_i$،
+$\beta_i$ و $\rho_i$ و به جای $\alpha_2$، $\beta_2$ و $\rho_2$ مقادیر
+$\alpha_{i+1}$، $\beta_{i+1}$ و $\rho_{i+1}$ را جایگزین کنیم. توجه کنید
+که امواج با دامنه‌ی $a_1$، $b_2$، $c_1$، $d_2$ به سوی این حدفاصل می‌آیند
+و همگی در سمت راست معادلات \eqref{eq:interface-scalar} جای گرفته‌اند و
+ضرایب $a_2$، $c_2$، $b_1$، $d_1$ از تراز حدفاصل دور می‌شوند و همگی نیز در
+سمت چپ معادله قرار دارند. ضرایب بازتاب و انتقال در رابطه‌ی
+\eqref{eq:interface-scalar} را می‌توان در ماتریس‌های بازتاب و انتقال تراز
+حدفاصل به شکل زیر قرار داد:
+\begin{equation}\label{eq:RT-matrices}
+	\mathbf{R}^{d,u}_{i+1} =
+	\begin{bmatrix}
+		R^{d,u}_{pp} & R^{d,u}_{sp} \\
+		R^{d,u}_{ps} & R^{d,u}_{ss}
+	\end{bmatrix}
+	\,, \qquad
+	\mathbf{T}^{d,u}_{i+1} =
+	\begin{bmatrix}
+		T^{d,u}_{pp} & T^{d,u}_{sp} \\
+		T^{d,u}_{ps} & T^{d,u}_{ss}
+	\end{bmatrix}
+\end{equation}
+با استفاده از روابط \eqref{eq:RT-matrices}، می‌توان روابط
+\eqref{eq:interface-scalar} را به صورت برداری نوشت:
+\begin{align}
+	\begin{pmatrix} a_2 \\ c_2 \end{pmatrix}
+	&= \mathbf{T}^{d}_{i+1} \begin{pmatrix} a_1 \\ c_1 \end{pmatrix}
+	+ \mathbf{R}^{u}_{i+1} \begin{pmatrix} b_2 \\ d_2 \end{pmatrix}
+	\label{eq:interface-vector-a} \\[1ex]
+	\begin{pmatrix} b_1 \\ d_1 \end{pmatrix}
+	&= \mathbf{R}^{d}_{i+1} \begin{pmatrix} a_1 \\ c_1 \end{pmatrix}
+	+ \mathbf{T}^{u}_{i+1} \begin{pmatrix} b_2 \\ d_2 \end{pmatrix}
+	\label{eq:interface-vector-b}
+\end{align}
+دامنه‌ی امواج بالارونده‌ی $b_1$، $d_1$ و $b_2$، $d_2$ را می‌توان با استفاده
+از ضرایب بازتاباننده در پایین لایه‌ی $i$ یا بالای لایه‌ی $i+1$ نیز بیان
+کرد. به عبارت دیگر:
+\begin{equation}\label{eq:MB-relation}
+	\begin{gathered}
+		b_1 = a_1 \, PPB_i + c_1 \, SPB_i \,, \qquad
+		d_1 = a_1 \, PSB_i + c_1 \, SSB_i \,, \\[1ex]
+		\begin{pmatrix} b_1 \\ d_1 \end{pmatrix}
+		= \mathbf{MB}_i \begin{pmatrix} a_1 \\ c_1 \end{pmatrix}
+	\end{gathered}
+\end{equation}
+\begin{equation}\label{eq:MT-relation}
+	\begin{gathered}
+		b_2 = a_2 \, PPT_{i+1} + c_2 \, SPT_{i+1} \,, \qquad
+		d_2 = a_2 \, PST_{i+1} + c_2 \, SST_{i+1} \,, \\[1ex]
+		\begin{pmatrix} b_2 \\ d_2 \end{pmatrix}
+		= \mathbf{MT}_{i+1} \begin{pmatrix} a_2 \\ c_2 \end{pmatrix}
+	\end{gathered}
+\end{equation}
+می‌توان رابطه‌ی~\eqref{eq:interface-vector-a} را در رابطه‌ی~\eqref{eq:MT-relation} جای‌گذاری کرد؛ در این صورت:
+\begin{equation}\label{eq:substituted}
+	\begin{pmatrix} b_2 \\ d_2 \end{pmatrix}
+	= \mathbf{MT}_{i+1} \left[
+	\mathbf{T}^{d}_{i+1} \begin{pmatrix} a_1 \\ c_1 \end{pmatrix}
+	+ \mathbf{R}^{u}_{i+1} \begin{pmatrix} b_2 \\ d_2 \end{pmatrix}
+	\right]
+\end{equation}
+از معادله‌ی فوق می‌توان 
+$\begin{pmatrix} b_2 \\ d_2 \end{pmatrix}$
+را بر حسب
+$\begin{pmatrix} a_1 \\ c_1 \end{pmatrix}$
+به دست آورد. 
+\begin{eqnarray}\label{eq:solved}
+	\begin{pmatrix} b_2 \\ d_2 \end{pmatrix} = 
+	\mathbf{MT}_{i+1} \mathbf{T}^{d}_{i+1} \begin{pmatrix} a_1 \\ c_1 \end{pmatrix} + 
+	\mathbf{MT}_{i+1} \mathbf{R}^{u}_{i+1} \begin{pmatrix} b_2 \\ d_2 \end{pmatrix} 
+	\nonumber \\
+	\left[ \mathbf{I} - \mathbf{MT}_{i+1} \mathbf{R}^{u}_{i+1} \right] 
+	\begin{pmatrix} b_2 \\ d_2 \end{pmatrix} =
+	\mathbf{MT}_{i+1} \mathbf{T}^{d}_{i+1} \begin{pmatrix} a_1 \\ c_1 \end{pmatrix} 
+	\nonumber \\
+	\begin{pmatrix} b_2 \\ d_2 \end{pmatrix}
+	= \left[ \mathbf{I} - \mathbf{MT}_{i+1} \mathbf{R}^{u}_{i+1} \right]^{-1}
+	\mathbf{MT}_{i+1} \mathbf{T}^{d}_{i+1}
+	\begin{pmatrix} a_1 \\ c_1 \end{pmatrix}
+\end{eqnarray}
+که در آن $\mathbf{I}$ ماتریس همانی $2\times 2$ است. با استفاده از روابط~\eqref{eq:interface-vector-b} و \eqref{eq:MB-relation} می‌توان نوشت:
+\begin{equation}\label{eq:MB-expanded}
+	\mathbf{MB}_i \begin{pmatrix} a_1 \\ c_1 \end{pmatrix}
+	= \mathbf{R}^{d}_{i+1} \begin{pmatrix} a_1 \\ c_1 \end{pmatrix}
+	+ \mathbf{T}^{u}_{i+1} \begin{pmatrix} b_2 \\ d_2 \end{pmatrix}
+\end{equation}
+با جای‌گذاری رابطه‌ی \eqref{eq:solved} در رابطه‌ی \eqref{eq:MB-expanded} به رابطه‌ی مورد نظرمان بین $\mathbf{MB}_i$ و $\mathbf{MT}_{i+1}$ می‌رسیم:
+\begin{equation}\label{eq:recursion}
+	\mathbf{MB}_i = \mathbf{R}^{d}_{i+1}
+	+ \mathbf{T}^{u}_{i+1}
+	\left[ \mathbf{I} - \mathbf{MT}_{i+1} \mathbf{R}^{u}_{i+1} \right]^{-1}
+	\mathbf{MT}_{i+1} \mathbf{T}^{d}_{i+1}
+\end{equation}
+معادلات \eqref{eq:recursion} و \eqref{eq:MT-MB} همراه با یکدیگر ضرایب
+بازتاب را از لایه‌ی $i+1$ به لایه‌ی $i$ منتقل می‌کنند. هدف نهایی ما این است
+که ضریب بازتاب کلی را به دست بیاوریم. در پایین نیم‌فضای بالایی (اندیس $0$) خواهیم داشت:
+\begin{equation}\label{eq:RRd}
+	\mathbf{RR}^{d} =
+	\begin{bmatrix}
+		R^{d}_{pp} & R^{d}_{sp} \\
+		R^{d}_{ps} & R^{d}_{ss}
+	\end{bmatrix}
+	= \mathbf{MB}_0
+\end{equation}
+با استفاده از این روش، برای پشته‌ای از لایه‌ها ضریب بازتاب را به دست آوردیم. دقت کنید عناصر ماتریس فوق ضرایب بازتاب کل نیم‌فضای بالا (برای توابع
+پتانسیل) را می‌سازند. برای محاسبه‌ی \eqref{eq:RRd}، معادلات
+\eqref{eq:recursion} و \eqref{eq:MT-MB} را به طور متوالی به کار می‌بریم.
+از لایه‌ی $n$ شروع کرده و $i = n-1$ قرار می‌دهیم؛ از آنجا که بر اساس شرط تشعشع هیچ موجی از بی‌نهایت برنمی‌گردد،  برای آخرین لایه در نیم‌فضا $\mathbf{MT}_n = \mathbf{0}$ است. در نتیجه بر اساس \ref{eq:recursion} ماتریس بازتاب ر پایین لایه‌ی $n-1$ام، همان ضرایب بازتاب در تراز $z = z_n$ برای امواج پایین‌رونده خواهد بود: $\mathbf{MB}_{n-1} = \mathbf{R}^{d}_{n}$.
+معادلات \eqref{eq:recursion} و \eqref{eq:MT-MB} را به صورت متوالی به کار
+می‌بریم تا به $i = 0$ برسیم. هر چه پیش می‌رویم ماتریس بازتاب پیچیده‌تر
+می‌شود، چرا که شامل تبدیل فازهای متعددی شده است که در لایه‌های مختلف روی
+داده است.
+\RTLmarginnote[0cm]{%
+	\noindent\resizebox{\linewidth}{!}{%
+		$\displaystyle
+		\mathbf{MB}_{n-1} = \mathbf{R}^{d}_{n}
+		+ \mathbf{T}^{u}_{n}
+		\left[ \mathbf{I} - \underbrace{\mathbf{MB}_{n}}_{\mathbf{0}}\,\mathbf{R}^{u}_{n} \right]^{-1}
+		\underbrace{\mathbf{MB}_{n}}_{\mathbf{0}}\,\mathbf{T}^{d}_{n}$%
+	}%
+}
+
+
+در موارد کاربردی ممکن است ماتریس بازتاب را در ترازی داخل نیم‌فضای بالایی
+به دست بیاوریم؛ در این حالت از معادله‌ی \eqref{eq:MT-MB} فقط برای انتقال
+فاز از مرز حدفاصل دو لایه استفاده می‌کنیم. مزیت بزرگ روش بازگشتی\LTRfootnote{Recursive} فوق برای
+محاسبه‌ی ضرایب بازتاب و انتقال در پشته‌ای از لایه‌ها این است که این روش
+بدون هیچ شرطی در تمامی فرکانس‌ها و مقادیر کندی پایدار است.
+\\
+ماتریس انتقال برای موج برخوردی از بالا در پشته‌ای از لایه‌ها را می‌توان با
+استفاده از روش مشابه به دست آورد. برای این منظور ضرایب
+انتقال‌دهنده\LTRfootnote{Transmissivity} را در بالای لایه‌ی $i$ام با
+دامنه‌ی امواج برخوردی در بالاترین لایه با اندیس $0$ (رابطه‌ی \eqref{eq:potentials-layer} را
+ببینید) مقایسه می‌کنیم:
+\begin{equation}\label{eq:trans-top}
+	\begin{aligned}
+		\overline{PPT_i} &= \frac{A_i}{A_0} \,, &\qquad
+		\overline{SPT_i} &= \frac{A_i}{C_0} \,, \\[1ex]
+		\overline{PST_i} &= \frac{C_i}{A_0} \,, &\qquad
+		\overline{SST_i} &= \frac{C_i}{C_0} \,.
+	\end{aligned}
+\end{equation}
+این مقادیر را داخل ماتریس انتقال محلی قرار می‌دهیم:
+\begin{equation}\label{eq:MT-bar}
+	\overline{\mathbf{MT}_i} =
+	\begin{bmatrix}
+		\overline{PPT_i} & \overline{SPT_i} \\
+		\overline{PST_i} & \overline{SST_i}
+	\end{bmatrix}
+\end{equation}
+به شکل مشابه برای تراز پایینی لایه‌ی $i$ داریم:
+\begin{equation}\label{eq:MB-bar}
+	\begin{gathered}
+		\overline{PPB_i} = \frac{A_i \mathrm{e}^{-jl_i d_i}}{A_0}
+		= \overline{PPT_i}\, \mathrm{e}^{-jl_i d_i} \,, \quad \text{\lr{etc.}} \\[1ex]
+		\overline{\mathbf{MB}_i} =
+		\begin{bmatrix}
+			\overline{PPB_i} & \overline{SPB_i} \\
+			\overline{PSB_i} & \overline{SSB_i}
+		\end{bmatrix}
+		= \mathbf{E}_i \, \overline{\mathbf{MT}_i}
+	\end{gathered}
+\end{equation}
+که در آن ماتریس فاز $\mathbf{E}_i$ از رابطه‌ی \eqref{eq:phase} در بالا به دست می‌آید. رابطه‌ی میان $\overline{\mathbf{MB}_i}$ و $\overline{\mathbf{MT}_{i+1}}$ با در نظر گرفتن حدفاصل $z = z_{i+1}$ مشابه با شکل \ref{fig:interii+1} در بالا به دست می‌آید؛ در این صورتخواهیم داشت:
+\begin{equation}\label{eq:a1c1-bar}
+	\begin{pmatrix} a_1 \\ c_1 \end{pmatrix}
+	= \overline{\mathbf{MB}_i} \begin{pmatrix} A_0 \\ C_0 \end{pmatrix}
+\end{equation}
+\begin{equation}\label{eq:a2c2-bar}
+	\begin{pmatrix} a_2 \\ c_2 \end{pmatrix}
+	= \overline{\mathbf{MT}_{i+1}} \begin{pmatrix} A_0 \\ C_0 \end{pmatrix}
+\end{equation}
+از طرف دیگر، با توجه به روابط \ref{eq:interface-vector-a} و \ref{eq:MB-relation} خواهیم داشت:
+\begin{equation}\label{eq:a2c2-interface}
+	\begin{pmatrix} a_2 \\ c_2 \end{pmatrix}
+	= \mathbf{T}^{d}_{i+1} \begin{pmatrix} a_1 \\ c_1 \end{pmatrix}
+	+ \mathbf{R}^{u}_{i+1} \mathbf{MT}_{i+1}
+	\begin{pmatrix} a_2 \\ c_2 \end{pmatrix}
+\end{equation}
+در نتیجه:
+\begin{equation}\label{eq:a2c2-solved}
+	\begin{pmatrix} a_2 \\ c_2 \end{pmatrix}
+	= \left[ \mathbf{I} - \mathbf{R}^{u}_{i+1} \mathbf{MT}_{i+1} \right]^{-1}
+	\mathbf{T}^{d}_{i+1}
+	\begin{pmatrix} a_1 \\ c_1 \end{pmatrix}
+\end{equation}
+با قرار دادن معادلات \eqref{eq:a1c1-bar} و \eqref{eq:a2c2-bar} در
+معادله‌ی \eqref{eq:a2c2-solved} به رابطه‌ی مهم زیر می‌رسیم:
+\begin{equation}\label{eq:trans-recursion}
+	\overline{\mathbf{MT}_{i+1}}
+	= \left[ \mathbf{I} - \mathbf{R}^{u}_{i+1} \mathbf{MT}_{i+1} \right]^{-1}
+	\mathbf{T}^{d}_{i+1} \, \overline{\mathbf{MB}_i}
+\end{equation}
+با استفاده از یک الگوریتم بازگشتی بر مبنای روابط
+\eqref{eq:trans-recursion} و \eqref{eq:MB-bar} می‌توان
+\textbf{ماتریس انتقال کلی}\LTRfootnote{Overall transmissivity matrix}
+را به دست آورد. برای این منظور از $i = 0$ آغاز می‌کنیم و
+$\overline{\mathbf{MB}_0} = \mathbf{I}$ قرار می‌دهیم:
+\begin{equation}\label{eq:TTd}
+	\mathbf{TT}^{d} =
+	\begin{bmatrix}
+		TT^{d}_{pp} & T^{d}_{sp} \\
+		T^{d}_{ps} & T^{d}_{ss}
+	\end{bmatrix}
+	= \overline{\mathbf{MT}_n}
+\end{equation}
+و درایه‌های آن مقادیر ضرایب انتقال (یا انتقال‌دهنده‌ها) برای محیط می‌باشد
+(\ویرایشی{مجدداً توجه کنید که دامنه‌ی توابع پتانسیل به این روش انتقال
+	می‌یابد}).
+
+در محاسبه‌ی ماتریس انتقال‌دهنده، توصیه نمی‌شود که به روش تشریح‌شده‌ی بالا
+عملیات بازگشتی انجام شود، چون که در این روش باید $\mathbf{MT}_{i+1}$ در
+هر مرحله محاسبه شده و پیش از محاسبه‌ی $\mathbf{TT}^{d}$ ذخیره شوند. در
+عوض پیشنهاد می‌شود از فرم زیر استفاده شود:
+\begin{equation}\label{eq:TTd-product}
+	\mathbf{TT}^{d} = \mathbf{F}_{n-1} \mathbf{F}_{n-2} \cdots \mathbf{F}_0
+\end{equation}
+که در آن:
+\begin{equation}\label{eq:Fi}
+	\mathbf{F}_i
+	= \left[ \mathbf{I} - \mathbf{R}^{u}_{i+1} \mathbf{MT}_{i+1} \right]^{-1}
+	\mathbf{T}^{d}_{i+1} \, \mathbf{E}_i
+	\qquad
+	\left( \mathbf{E}_0 = \mathbf{I} ,\; \mathbf{MT}_n = \mathbf{0} \right)
+\end{equation}
+اگر محاسبات ضرب رابطه‌ی \eqref{eq:TTd-product} از چپ به راست انجام شود،
+محاسبه‌ی ماتریس انتقال‌دهنده‌ی $\mathbf{TT}^{d}$ می‌تواند به طور مستقیم با
+محاسبات ماتریس بازتاب‌دهنده‌ی $\mathbf{RR}^{d}$ ترکیب شود.
+
+$\mathbf{TT}^{d}$ ماتریس انتقال‌دهنده در محدوده‌ی عمق بالاترین لایه تا
+پایین‌ترین لایه در محیط است. اگر می‌خواستیم انتقال موج را فقط برای بخشی از
+محیط به دست بیاوریم، می‌توان رابطه‌ی \eqref{eq:TTd-product} را با در نظر
+گرفتن یک ماتریس فاز مناسب \eqref{eq:phase} و ضرب ماتریس
+\eqref{eq:TTd-product} از راست به چپ محاسبه کرد.
+
+\subsection{ضرایب بازتاب و انتقال برای موج \lr{SH}}
+
+در این قسمت به محاسبه‌ی ضریب اسکالر بازتاب $RR^{d}$ و ضریب اسکالر انتقال
+$TT^{d}$ می‌پردازیم که نسبت دامنه‌ی تغییر مکان موج‌های ثانویه (بازتابی یا
+انتقالی) به موج‌های برخوردی را به دست می‌دهند. همانند انتشار موج
+\lr{P-SV}، ضریب بازتاب $RR^{d}$ به حدفاصل $z = z_1$ میان نیم‌فضای بالایی
+و لایه‌ی اول و ضریب $TT^{d}$ به ضریب انتقال در پایین‌ترین لایه $z = z_n$
+مربوط می‌شوند. واضح است که اصول محاسبه‌ی ضرایب $RR^{d}$ و $TT^{d}$
+همانند حالت موج \lr{P-SV} می‌باشد، لیکن محاسبه در این حالت بسیار ساده‌تر
+است. به خوانندگان توصیه می‌شود که محاسبات این بخش را برای تمرین خودشان
+انجام دهند. نتایج این محاسبات به شرح زیر است:
+\begin{equation}\label{eq:sh-RRd}
+	RR^{d} = MB_0
+\end{equation}
+\begin{equation}\label{eq:sh-recursion}
+	\left.
+	\; MB_i = r^{d}_{i+1}
+	+ \frac{t^{d}_{i+1}\, r^{u}_{i+1}\, MT_{i+1}}{1 - t^{u}_{i+1}\, MT_{i+1}}
+	\;\right\}\; i = n-1,\, n-2,\, \ldots,\, 0
+\end{equation}
+\begin{equation}\label{eq:sh-phase}
+	MT_i = MB_i \, \mathrm{e}^{-2jl'_i d_i}
+\end{equation}
+\begin{equation}\label{eq:sh-TTd}
+	TT^{d} = \prod_{i=0}^{n-1} F_i
+\end{equation}
+\begin{equation}\label{eq:sh-Fi}
+	F_i = \frac{t^{d}_{i+1}\, \mathrm{e}^{-2jl'_i d_i}}{1 - r^{u}_{i+1}\, MT_{i+1}}
+\end{equation}
+در رابطه‌ی \eqref{eq:sh-recursion} از رابطه‌ی $MT_n = 0$ استفاده می‌کنیم و
+ضریب $F_0$ در رابطه‌ی \eqref{eq:sh-Fi} با قرار دادن مقدار $d_0 = 0$ به
+دست می‌آید. ضرایب $t^{d,u}$ و $r^{d,u}$ از جداول ۱ و ۲ (در فایل ضرایب
+بازتاب و انتقال) به دست می‌آیند. مقایسه میان نتایج ضرایب بازتاب و انتقال
+برای موج \lr{SH} و موج \lr{P-SV}، برای مثال رابطه‌ی
+\eqref{eq:sh-recursion} و \eqref{eq:sh-phase} با \eqref{eq:recursion} و
+\eqref{eq:MT-MB}، بیانگر مشابهت زیاد است.
+
+\subsection{موج برخوردی از پایین}
+
+محیط لایه‌لایه مشابه قبل است، لیکن اینک موج برخوردی به سوی بالا حرکت
+می‌کند و از پایین‌ترین لایه تابیده می‌شود. در این حالت، ماتریس بازتاب کلی
+$\mathbf{RR}^{u}$ برای حدفاصلی در بالای نیم‌فضای پایینی به دست می‌آید و
+نسبت دامنه‌ی توابع پتانسیل امواج بازتابیده‌ی پایین‌رونده را به امواج
+تابیده‌شده‌ی بالارونده به دست می‌دهد. ماتریس انتقال کلی $\mathbf{TT}^{u}$
+نیز نسبت دامنه‌ی توابع پتانسیل انتقال‌یافته‌ی بالارونده در حدفاصل پایینی
+نیم‌فضای بالایی را به دامنه‌ی امواج تابیده‌شده‌ی بالارونده که به تراز بالایی
+نیم‌فضای پایینی برخورد می‌کنند به دست می‌دهد. تعاریف مشابه برای ضرایب
+اسکالر بازتاب $RR^{u}$ و انتقال $TT^{u}$ برای امواج \lr{SH} برقرار
+است.
+
+روابط بازگشتی برای محاسبه‌ی $\mathbf{RR}^{u}$ به شرح زیر است:
+\begin{equation}\label{eq:up-recursion}
+	\left.
+	\begin{aligned}
+		\mathbf{NB}_0 &= \mathbf{0} \\
+		\mathbf{NT}_{i+1} &= \mathbf{R}^{u}_{i+1} + \mathbf{T}^{d}_{i+1}
+		\left[ \mathbf{I} - \mathbf{NB}_i \mathbf{R}^{d}_{i+1} \right]^{-1}
+		\mathbf{NB}_i \, \mathbf{T}^{u}_{i+1} \\
+		\mathbf{NB}_{i+1} &= \mathbf{E}_{i+1} \, \mathbf{NT}_{i+1} \, \mathbf{E}_{i+1}
+	\end{aligned}
+	\;\right\}\; i = 0,\, 1,\, \ldots,\, n-1
+\end{equation}
+\begin{equation}\label{eq:RRu}
+	\mathbf{RR}^{u} =
+	\begin{pmatrix}
+		RR^{u}_{pp} & RR^{u}_{sp} \\
+		RR^{u}_{ps} & RR^{u}_{ss}
+	\end{pmatrix}
+	= \mathbf{NT}_n
+\end{equation}
+ماتریس‌های بازتاب محلی $\mathbf{NT}_i$ و $\mathbf{NB}_i$ به ترتیب به تراز
+بالایی و پایینی لایه‌ی $i$ تعلق دارند. این ماتریس‌ها با ماتریس‌های
+$\mathbf{MT}_i$ و $\mathbf{MB}_i$ که در بخش قبلی ارائه شدند متفاوتند،
+چون ماتریس‌های $\mathbf{NT}_i$ و $\mathbf{NB}_i$ دامنه‌ی امواج
+پایین‌رونده‌ی بازتابی را از روی تابیده‌شده‌ی بالارونده به دست می‌آورند، در
+حالی که ماتریس‌های $\mathbf{MT}_i$ و $\mathbf{MB}_i$ دامنه‌ی امواج
+بازتابی بالارونده را از روی امواج برخوردی پایین‌رونده به دست می‌آورند.
+
+ماتریس انتقال کلی $\mathbf{TT}^{u}$ برابر است با:
+\begin{equation}\label{eq:TTu}
+	\begin{gathered}
+		\mathbf{TT}^{u} =
+		\begin{pmatrix}
+			TT^{u}_{pp} & TT^{u}_{sp} \\
+			TT^{u}_{ps} & TT^{u}_{ss}
+		\end{pmatrix}
+		= \mathbf{G}_0 \mathbf{G}_1 \cdots \mathbf{G}_{n-1} \\[1ex]
+		\mathbf{G}_i = \mathbf{E}_i
+		\left[ \mathbf{I} - \mathbf{R}^{d}_{i+1} \mathbf{NB}_i \right]^{-1}
+		\mathbf{T}^{u}_{i+1} \,, \qquad
+		\mathbf{G}_0 = \mathbf{T}^{u}_{i}
+	\end{gathered}
+\end{equation}
+در رابطه‌ی \eqref{eq:TTu} محاسبات از چپ به راست انجام می‌شود، بنابراین
+محاسبات مربوط به $\mathbf{TT}^{u}$ را می‌توان با محاسبات مربوط به
+$\mathbf{RR}^{u}$ ترکیب کرد. برای انتشار موج \lr{SH} نیز داریم:
+\begin{equation}\label{eq:sh-NB0}
+	NB_0 = 0
+\end{equation}
+\begin{equation}\label{eq:sh-up-recursion}
+	\left.
+	\; NT_{i+1} = r^{u}_{i+1}
+	+ \frac{t^{d}_{i+1}\, r^{u}_{i+1}\, NB_i}{1 - t^{d}_{i+1}\, NB_i}
+	\;\right\}\; i = n-1,\, n-2,\, \ldots,\, 0
+\end{equation}
+\begin{equation}\label{eq:sh-up-phase}
+	NB_{i+1} = NT_{i+1} \, \mathrm{e}^{-2jl'_{i+1} d_{i+1}}
+\end{equation}
+\begin{equation}\label{eq:sh-RRu}
+	RR^{u} = NT_n
+\end{equation}
+\begin{equation}\label{eq:sh-TTu}
+	TT^{u} = \prod_{i=0}^{n-1} G_i
+\end{equation}
+\begin{equation}\label{eq:sh-Gi}
+	G_i = \frac{t^{u}_{i+1}\, \mathrm{e}^{-2jl'_i d_i}}{1 - r^{d}_{i+1}\, NB_i}
+	\,, \qquad G_0 = t^{u}_1 \,.
+\end{equation}
+
+\section{امواج منتشر شونده از چشمه‌ی نقطه‌ای}
+
+همچنان که در فصل \ref{chap:point_source} خواهیم دید، توابع پتانسیل امواجی که از چشمه‌ی نقطه‌ای منتشر می‌شوند، در هر لایه‌ی $i=1,\dots,n$ به شکل زیر خواهند بود: 
+\begin{eqnarray}
+	\phi_i(r,\varphi,z) = \begin{bmatrix} \cos l\varphi \\  \sin l\varphi \end{bmatrix} J_{l}(kr) [A_i \mathrm{e}^{-j l_i (z-z_i)} + B_i \mathrm{e}^{+j l_i (z-z_i)} ] \\
+	\Psi_i(r,\varphi,z) = \begin{bmatrix} \cos l\varphi \\  \sin l\varphi \end{bmatrix} [C_i \mathrm{e}^{-j l_i (z-z_i)} + D_i \mathrm{e}^{+j l_i (z-z_i)} ] \label{eq:potential_cyl} \\
+\end{eqnarray}
+
+\noindent
+که در آن $J_{l}(kr)$ تابع بسل نوع اول از مرتبه‌ی $l=0,1$ می‌باشد. در این توابع پتانسیل از عامل زمان $\mathrm{e}^{i \omega t}$ صرفنظر کرده‌ایم. برای استفاده از ضرایب بازتاب و انتشاری که در بخش قبلی و در انتشار معادلات \ref{eq:potentials-layer} به دست آوردیم، باید یک $jk$ از $\Psi_i$ خارج کنیم. در ادامه دلیل این کار را توضیح می‌دهیم. یادآوری می‌کنیم که در دستگاه مختصات استوانه‌ای، تغییر شکل قائم برابر است با:
+
+\begin{equation}
+	u_z = \phi_{,z} - \Psi_{,rr} - \frac{1}{r}\Psi_{,r} - \frac{1}{r^2}\Psi_{,\varphi\varphi}.
+	\label{eq:uz-cyl}
+\end{equation}
+
+که در آن $\begin{bmatrix} \cos l\varphi \\  \sin l\varphi \end{bmatrix} J_l(kr)$ در معادلهٔ هلم‌هولتز افقی صدق می‌کند و $k$ عدد موج افقی است.
+
+\begin{equation}
+	\Psi_{,rr} + \frac{1}{r}\Psi_{,r} + \frac{1}{r^2}\Psi_{,\varphi\varphi} = -k^2\,\Psi.
+	\label{eq:helmholtz_rphi}
+\end{equation}
+
+
+با جای‌گذاری \eqref{eq:helmholtz_rphi} در \eqref{eq:uz-cyl}:
+
+\begin{equation}
+	u_z = \phi_{,z} + k^2\,\Psi.
+	\label{eq:uz-cyl-simplified}
+\end{equation}
+
+	اکنون این را با فرم متناظر در دستگاه دکارتی (رابطه‌ی \ref{eq:helmholtz-2d}) مقایسه می‌کنیم:
+
+\begin{equation}
+	u_z = \phi_{,z} + \psi_{,x}.
+	\label{eq:uz-cart}
+\end{equation}
+
+در حالت دکارتی، وابستگی افقی به‌صورت $e^{-jkx}$ است، پس مشتق‌گیریِ یک‌مرتبه‌ای فقط یک ضریب $-jk$ تولید می‌کند:
+
+\begin{equation}
+	u_z = \phi_{,z} - jk\,\psi.
+	\label{eq:uz-cart-simplified}
+\end{equation}
+
+با مقایسهٔ \eqref{eq:uz-cyl-simplified} و \eqref{eq:uz-cart-simplified} مشخص می‌شود که تفاوت اصلی دو دستگاه در یک ضریب اضافه‌ی $jk$ در تابع پتانسیل $\Psi$ در دستگاه استوانه‌‌ای است. به عبارت دیگر، در حالت دکارتی $\psi$ با ضریب $jk$ (توان اول) وارد $u_z$ می‌شود، اما در حالت استوانه‌ای $\Psi$ با ضریب $(jk)^2$ (توان دوم) ظاهر می‌شود. علت این تفاوت، رابطه‌ی میان تغییر شکل و تابع پتانسیل موج \lr{SV} در ههر دستگاه مختصات است. در دستگاه مختصات دکارتی $\mathbf u = \nabla \phi + \nabla \times (\mathbf e_y\psi) + \mathbf e_y u_y$ بوده که یعنی از $\psi$ فقط یک مرتبه مشتق گرفته می‌شود؛ در حالی‌که در دستگاه مختصات استوانه‌ای $\mathbf u = \nabla \phi + \nabla \times \nabla \times (\mathbf e_z\Psi) + \nabla \times (\mathbf e_z\chi)$ می‌باشد که یعنی از تابع پتانسیل $\Psi$ دو مرتبه مشتق ($\nabla \times \nabla \times$) گرفته می‌شود. 
+
+اگر از تابع پتانسیل $\Psi$ در رابطه‌ی \ref{eq:potential_cyl}  ضریب $\dfrac{1}{jk}$ از  بیرون کشیده می‌شود:
+
+\begin{equation}
+	\Psi_i = \begin{Bmatrix}\cos l\varphi \\ \sin l\varphi\end{Bmatrix} J_l(kr)\,\frac{1}{jk}\big[C_i\, e^{-jl_i'(z-z_i)} + D_i\, e^{+jl_i'(z-z_i)}\big].
+	\label{eq:psi-factored}
+\end{equation}
+
+اکنون وقتی این عبارت را در رابطهٔ \eqref{eq:uz-cyl-simplified} جای‌گذاری کنیم:
+
+\begin{equation}
+	u_z = \phi_{,z} + k^2 \cdot \frac{1}{jk}\big[\,\cdots\,\big] = \phi_{,z} + \frac{k}{j}\big[\,\cdots\,\big] = \phi_{,z} - jk\big[\,\cdots\,\big],
+\end{equation}
+	که  همان ضریب $-jk$ در معادله‌ی  \eqref{eq:uz-cart-simplified} می‌شود. بنابراین ما می‌توانیم از ضرایب محیط دوبعدی که در بخش قبلی به دست آوردیم استفاده کنیم و برای این منظور باید در دامنه‌ی امواج \lr{SV} یک $jk$ ضرب ‌بکنیم. از این رو، اگر در دستگاه استوانه‌ای در بالای بالاترین حدفاصل، 	$z=z_1$، دامنه‌ی امواج پایین رونده‌ی 	$A_0$ و 	$C_0$ را داشته باشیم، دامنه‌ی امواج بالارونده در این لایه $B_0$ و $D_0$ به صورت زیر به دست می‌آیند:
+	
+	\begin{equation}
+	\begin{Bmatrix} B_0 \\ D_0 \end{Bmatrix} =
+	\mathbf{RR^d}\begin{Bmatrix} A_0 \\ C_0 \end{Bmatrix} 
+	\end{equation}	
+	به شکلی مشابه، اگر دامنه‌ی امواج بالارونده در پایین‌ترین حدفاصل برابر با $B_n$ و $D_n$ باشند، دامنه‌ی امواج بالارونده در بالاترین لایه $B_0$ و $D_0$ به صورت زیر به دست می‌آیند:
+	
+		\begin{equation}
+		\begin{Bmatrix} B_0 \\ D_0 \end{Bmatrix} =
+		\mathbf{TT^u}\begin{Bmatrix}B_n \\ D_n  \end{Bmatrix} 
+	\end{equation}	
+	
+	به طور مشابه، اگر تابع پتانسیل موج \lr{SH} به صورت زیر باشد:
+	\begin{eqnarray}
+		\chi_i(r,\varphi,z) = \begin{bmatrix} \cos l\varphi \\  \sin l\varphi \end{bmatrix} J_{l}(kr) [E_i \mathrm{e}^{-j l_i (z-z_i)} + F_i \mathrm{e}^{+j l_i (z-z_i)} ] 
+	\end{eqnarray}
+	بازتاب از بالاترین حدفاصل از رابطه‌ی اسکالر $F_0 = RR^d E_0$ و انتقال از پایین‌ترین حد فاصل تا بالاترین حدفاصل به صورت $F_0 = TT^u F_n$ به دست می‌آید.
+	
+	توابع پتانسیل را در دستگاه استوانه‌ای برای چشمه‌ی نقطه‌ای در فصل \ref{chap:point_source} به دست می‌آوریم. این توابع پتانسیل برای چشمه‌ای واقع شده در 
+	$r=0$
+	و در عمق $z_s$، چنانکه چشمه‌ی ما به صورت چشمه‌ی نقطه‌ای هارمونیک واقع در لایه‌ی $m$اُم باشد،  
+	 برابر با 
+	
+	\begin{eqnarray}
+		\Phi_s&=&\exp(i \omega t ) \bigg\{ \frac{f_z \sgn(z-z_s) }{4 \pi \rho_m}  \int_{0}^{\infty} u \exp(-|z-z_s|\nu_{m,1}) J_0(kr) du + \frac{f_r}{4 \pi \rho_m} \int_{0}^{\infty}  \frac{u^2}{\sqrt{u^2-\alpha^{-2}_m}} \exp(-|z-z_s|\nu_{m,1}) J_1(kr) du \bigg\} \nonumber \\
+		\Psi_s&=&\exp(i \omega t ) \bigg\{\frac{f_z}{4 \pi \rho_m \omega } \int_{0}^{\infty}  \frac{u}{\sqrt{u^2-\beta^{-2}_m}} \exp(-|z-z_s|\nu_{m,2}) J_0(kr) du + \frac{f_r \sgn(z-z_s)}{4\pi\rho_m\omega}  \int_{0}^{\infty}  \exp(-|z-z_s|\nu_{m,2}) J_1(kr) du \bigg\} \nonumber  \\
+		\chi_s&=&\exp(i \omega t ) \bigg\{\frac{-f_{\phi}}{4\pi\rho_m\beta^2_m}  \int_{0}^{\infty}   \frac{1}{ \sqrt{u^2-\beta^{-2}_m}} \exp(-|z-z_s|\nu_{m,2}) J_1(kr) du \bigg\}  \nonumber
+	\end{eqnarray}
+	هستند.	یادآوری می‌شود که  $k$ عدد موج افقی و $u$ کندی افقی است و رابطه‌ی بین آن‌ها به صورت 	$u=\frac{k}{\omega}$ می‌باشد. $\nu_{m,1}$ عدد  موج  قائم موج~\lr{P} 	در لایه‌ی $m$ می‌باشد و $a_m = \frac{\nu_{m,1}}{\omega}$ کُندی قائم موج~\lr{P} را نشان می‌دهد. رابطه‌ی میان کُندی افقی و کُندی قائم موج~\lr{P} به صورت $a_m = i\sqrt{\frac{1}{\alpha_m^2}-u^2}$ می‌باشد. برای امواج~\lr{SV} و \lr{SH}، $\nu_{m,2}$ عدد موج قائم را در لایه‌ی $m$ نشان می‌دهد و کُندی قائم برای این امواج برابر با $b_m = \frac{\nu_{m,2}}{\omega}=i \sqrt{\frac{1}{\beta_m^2}-u^2}$ می‌باشد. اگر توابع پتانسیل بالا را بر حسب کُندی‌های افقی و قائم بنویسیم خواهیم داشت:
+	 \begin{eqnarray}\label{eq:source_potentials}
+	 	\Phi_s&=&\exp(i \omega t ) \bigg\{ \frac{f_z \sgn(z-z_s) }{4 \pi \rho_m}  \int_{0}^{\infty} u \exp(-i |z-z_s| a_m \omega) J_0(u \omega r) du \nonumber \\ &+& \frac{f_r}{4 \pi \rho_m} \int_{0}^{\infty}  \frac{u^2}{i a_m} \exp(-i |z-z_s| a_m \omega) J_1(u \omega r) du \bigg\} \nonumber \\
+	 	\Psi_s&=&\exp(i \omega t ) \bigg\{\frac{f_z}{4 \pi \rho_m \omega } \int_{0}^{\infty}  \frac{u}{i b_m} \exp(-i|z-z_s|\nu_{m,2}) J_0(u \omega r) du \nonumber \\&+& \frac{f_r \sgn(z-z_s)}{4\pi\rho_m\omega}  \int_{0}^{\infty}  \exp(-i|z-z_s|\nu_{m,2}) J_1(u \omega r) du \bigg\} \nonumber  \\
+	 	\chi_s&=&\exp(i \omega t ) \bigg\{\frac{-f_{\phi}}{4\pi\rho_m\beta^2_m}  \int_{0}^{\infty}   \frac{1}{i b_m} \exp(-i|z-z_s|\nu_{m,2}) J_1(u \omega r) du \bigg\}  \nonumber
+	 \end{eqnarray}
+
+	 
+	\section{دامنه‌ی امواج بالارونده و پایین‌رونده‌ از چشمه‌ی نقطه‌ای}
+	با استفاده از ضرایب بازتاب و انتشار، می‌توانیم توابع پتانسیل~\ref{eq:source_potentials} را از لایه‌ی $m$ در محیط لایه لایه انتشار دهیم تا به سطح زمین برسیم. از چشمه‌ی نقطه‌ای، دو دسته امواج \textbf{بالا رونده} و \textbf{پائین رونده} منتشر می‌شوند و هددف ما در این بخش به دست آوردن دامنه‌های $A_s$, $B_s$, $\dots$, $F_s$ می‌باشد.
+	\subsection{دامنه‌‌ی امواج پایین‌رونده}
+	چنانچه $|z-z_s|>0$ باشد، توابع پتانسیل~\ref{eq:source_potentials} به صورت زیر خواهد بود:
+		 \begin{eqnarray}
+		\Phi_s^{d}&=&\exp(i \omega t ) \bigg\{ \frac{f_z}{4 \pi \rho_m}  \int_{0}^{\infty} u \exp(-i (z-z_s) a_m \omega) J_0(u \omega r) du \nonumber \\ &+& \frac{f_r}{4 \pi \rho_m} \int_{0}^{\infty}  \frac{u^2}{i a_m} \exp(-i (z-z_s) a_m \omega) J_1(u \omega r) du \bigg\} \label{eq:downgoing_potentials_phi} \\
+		\Psi_s^{d}&=&\exp(i \omega t ) \bigg\{\frac{f_z}{4 \pi \rho_m \omega } \int_{0}^{\infty}  \frac{u}{i b_m} \exp(-i (z-z_s) \nu_{m,2}) J_0(u \omega r) du \nonumber \\&+& \frac{f_r }{4\pi\rho_m\omega}  \int_{0}^{\infty}  \exp(-i (z-z_s) \nu_{m,2}) J_1(u \omega r) du \bigg\} \label{eq:downgoing_potentials_psi}  \\
+		\chi_s^{d}&=&\exp(i \omega t ) \bigg\{\frac{-f_{\phi}}{4\pi\rho_m\beta^2_m}  \int_{0}^{\infty}   \frac{1}{i b_m} \exp(-i (z-z_s) \nu_{m,2}) J_1(u \omega r) du \bigg\}  \label{eq:downgoing_potentials_chi}
+	\end{eqnarray}
+	
+	 هر تابع پتانسیل دارای دو دسته ضریب خواهد بود، یکی در $J_0(u \omega r)$ و دیگری در $J_1(u \omega r)$ ضرب می‌شوند. ضرایب دسته‌‌ی اول را با زیرنویس $0$ و ضرایب دسته‌ی دوم را با زیرنویس $1$ نمایش می‌دهیم. از این رو
+	 \begin{eqnarray*}
+	A_{s0} &=& \frac{f_z u}{4 \pi \rho_m}  \mathrm{e}^{i \omega a_m }\\
+	A_{s1} &=&  \frac{f_r u^2}{4 i \pi \rho_m a_m}
+	 \end{eqnarray*}	
+	 چنانچه در بالا توضیح دادیم، برای ضرایب تابع پتانسیل موج~\lr{SV} از $\frac{1}{ik}$ فاکتور می‌گیریم. ضرایب موج~\lr{SV} برابر است با:
+	 \begin{eqnarray*}
+	C_{s0} &=& \frac{f_z u^2}{4 \pi \rho_m b_m}\\
+	C_{s1} &=&   \frac{i f_r u}{4\pi\rho_m} 
+	\end{eqnarray*}		 
+	و برای موج~\lr{SH}:
+	 \begin{eqnarray*}
+	 E_{s1} = \frac{-f_{\phi}}{4 i \pi \rho_m \beta^2_m b_m}
+	 \end{eqnarray*}	
+	
+	\subsection{دامنه‌‌ی امواج بالارونده}
+	چنانچه $|z-z_s|<0$ باشد، توابع پتانسیل~\ref{eq:source_potentials} به صورت زیر خواهد بود:
+	\begin{eqnarray}
+		\Phi_s^{u}&=&\exp(i \omega t ) \bigg\{ \frac{-f_z }{4 \pi \rho_m}  \int_{0}^{\infty} u \exp(i (z-z_s) a_m \omega) J_0(u \omega r) du \nonumber \\ &+& \frac{f_r}{4 \pi \rho_m} \int_{0}^{\infty}  \frac{u^2}{i a_m} \exp(i (z-z_s) a_m \omega) J_1(u \omega r) du \bigg\} \label{eq:upgoing_potentials_phi} \\
+		\Psi_s^{u}&=&\exp(i \omega t ) \bigg\{\frac{f_z}{4 \pi \rho_m \omega } \int_{0}^{\infty}  \frac{u}{i b_m} \exp(i (z-z_s) \nu_{m,2}) J_0(u \omega r) du \nonumber \\&+& \frac{-f_r}{4 \pi \rho_m \omega}  \int_{0}^{\infty}  \exp(i (z-z_s) \nu_{m,2}) J_1(u \omega r) du \bigg\} \label{eq:upgoing_potentials_psi} \\
+		\chi_s^{u}&=&\exp(i \omega t ) \bigg\{\frac{-f_{\phi}}{4\pi\rho_m\beta^2_m}  \int_{0}^{\infty}   \frac{1}{i b_m} \exp(i (z-z_s) \nu_{m,2}) J_1(u \omega r) du \bigg\}  \label{eq:upgoing_potentials_chi}
+	\end{eqnarray}
+	و در نتیجه دامنه‌ی امواج بالارونده برابر است با:
+	
+	 \begin{eqnarray*}
+		B_{s0} &=& \frac{-f_z u}{4 \pi \rho_m}  \\
+		B_{s1} &=& \frac{f_r u^2}{4 i \pi \rho_m a_m}
+	\end{eqnarray*}	
+برای ضرایب تابع پتانسیل موج~\lr{SV} پس از فاکتور گرفتن از $\frac{1}{ik}$:
+	\begin{eqnarray*}
+		D_{s0} &=& \frac{f_z u^2}{4 \pi \rho_m b_m}\\
+		D_{s1} &=&   \frac{-i f_r u}{4\pi\rho_m} 
+	\end{eqnarray*}		 
+	و برای موج~\lr{SH}:
+	\begin{eqnarray*}
+		F_{s1} = \frac{-f_{\phi}}{4 i \pi \rho_m \beta^2_m b_m}
+	\end{eqnarray*}	
+	
+	بدین ترتیب بردارهای دامنه‌ی موج بالارونده و پایین رونده به صورت 
+	\begin{eqnarray}
+		\mathbf{S_{0,1}^d} = \begin{bmatrix} A_{s0,1} \\ C_{s0,1} \end{bmatrix} \quad
+		\mathbf{S_{0,1}^u} = \begin{bmatrix} B_{s0,1} \\ D_{s0,1} \end{bmatrix}
+	\end{eqnarray}
+	و برای موج \lr{SH}:
+	\begin{eqnarray}
+		S^d = E_s \quad
+		S^u = F_s
+	\end{eqnarray}
+	
+	\section{بازسازی میدان موج در سطح زمین $z=0$}
+	اولین گام در محاسبه‌ی میدان موج در سطح زمین $z=0$ محاسبه‌ی کامل میدان موج بالارونده در لایه‌ی $m$اُم که چشمه در آن قرار گرفته است، می‌باشد. این میدان موج بالارونده، حاصل جمع توابع پتانسیل بالارونده، معادلات 	\ref{eq:upgoing_potentials_phi}، \ref{eq:upgoing_potentials_psi}، و  \ref{eq:upgoing_potentials_chi} و تمامی بازتاب و انتقال‌های ممکن\RTLfootnote{نمونه‌ای از در نظر گرفتن تمامی بازتاب و انتقال‌های ممکن در فصل~\ref{chap:layered-media-P-wave}  و در مسئله‌ی لاملا~\ref{sec:lamela} ارائه شده است.} توسط پشته‌ای از لایه‌ها در بالا و پایین حدفاصل $z=z_m$ در  لایه‌ی $m$ به دست بیاوریم. تابع پتانسیل هر یک از این امواج بالارونده به شکل معادلات زیر است:
+	
+	
+\begin{eqnarray}
+	\Phi_s^{u}&=&\exp(i \omega t )   \int_{0}^{\infty} \{ B_0  J_0(u \omega r) + B_1 J_1(u \omega r) \}  \exp(i (z-z_m) a_m \omega) du \label{eq:upgoing-potential-phi-complete} \\
+	\Psi_s^{u}&=&\exp(i \omega t ) \int_{0}^{\infty} \{ D_0 J_0(u \omega r) + D_1  J_1(u \omega r) \} \exp(i (z_m-z_s) \nu_{m,2} \omega) du  \label{eq:upgoing-potential-psi-complete} \\
+	\chi_s^{u}&=&\exp(i \omega t ) \int_{0}^{\infty}   V J_1(u \omega r) \exp(i (z_m-z_s) \nu_{m,2} \omega) du \label{eq:upgoing-potential-chi-complete}
+\end{eqnarray}
+دامنه‌ی امواج بالا رونده را به شکل زیر می‌توانیم در یک بردار بچینیم:
+\begin{equation}
+	\mathbf{V}_{0,1} = \begin{bmatrix}
+		B_{0,1} \\ D_{0,1}
+	\end{bmatrix}
+\end{equation}
+و برای موج \lr{SH} دامنه‌ی موج بالارونده $V$ است. حال، ماتریس $\mathbf{R^{-}}$ را ماتریس بازتاب برای نیم‌فضای پایین تر از تراز $z_m$، $z>z_m$ و ماتریس 	$\mathbf{R^{+}}$ را به عنوان ماتریس بازتاب  برای نیم‌فضای بالاتر از تراز 	$z_m$، $z \leq z_m$ برای موج \lr{P-SV} تعریف می‌کنیم. به طور مشابه برای موج \lr{SH} ضرایب مشابه برای بازتاب را با ضرایب $R^{-}$ و $R^{+}$ تعریف می‌کنیم. این ضرایب برای پشته‌ای از لایه‌ها در بالا، و در روابط~\ref{eq:RRd}، \ref{eq:RRu}، \ref{eq:sh-RRd} و \ref{eq:sh-RRu} محاسبه شد. 
+
+در مورد موج \lr{P-SV} دامنه‌ی موج بالارونده از حاصل جمع بردارهای زیر به دست می‌آید:
+
+\renewcommand{\wavepath}[1]{\begin{tikzpicture}[baseline=-0.6ex, line cap=round,
+		>={Stealth[length=1.6mm, width=1.3mm]}, scale=0.16]#1\end{tikzpicture}}
+\begin{center}
+	\renewcommand{\arraystretch}{1.6}
+	\begin{tabular}{@{}l@{\hskip 1.5em}r@{}}
+		برای میدان موج مستقیم
+		(\wavepath{\draw[->](0,0)--(3,2.5);})،
+		& $\mathbf{S}^{u}_{1,2}$ \\
+		برای اولین بازتاب چندگانه‌ی میدان موج مستقیم
+		(\wavepath{\draw[->](0,1.5)--(1.5,0)--(3,1.5)--(4.5,0)--(6,2.5);})،
+		& $\mathbf{R}^{-}\mathbf{R}^{+}\mathbf{S}^{u}_{1,2}$ \\
+		برای دومین بازتاب چندگانه
+		(\wavepath{\draw[->](0,1.5)--(1.5,0)--(3,1.5)--(4.5,0)--(6,1.5)--(7.5,0)--(9,2.5);})،
+		& $\mathbf{R}^{-}\mathbf{R}^{+}\mathbf{R}^{-}\mathbf{R}^{+}\mathbf{S}^{u}_{1,2}$ \\
+		\multicolumn{2}{c}{$\vdots$} \\
+		برای میدان موج بازتابیده
+		(\wavepath{\draw[->](0,2.5)--(1.5,0)--(3,2.5);})،
+		& $\mathbf{R}^{-}\mathbf{S}^{d}_{1,2}$ \\
+		برای اولین بازتاب چندگانه‌ی میدان موج بازتابیده
+		(\wavepath{\draw[->](0,2.5)--(1.5,0)--(3,1.5)--(4.5,0)--(6,2.5);})،
+		& $\mathbf{R}^{-}\mathbf{R}^{+}\mathbf{R}^{-}\mathbf{S}^{d}_{1,2}$ \\
+		\multicolumn{2}{c}{$\vdots$} \\
+	\end{tabular}
+\end{center}
+
+حاصل جمع دامنه‌ی این امواج بالارونده به ماتریس دامنه‌ی امواج \lr{P-SV} زیر منجر می‌شود:
+\begin{equation}
+	\mathbf{V}_{0,1} = (1+\mathbf{R^{-}}\mathbf{R^{+}}+\mathbf{R^{-}}\mathbf{R^{+}}\mathbf{R^{-}}\mathbf{R^{+}}+\dots)(\mathbf{S_{0,1}^u}+\mathbf{R^{-}}\mathbf{S_{0,1}^d})	
+\end{equation}
+که مولفه‌های آن را می‌توان در توابع پتانسیل موج \lr{P-SV} بالارونده قرارداد و توابع پتانسیل موج بالارونده را در توابع پتانسیل \ref{eq:upgoing-potential-phi-complete} تا \ref{eq:upgoing-potential-chi-complete} قرار داد.

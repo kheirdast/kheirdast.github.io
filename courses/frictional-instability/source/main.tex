@@ -1,0 +1,113 @@
+%% ==========================================================================
+%%  Lecture notes on earthquake mechanics -- Chapter 1 (English draft)
+%%  Navid Kheirdast
+%%
+%%  Driver: tufte-book, styled after the neveshtuft class (the LTR/English
+%%  counterpart of the Persian notes). Compile with:
+%%      pdflatex main && bibtex main && pdflatex main && pdflatex main
+%%  or simply:  latexmk -pdf main
+%% ==========================================================================
+\documentclass[a4paper,justified,nobib]{tufte-book}
+
+% ---------------------------------------------------------------- packages --
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage[authoryear,round]{natbib}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,patterns,decorations.pathmorphing,calc}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=ntaccent,citecolor=ntaccent,urlcolor=ntaccent}
+
+\graphicspath{{figures/}}
+\setcounter{secnumdepth}{2}   % numbered sections/subsections, as in neveshtuft
+\setcounter{tocdepth}{2}
+\numberwithin{equation}{chapter}
+
+% ------------------------------------------------------- neveshtuft palette --
+\definecolor{ntaccent}{RGB}{140,45,25}     % rust
+\definecolor{ntnavy}{RGB}{25,45,85}
+\definecolor{ntbg}{RGB}{248,244,238}
+
+% ---------------------------------------------------- TikZ helper styles ----
+\tikzset{
+  spring/.style={decorate,
+    decoration={zigzag,pre length=0.08cm,post length=0.08cm,
+                segment length=5pt,amplitude=3pt}},
+}
+
+% -------------------------------------------- neveshtuft-style environments --
+\theoremstyle{definition}
+\newtheorem{ntdefinition}{Definition}[chapter]
+\newtheorem{nttheorem}[ntdefinition]{Theorem}
+\theoremstyle{remark}
+\newtheorem{remark}[ntdefinition]{Remark}
+
+\tcolorboxenvironment{ntdefinition}{enhanced,breakable,
+  colback=ntbg,colframe=ntaccent,boxrule=0pt,leftrule=2.5pt,arc=0pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt}
+\tcolorboxenvironment{nttheorem}{enhanced,breakable,
+  colback=ntnavy!4,colframe=ntnavy,boxrule=0pt,leftrule=2.5pt,arc=0pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt}
+\tcolorboxenvironment{remark}{enhanced,breakable,
+  colback=white,colframe=black!35,boxrule=0.4pt,arc=0pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt}
+
+% \ntsymbol{<symbol>}{<meaning>} : symbol note inside a definition/theorem
+\newcommand{\ntsymbol}[2]{%
+  \par\smallskip\noindent{\small\color{ntaccent}\textsf{Symbol}\quad
+  \color{black}#1\;--\;#2}\par}
+
+% English term at first use
+\newcommand{\term}[1]{\emph{#1}}
+
+% ---------------------------------------------------------------- metadata --
+\title{Friction, Instability and the Characteristic Length}
+\author{Navid Kheirdast}
+\publisher{Lecture notes on earthquake mechanics}
+
+% ==========================================================================
+\begin{document}
+
+% ------------------------------------------------------------- title page --
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{fullwidth}
+\vspace*{3cm}
+{\sffamily\large\color{ntaccent} Lecture notes on earthquake mechanics\par}
+\vspace{0.8cm}
+{\fontsize{30}{36}\selectfont Friction, Instability\\[4pt] and the Characteristic Length\par}
+\vspace{0.6cm}
+{\Large Chapter 1\par}
+\vspace{1.2cm}
+{\large Navid Kheirdast\par}
+\vspace{0.3cm}
+{\normalsize Sorbonne Université -- ISTeP\par}
+\vfill
+\begin{tcolorbox}[enhanced,colback=ntbg,colframe=ntaccent,boxrule=0.8pt,arc=0pt,
+                  left=10pt,right=10pt,top=8pt,bottom=8pt,width=\linewidth]
+\textbf{\sffamily\color{ntaccent} Preliminary draft}\par\medskip
+This document is an early working draft, translated from the original Persian
+lecture notes. The text has not yet been fully revised, the final section is
+still to be written, and \textbf{the list of references is incomplete}.
+Please do not cite or circulate without permission.
+\end{tcolorbox}
+\vspace{1cm}
+{\small Draft of \today\par}
+\end{fullwidth}
+\end{titlepage}
+
+\frontmatter
+\tableofcontents
+
+\mainmatter
+\input{chapter1}
+
+\backmatter
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

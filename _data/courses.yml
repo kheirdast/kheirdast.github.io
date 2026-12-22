@@ -1,5 +1,9 @@
-# The Courses page. To add a document, put its PDF in courses/english or
-# courses/french, then copy an entry below and change the values.
+# The Courses page. Each "- course" block is one topic.
+#   Mechanical Waves 2: put a new PDF in courses/english or courses/french,
+#   then add a line under "files".
+#   Other notes: one folder per topic, courses/TOPIC/, with the PDF in it and
+#   the LaTeX files in courses/TOPIC/source/ (list that folder under "exclude"
+#   in _config.yml). "figure" and "videos" are optional.
 
 - course: "Mechanical Waves 2 / Ondes mécaniques 2"
   about: "Polytech Sorbonne, 4th year, shared with the M2 in geophysics and geotechnics. Navid Kheirdast and Ali Janbein, Sorbonne Université."
@@ -20,3 +24,20 @@
         - {title: "Chapitre 2 : diapositives", file: /courses/french/chapitre-2-diapositives.pdf}
         - {title: "Les ondes de surface", file: /courses/french/ondes-de-surface.pdf}
         - {title: "Projet de module", file: /courses/french/projet.pdf}
+
+- course: "Frictional instability"
+  about: "Lecture notes on why a fault creeps, slips slowly or breaks in an earthquake: friction laws, the spring-slider system, its stability, and the characteristic length of a fault."
+  pdf: /courses/frictional-instability/frictional-instability.pdf
+  videos:
+    - {title: "Spring slider in the stick-slip regime", url: "https://www.youtube.com/watch?v=A1LbpfssoPo", kind: YouTube}
+    - {title: "Spring slider in the stable-sliding regime", url: "https://www.youtube.com/watch?v=OBZo8XJKrT8", kind: YouTube}
+    - {title: "My YouTube channel", url: "https://www.youtube.com/@navidkheirdast4631", kind: YouTube}
+
+- course: "The discrete wavenumber method"
+  about: "These notes explain my understanding of the discrete wavenumber (DWN) method presented by Bouchon (1981). Replacing a single source with a regular array of ring sources, as in the figure, turns the Sommerfeld integral into a sum that a computer can evaluate."
+  pdf: /courses/discrete-wavenumber/discrete-wavenumber.pdf
+  figure: {src: /courses/discrete-wavenumber/ring-sources.png, alt: "Ring sources around a central source at regular radial spacing Ls, with a receiver between two rings"}
+
+- course: "Radiation damping under microscope!"
+  about: "Where does the radiation damping term come from? A step-by-step derivation from the dynamic kernel of mode III slip, using the Cagniard-de Hoop technique and following Cochard and Madariaga (1994)."
+  pdf: /courses/radiation-damping/radiation-damping.pdf

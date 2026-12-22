@@ -1,0 +1,198 @@
+% !TeX spellcheck = en_GB
+%!TEX TS-program = xelatex
+%!TEX encoding = UTF-8 Unicode
+\documentclass[12pt]{article}      
+\usepackage[left=3cm,top=2.5cm,right=3cm, bottom=1in]{geometry}
+\usepackage[T1,T2A]{fontenc}
+\usepackage{natbib}
+\usepackage{tcolorbox}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\newcommand{\brar}[1]{\left ( #1 \right )}
+\newcommand{\bras}[1]{\left [ #1 \right ]}
+\newcommand{\brac}[1]{\left \{ #1 \right \}}
+\newcommand{\Deg}{\ensuremath{^\circ}}
+\newcommand{\unit}[1]{\delta_{#1}}
+\newcommand{\s}[1]{\sigma_{#1}}
+\newcommand{\e}[1]{\epsilon_{#1}}
+\newcommand{\sh}[1]{\hat{\sigma}_{#1}}
+\newcommand{\eh}[1]{\hat{\epsilon}_{#1}}
+\newcommand{\se}{{\tau}}
+\newcommand{\sm}{{\sigma}}
+\newcommand{\ev}{{\epsilon}}
+\newcommand{\ee}{{\gamma}}
+\newcommand{\pde}[2]{\dfrac{\partial #1}{\partial #2}}
+\newcommand{\pdeb}[3]{\dfrac{\partial^{2} #1}{\partial #2 \partial #3}}
+\newcommand{\pdec}[2]{\dfrac{\partial^{2} #1}{\partial^{2} #2}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{document}
+\normalsize
+\begin{center}
+\noindent
+{\bf \LARGE Radiation Damping under Microscope!}\\[1cm]
+\end{center}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{abstract}
+We realize radiation damping as a force on the fault with an amplitude of $\frac{\mu}{2 c_s} \Delta u(\xi,t)$, applied on the fault boundary, collocated and instantaneous with the slip-rate, which could represent the effect of the dynamic kernel at the point of application of dislocation. With the aid of radiation damping, we assume the elastic kernel in the boundary integral equation. In this essay, I will review the steps leading to the extraction of radiation damping from the dynamic kernel in mode III slip. More precisely, I will expand on the steps needed using Appendix I of \cite{Cochard1994} and the necessary tools to obtain the results fully.
+\end{abstract}
+
+\section{Cagniard-de Hoop Technique for Efficient Calculation of Green's Function}
+The Cagniard-de Hoop method is a beautiful and simple approach to obtain time-space Green functions from their simpler frequency-wave number representation. It enables direct calculation of the Green's function without effectively applying the inverse transform, making the process much more efficient.  A comprehensive presentation of the method, along with an example for obtaining the SH wave solution for a line source, was provided in section 6.4 of \citep{aki2002quantitative}. Interested readers should refer to that reference for a complete understanding.
+
+Let's recall the integral representation of the Laplace transform, which here is used to convert a two-dimensional elasticity Green function, such as $G(x,z,t)$, into $\bar{G}(x,z,s)$. Here, $t$ represents the time axis (which is strictly real and positive), while $s$ represents the argument of the Laplace transform, and is a complex number. The resulting function, $\bar{G}(x,z,s)$, is holomorphic.
+
+\begin{equation}
+	\bar{G}(x,z,s) = \int_{t=0}^{+\infty} G(x,z,t) e^{-st} \mathrm{d}t
+\end{equation}
+
+An important point to notice is the  
+The Cagniard-de Hoop method involves manipulating the representation of $\bar{G}(x,z,s)$ as a mathematical expression multiplied by $e^{-st}$. If we can derive this form, we can directly obtain the Green's function without the need for an inverse transform.
+
+Rather, one needs to take the inverse Laplace transform to obtain the time-domain Green's function:
+
+\begin{equation} \label{eq:inv_laplace}
+	G(x,z,t)  = \int_{s=c-\mathrm{i}\infty}^{c+\mathrm{i}\infty} \bar{G}(x,z,s) e^{st} \mathrm{d}s \quad t>0
+\end{equation}
+
+\noindent, and $G(x,z,t)=0$ for $t<0$. We can show that if a function has an inverse Laplace transform, then it is unique. The inverse Laplace transform equation (Eq. \ref{eq:inv_laplace}), known as the Bromwich-Mellin equation, describes the inverse Laplace transform in the form of an inverse Fourier transform \cite[Chapter 7]{spiegel1965schaum}. To perform the integration (\ref{eq:inv_laplace}) in the complex plane, it is necessary to integrate along the vertical line $s=c$, where $c$ is a real number. The value of $c$ is chosen in such a way that all singularities (including poles, branch points or essential singularities of $\bar{G}(x,z,s) e^{st}$) lie to the left of the line $s=c$, but beyond that the choice of $c$ is arbitrary.
+
+The validity of equation \ref{eq:inv_laplace} could be easiliy verified. Assuming $f(s) = \int_{0}^{\infty} e^{-su} F(u) \mathrm{d}u$ then:
+
+\begin{equation*}
+\lim\limits_{T \to \infty} \frac{1}{2\pi \mathrm{i}} \int_{c-\mathrm{i}T}^{c+\mathrm{i}T} e^{st} f(s) \mathrm{d}s = 
+\lim\limits_{T \to \infty} \frac{1}{2\pi \mathrm{i}} \int_{c-\mathrm{i}T}^{c+\mathrm{i}T} \int_{0}^{\infty}  e^{st-su} F(u) \mathrm{d}s \mathrm{d}u
+\end{equation*} 
+
+Letting $s=c+iy$, we can change the integration variable $\mathrm{d}s = \mathrm{i} \mathrm{d}y$:
+
+\begin{equation*}
+	\lim\limits_{T \to \infty}  \frac{1}{2\pi} e^{ct} \int_{-T}^{T} e^{\mathrm{i}yt} \mathrm{d}y \int_{0}^{\infty} e^{-\mathrm{i}yu} \big[ 
+	e^{-cu} F(u)\big] \mathrm{d}u
+\end{equation*}
+
+Considering $F(u) = 0, t<0$, inner integral $\int_{0}^{\infty} e^{-\mathrm{i}yu} \big[e^{-cu} F(u)\big] \mathrm{d}u$ is the forward Fourier transform of $\big[e^{-cu} F(u)\big]$, and the outer integral $\frac{1}{2\pi} \int_{-T}^{T} e^{\mathrm{i}yt} \mathrm{d}y [...]$ is it's inverse Fourier transform, therefore:
+
+\begin{equation*}
+	\lim\limits_{T \to \infty}  \frac{1}{2\pi} e^{ct} \int_{-T}^{T} e^{\mathrm{i}yt} \mathrm{d}y \int_{0}^{\infty} e^{-\mathrm{i}yu} \big[ 
+	e^{-cu} F(u)\big] \mathrm{d}u = \frac{1}{2\pi} e^{ct}     
+	\begin{cases}
+	2\pi e^{-ct} F(t) & t>0\\
+    0 & t<0
+	\end{cases}  \\
+=
+	\begin{cases}
+	F(t) & t>0\\
+	0 & t<0
+\end{cases}
+\end{equation*}
+ 
+ In the proof above we assumed that  $e^{-cu} F(u)$ is absolutely integrable in $(0,\infty)$, i.e. $\int_{0}^{\infty} e^{-cu} |F(u)| du $ 
+ converges, so the Fourier's integral theorem can be applied. To ensure that this condition is sufficient, $e^{-ct}$ should decay faster than $F(t)$. In other words, the line $s=c$ in the complex plane must lie to the right of all singularities of $f(s)$. Apart from this condition, the value of $c$ is arbitrary.
+ 
+ In practice, the integral  \ref{eq:inv_laplace} is evaluated by considering the contour integral $\oint_C \bar{G}(x,z,s) e^{st} \mathrm{d}s$ where $C$ is the contour of figure \ref{fig:bromwich_contour}. This contour which is called the Bromwich contour, is composed of line AB and the arc BJKLA of a circle of radius $R$ with the center at the origin $O$. 
+ 
+ If we represent arc $BJKLA$ by $\Gamma$, from figure \ref{fig:bromwich_contour} we understand that $T=\sqrt{R^2-\gamma^2}$
+ 
+ \begin{equation} \label{eq:inv_laplace_bromwich} 
+ 	G(x,z,t)  = \lim\limits_{R \to \infty} \frac{1}{2\pi\mathrm{i}} \int_{s=\gamma-\mathrm{i}T}^{\gamma+\mathrm{i}T} f(s) e^{st} \mathrm{d}s =
+ 	\lim\limits_{R \to \infty} \bigg\{ 
+ 		\frac{1}{2\pi\mathrm{i}}  \int_C f(s) e^{st} \mathrm{d}s 
+ 		- \frac{1}{2\pi\mathrm{i}}  \int_{\Gamma} f(s) e^{st} \mathrm{d}s 
+ 		\bigg\}
+  \end{equation}
+
+Suppose that the only singularities of $f(s)$ are poles all of which lie to the left of the line $s=\gamma$ for some real constant $\gamma$. Suppose further that the integral around $\Gamma$ in \ref{eq:inv_laplace_bromwich} approaches zero as $\lim\limits {R \to \infty}$. Then by the residue theorem we can write \ref{eq:inv_laplace_bromwich} as:
+
+\begin{equation}
+	F(t) = \Sigma \text{ residues of $f(s) e^{st}$ at poles of $f(s)$} 
+\end{equation}
+ \begin{figure}
+ 	\centering
+ 	\includegraphics[width=10cm]{figures/bromwich_contour.png}
+ 	\caption{\label{fig:bromwich_contour}The Bromwich contour for evaluating inverse Laplace transform.}
+ \end{figure}
+
+\section{Wave number-frequency or Fourier-Laplace double transform}
+The method that is commonly used to analysis two-dimensional problems normal to the y-axis (the axis convention was adopted from \citep{aki2002quantitative}) with the impulse response $G(x,z,t)$, is taking the spatial Fourier transform over $x$ and a Laplace transform over $t$ to convert it to $s$. Recall that by replacing $\omega=\mathrm{i}s$ one can found the Green's Function at a given radial frequency $\omega$. Obtaining an algebraic expression for the double transform  $\tilde{\bar{G}}(x,z,t)$ is usually easy. The inverse Fourier transform of $\tilde{\bar{G}}(x,z,t)$ is then:
+
+\begin{equation}
+\bar{G}(x,z,s) = \frac{1}{2\pi} \int_{-\infty}^{\infty}  \tilde{\bar{G}}(k_x,z,s) e^{\mathrm{i} k_x x} \mathrm{d}k_x
+\end{equation}
+
+Since $k_x$ here is the horizontal component of wave-number, we can use frequency-wave number-slowness relations: $p^2 + q^2 = \frac{1}{\beta^2}$,  $p=k_x/(\mathrm{i}s)$, $q=\sqrt{\beta^{-2}-p^2}$, where $p$ is the horizontal slowness and $q$ is the vertical slowness. By replacing $\mathrm{d}k_x = \mathrm{i}s\mathrm{d}p$, we arrive at: (Notice that whenever you're solving the wave equation, you'll have the relation $p^2 + q^2 = \frac{1}{\beta^2}$ between the eigenvalues of exponential functions which are the eigenfunctions of the wave equation). 
+
+\begin{equation} \label{eq:laplace_cagniard}
+	\bar{G}(x,z,s) = -\frac{\mathrm{i}s}{2\pi} \int_{-\mathrm{i}\infty}^{\mathrm{i}\infty}  \tilde{\bar{G}}(\mathrm{i}sp,z,s) e^{-s p x} \mathrm{d}p
+\end{equation}
+This latter form is what we are looking in the method of Cagniard-de Hoop for manupulation and isolating a $e^{-st}$ from it and obtaining the $G(x,z,t)$! (It took me a few hours to understand how beautiful it is, after understanding it; I was flying from ENS to home :-)))) ) 
+
+\section{Fundamental solution of mode III dislocation}
+Let's get straight to the point: we need to calculate the instantaneous and collocated shear traction at the point of application of the slip-rate   on a fault aligned on a portion of the $x$-axis. To do so, we use the representation theory of seismology to obtain $u(x,z,t)$ and then use $\sigma_{yz}=\mu \frac{\partial u}{\partial z}$ to derive the Cauchy stress tensor. The boundary condition on the fault $\Gamma$ is given by $\sigma_{yz}(x,t)=-T(x,t)$, where $T(x,t)$ is the friction on the fault.
+
+\begin{equation} \label{eq:traction_boundary_convolution}
+	T(x,t) = -\mu \int_{\Gamma} \int_{0}^{t} \Delta u(\xi,\tau) \frac{\partial^2}{\partial z^2} \mu G(x,0,\xi,t-\tau) \mathrm{d}\tau \mathrm{d}\xi
+\end{equation}
+
+According to \cite[pp. 223]{aki2002quantitative} $G(x,z,t)=\frac{1}{2\pi \rho c_s^2}\frac{H(t-R/c_s)}{\sqrt{(t^2-R^2/c_s^2)}}$, ou bien, it's frequency-wave number transform is:  $G(p,z,s)=\frac{1}{2\mu} \frac{1}{sq} e^{-sq|z|}$ therefore, $\frac{\partial^2}{\partial z^2} G(p,z,s)=\frac{1}{2\mu} (sq) e^{-sq|z|}$. (Please replace $n=sq$ for the version proposed by \citep{aki2002quantitative}). 
+
+With the help of frequency-wave number Fourier-Laplace transform, we can convert $T(x,t)$ to $T(p,s)$, since integral \ref{eq:traction_boundary_convolution} is a convolution, we have:
+
+\begin{equation}
+	T(x,t) = -\frac{\mu}{2}  \int_{s=c-\mathrm{i}\infty}^{c+\mathrm{i}\infty} \Delta \tilde{\bar{u}}(p,s) (sq) e^{-sq|z|} \mathrm{d}p
+\end{equation}
+
+we conclude that:
+
+\begin{equation}
+	\tilde{\bar{T}}(p,s) = -\frac{\mu}{2} \Delta \tilde{\bar{u}}(p,s) (sq) 
+\end{equation}
+
+\citep{Cochard1994} decomposed the latter equation in a very smart way:
+
+\begin{equation}
+	\tilde{\bar{T}}(p,s) = -\frac{\mu}{2 c_s} s \Delta \tilde{\bar{u}}(p,s) - \frac{\mu}{2} [-s^2 p  \Delta \tilde{\bar{u}}(p,s)] \frac{1/c_s-q}{sp} 
+\end{equation}
+
+The first term is the Fourier-Laplace mapping of $ -\frac{\mu}{2 c_s} \Delta{\dot{u}}(x,t)$, convolved with $\delta(\tau-t)\delta(\xi-x)$! this is an instantaneous and collocetive reponse, we calling it radiation damping. The second term is the convolution of $-\frac{\mu}{2}\frac{\partial}{\partial x}\Delta{\dot{u}}(x,t)$ convolved by the inverse transfom of  $\Delta \tilde{\bar{O}}=\frac{1/c_s-q}{sp}$.  Using the equation \ref{eq:laplace_cagniard} , we can write the laplace tranform of the impulse response $O$ as:
+
+\begin{equation}\label{eq:int_O}
+	 -\frac{\mathrm{i}s}{2\pi} \int_{-\mathrm{i}\infty}^{\mathrm{i}\infty}  \frac{1/c_s-q}{sp} e^{-s p x} \mathrm{d}p = 
+	 \frac{1}{2\pi\mathrm{i}} \int_{-\mathrm{i}\infty}^{\mathrm{i}\infty}  \frac{1/c_s-q}{p} e^{-s p x} \mathrm{d}p
+\end{equation}
+
+remember the relationship between $q$, $p$, and $c_s$ was $p=\sqrt{c_s^{-2}-q^2}$. Therefore, when $|q|>\frac{1}{c_s}$, two solutions $p=\pm\mathrm{i}\sqrt{q^2-c_s^{-2}}$ are possible. The jump of value around $\Re(p)>\frac{1}{c_s}$ shows a branch cut in the complex plane (look at Fig.~\ref{fig:integration_path_O}).
+ 
+  \begin{figure}
+ 	\centering
+ 	\includegraphics[width=10cm]{figures/branch_cut_O.png}
+ 	\caption{\label{fig:integration_path_O}The integration path for obtating $O$}
+ \end{figure}
+ 
+ The integral on the imaginary vertical axis is equal to the dashed contour and the path surronding the branch cut. The integral \ref{eq:int_O} equals to:
+ 
+ \begin{equation}
+ 	 \frac{1}{2\pi\mathrm{i}} \int_{+\infty}^{1/c_s}  \frac{1/c_s+\mathrm{i}\sqrt{p^2-c_s^{-2}}}{p} e^{-s p x} \mathrm{d}p +
+ 	 \frac{1}{2\pi\mathrm{i}} \int_{1/c_s}^{+\infty}  \frac{1/c_s-\mathrm{i}\sqrt{p^2-c_s^{-2}}}{p} e^{-s p x} \mathrm{d}p
+ \end{equation}
+ 
+ in which the share of  $\frac{1/c_s}{p}$ equals to zero.
+ 
+\begin{equation}
+ 	  	 \frac{1}{\pi} \int_{1/c_s}^{+\infty}  \frac{-\sqrt{p^2-c_s^{-2}}}{p} e^{-s p x} \mathrm{d}p
+\end{equation}
+
+with the change of variable $t=px$, $\mathrm{d}p=\frac{\mathrm{d}t}{x}$
+
+\begin{equation}
+	\frac{1}{\pi} \int_{x/c_s}^{+\infty}  \frac{-\sqrt{t^2-x^2/c_s^{2}}}{tx} e^{-s t} \mathrm{d}t
+\end{equation}
+
+Finally:
+\begin{equation}
+	O=\frac{1}{\pi}  \frac{-\sqrt{t^2-x^2/c_s^{2}}}{tx} H(t-|x|/c_s)
+\end{equation}
+
+\bibliography{Potentials}
+\bibliographystyle{abbrvnat}
+\end{document}  

@@ -1,0 +1,58 @@
+% ---------------------------------------------------------------------------
+% Rayleigh function for a Poisson solid (lambda = mu, i.e. alpha = beta*sqrt3):
+%     F(u) = u^6 - 8u^4 + (56/3)u^2 - 32/3,      u = c/beta
+% the bracket of the Rayleigh equation, rewritten in u. Its single root in
+% 0 < u < 1 is the Rayleigh velocity, u = 0.9194.
+%
+% Needs:  \usetikzlibrary{arrows.meta}
+% The y-axis title can be set by the document before \input:
+%     \newcommand{\figRayleighYlabel}{Rayleigh function}
+% ---------------------------------------------------------------------------
+\begingroup
+\providecommand{\figRayleighYlabel}{fonction de Rayleigh}
+% babel-french makes ; : ! ? active, which breaks the pgf syntax.
+% Plain catcodes undo that for this group, with or without babel.
+\catcode`\;=12 \catcode`\:=12 \catcode`\!=12 \catcode`\?=12 \relax
+\begin{tikzpicture}[
+    x=7.8cm, y=0.33cm,
+    >={Stealth[length=2.2mm,width=1.5mm]},
+    declare function={F(\u) = \u^6 - 8*\u^4 + (56/3)*\u^2 - 32/3;}
+  ]
+  \def\ylo{-11.6} \def\yhi{1.9} \def\xhi{1.05}
+
+  % ---- grid --------------------------------------------------------------
+  \foreach \u in {0.2,0.4,0.6,0.8,1.0}
+    \draw[black!12,line width=0.3pt] (\u,\ylo) -- (\u,\yhi);
+  \foreach \v in {-10,-5,0}
+    \draw[black!12,line width=0.3pt] (0,\v) -- (\xhi,\v);
+
+  % ---- zero line ---------------------------------------------------------
+  \draw[black!45,line width=0.5pt] (0,0) -- (\xhi,0);
+
+  % ---- spines ------------------------------------------------------------
+  \draw[line width=0.6pt] (0,\ylo) -- (0,\yhi);
+  \draw[line width=0.6pt] (0,\ylo) -- (\xhi,\ylo);
+
+  % ---- ticks -------------------------------------------------------------
+  \foreach \u in {0.2,0.4,0.6,0.8,1.0}
+    \draw[line width=0.6pt] (\u,\ylo) -- ++(0,-0.26)
+          node[below,font=\scriptsize,inner sep=2pt] {\u};
+  \foreach \v in {-10,-5,0}
+    \draw[line width=0.6pt] (0,\v) -- ++(-0.009,0)
+          node[left,font=\scriptsize,inner sep=2pt] {$\v$};
+
+  % ---- axis titles -------------------------------------------------------
+  \node[font=\footnotesize,below=11pt] at (0.5*\xhi,\ylo) {$c/\beta$};
+  \node[font=\footnotesize,rotate=90,anchor=south]
+        at (-0.098,{0.5*(\ylo+\yhi)}) {\figRayleighYlabel};
+
+  % ---- the curve ---------------------------------------------------------
+  \draw[line width=1.1pt,smooth,samples=200,domain=0:1] plot (\x,{F(\x)});
+
+  % ---- the root ----------------------------------------------------------
+  \fill[red!75!black] (0.9194,0) circle[radius=1.6pt];
+  \draw[red!75!black,line width=0.4pt] (0.678,-2.35) -- (0.906,-0.2);
+  \node[red!75!black,font=\footnotesize,anchor=east,inner sep=1pt]
+        at (0.672,-2.5) {$c = 0{,}9194\,\beta$};
+\end{tikzpicture}
+\endgroup

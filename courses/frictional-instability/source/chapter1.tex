@@ -1,0 +1,1016 @@
+%% ==========================================================================
+%%  Chapter 1 -- Friction, instability and the characteristic length
+%%  English translation of the Persian lecture notes (first draft)
+%% ==========================================================================
+\chapter{Friction, Instability and the Characteristic Length}
+
+Faults are \term{interfaces} in the Earth's crust, located between tectonic
+plates or between blocks within a plate, that are subjected to a
+\term{background stress}. The stress acting on faults originates from plate
+tectonics together with environmental factors (such as tides), and under this
+loading \emph{slip} occurs between the two sides of the fault. To study the
+mechanics of fault rupture, two families of variables enter the description of
+the problem.
+
+\section{Fault rupture as a boundary-value problem}
+
+\begin{enumerate}
+	\item \textbf{Forces acting on the fault surface (dynamic variables):} the
+	\term{traction} vector (force per unit area) acting on the fault walls,
+	such as friction or pore-fluid pressure.
+	\item \textbf{Displacement across the fault, i.e.\ slip (kinematic
+	variables):} the \term{coseismic} rupture or slip itself, and the slip
+	velocity (slip rate) during rupture.
+\end{enumerate}
+
+Recall that fault slip is a boundary-value problem: once one of the two
+variables (slip or background stress) is known, the other can be determined.
+
+In these notes we explain how the slip rate in such a problem can develop
+complexities similar to those observed on natural faults.
+
+% [Placeholder for a margin figure -- empty in the original draft]
+
+\section{Slip-rate regimes on faults}
+
+Slip on faults can take place over a very wide range of velocities, from a few
+millimetres per year up to several metres per second. One harmless mode of
+slip is \textbf{creep}. In the study of the mechanical behaviour of materials,
+creep refers to deformation of a body that occurs without any change in stress.
+Creep is therefore an inelastic process, since in elasticity every deformation
+must be accompanied by a change in stress.
+
+Creeping faults slip continuously and do not host earthquakes. Well-known
+examples are the Parkfield segment of the San Andreas Fault and parts of the
+Marmara segment of the North Anatolian Fault.
+
+% [Placeholder for a margin figure -- empty in the original draft]
+
+Creep occurs at the rate at which the tectonic plates move relative to each
+other. Suppose, for example, that the Indian Ocean plate moves at
+20~mm/yr relative to Eurasia. Since the Makran fault is the boundary
+between the oceanic and the continental plate, if the slip rate on this fault
+is also 20~mm/yr, we can say that the fault is creeping.
+
+\subsection{Slow earthquakes}
+
+Another possibility is that the slip rate exceeds the relative plate rate but
+never becomes fast enough to rupture the fault within seconds; instead, the
+rupture unfolds slowly over several months. Well-known examples of such slow
+earthquakes are observed recurrently in the Cascadia, Nankai, Mexican and
+Chilean subduction zones.
+
+\section{Elastic stability theory}
+
+In a mechanical system such as a structure, stability means that the system is
+able to carry the applied loads within the range of small deformations. If the
+loads reach a state in which the deformation of the system tends to
+\textbf{infinity}, the system becomes unstable. A familiar example is the
+buckling of slender columns. A slender column has a critical axial load
+$P_c$: if the applied load $P$ is below this value ($P<P_c$) the column is
+stable, and any small deviation from equilibrium returns to the equilibrium
+state. If the axial load exceeds the critical threshold ($P>P_c$), any small
+deformation can grow without bound and the column becomes
+\textbf{unstable}.
+
+Faults behave in the same way: a fault subjected to tectonic loading has an
+instability threshold. A fault at this threshold becomes unstable under a
+small change in the applied stress, in deformation or in slip rate, and an
+earthquake occurs on it. Computing the elastic instability threshold is an
+eigenvalue problem in which the threshold is obtained from a \textbf{critical
+eigenvalue}. For fault slip, this critical eigenvalue depends on the frictional
+behaviour of the sliding surfaces.
+
+To study instability, laboratory experiments were carried out in the 1960s by
+\citet{brace1966b}. Their key result was that slip instability on faults is
+controlled by friction on the fault plane. These experiments showed that a
+sawcut rock sample loaded in a triaxial apparatus under a background stress
+undergoes \term{stick-slip} cycles.
+
+\section{Friction between two sliding surfaces}
+
+In rock mechanics, two friction laws are widely used to study fault rupture:
+the \emph{slip-weakening} law and the \emph{rate-and-state} law. Both have
+shortcomings when used to describe the evolution of frictional strength over
+the whole earthquake cycle, including the \term{interseismic},
+\term{coseismic} and \term{postseismic} periods.
+
+The slip-weakening law expresses frictional strength \textbf{as a function of
+slip only}, and has two limitations. First, it contains no mechanism by which
+friction can regain strength after the initial weakening. Second, it has no
+dependence on slip rate. Because of this missing rate dependence (frictional
+strength does not increase as slip rate increases), on a fault at the
+instability threshold any small change in slip rate leads to instability and
+an earthquake. Laboratory tests, however, show that frictional surfaces resist
+changes in slip rate and do not fail immediately.
+
+The rate-and-state friction law accounts for both effects: it includes
+strengthening with time (healing) and a resistance to changes in slip rate.
+Rate-and-state friction was, however, derived from laboratory experiments at
+low slip rates only, not at the rates of several metres per second reached
+during natural earthquakes. The prevailing view is that at high slip rates
+slip-weakening behaviour applies.
+
+\section{The Burridge--Knopoff spring-slider system}
+
+The \term{Burridge--Knopoff} spring-slider is the simplest mechanical system
+that can model cycles of frictional instability, such as the recurrence of
+earthquakes. The system, shown in Figure~\ref{burridgeknopoff}, consists of a
+spring that pulls a block over a frictional surface. The spring is driven at a
+constant velocity $v_{pl}$, which represents the relative velocity of the
+tectonic plates. In the spring-slider, far-field loading is applied by the
+steady motion of the load point at velocity $v_{pl}$.
+
+\begin{marginfigure}
+\centering
+ \begin{tikzpicture}[scale=1.6, >={Stealth[length=10pt]}]
+ 	% Layout parameters
+ 	\def\xmin{-1}
+ 	\def\xzero{0}
+ 	\def\xright{+2}
+ 	\def\zsurf{0}
+ 	\def\zdeep{-.1}
+ 	\def\side{0.50}
+ 	\def\angle{0}
+ 	% Half-space shading (z <= 0)
+ 	\fill[pattern=north east lines, pattern color=black]
+ 	(\xmin,\zsurf) rectangle (\xright,\zdeep);
+ 	% Free surface line z=0
+ 	\draw[line width=1.8pt] (\xmin,\zsurf) -- (\xright,\zsurf);
+ 	% Short axes at origin (small arrows)
+ 	\draw[->, line width=0.6pt] (\side/2+1.3,\side/2) -- (\side/2+1.6,\side/2) node[below right,xshift=-10pt] {$v_{pl}$};
+ 	\draw[->, line width=0.6pt] (0,\side/2+0.9) -- (0.3,\side/2+0.9) node[below right,xshift=-10pt] {$v$};
+ 	\draw[->, line width=0.6pt] (0,\side/2+0.5) -- (0.3,\side/2+0.5) node[below right,xshift=-10pt] {$\delta$};
+ 	\draw[->, line width=0.6pt] (0,\side/2+1.6) -- (0,\side/2+1.2) node[below left,xshift=12pt,yshift=2pt] {$\sigma$};
+ 	\draw[-, line width=0.6pt] (-0.1,\side/2+1.6) -- (0.1,\side/2+1.6) ;
+ 	\draw[-, line width=0.6pt] (\side/2,\side/2) -- (\side/2+0.3,\side/2) node[below right,xshift=-10pt] {};
+ 	\draw[-, line width=0.6pt] (0,\side/2+0.4) -- (0,\side/2+0.6) ;
+ 	\draw[-, line width=0.6pt] (0,\side/2+0.8) -- (0,\side/2+1.0) ;
+ 	\draw[spring](\side/2+0.3,\side/2) -- (\side/2+1.3,\side/2)   ;
+ 	% Block
+ 	\begin{scope}[shift={(0,\side/2+0.01)}, rotate=\angle]
+ 		\draw[thick, fill=gray!30]
+ 		({-\side/2},{-\side/2}) --
+ 		({\side/2},{-\side/2}) --
+ 		({\side/2},{\side/2}) --
+ 		({-\side/2},{\side/2}) -- cycle;
+ 	\end{scope}
+ \end{tikzpicture}
+ \caption{The Burridge--Knopoff spring-slider: a block pulled by a spring and dragged over a frictional surface.}
+ \label{burridgeknopoff}
+\end{marginfigure}
+
+This experiment has two possible outcomes. (1) If the spring is very stiff,
+the block is dragged at velocity $v_{pl}$ in \term{steady state}. (2) If the
+spring stiffness is below a critical value $k_c$, the block sticks to the
+surface while the spring is stretched and lengthens. The stretching continues
+until the spring force exceeds the frictional resistance; the spring force
+then overcomes friction and the block breaks loose, suddenly jumps and is
+thrown forward. This phenomenon, in which the block breaks away and
+accelerates, is called an instability, and this type of slip is called
+\term{stick-slip}. The earthquake cycle is analogous to the stick-slip of the
+Burridge--Knopoff block. Below we present the linear stability analysis
+carried out by \citet{Ruina1983}.
+
+\section{Friction laws commonly used to model fault instability}
+
+Friction laws express the frictional resistance of surfaces to sliding as a
+function of kinematic variables such as slip or slip rate.
+
+\subsection{The slip-weakening friction law}
+
+This law, illustrated in Figure~\ref{slipweakening}, simply gives the friction
+coefficient as a function of slip:
+
+\begin{marginfigure}
+	\centering
+	\begin{tikzpicture}[scale=0.5]
+		% Axes
+		\draw[->, thick] (0,0) -- (7,0) node[right] {$\delta$};
+		\draw[->, thick] (0,0) -- (0,5) node[above] {$\tau$};
+		% Parameters
+		\def\taus{4.2}   % static strength
+		\def\taud{1.0}   % dynamic strength
+		\def\Dc{3.0}     % critical slip distance
+		% Initial elastic branch
+		\draw[line width=1.5pt] (0,\taud+1.0) -- (0,\taus);
+		% Slip weakening branch
+		\draw[line width=1.5pt] (0,\taus) -- (\Dc,\taud);
+		% Residual branch
+		\draw[line width=1.5pt] (\Dc,\taud) -- (6.5,\taud);
+		% Guides
+		\draw[densely dotted, thick] (0,\taud) -- (\Dc,\taud);
+		\draw[densely dotted, thick] (\Dc,0) -- (\Dc,\taud);
+		% Labels
+		\node[left] at (0,\taus) {$\tau_s=\mu_s\sigma$};
+		\node[left] at (0,\taud) {$\tau_d=\mu_d\sigma$};
+		\node[below] at (\Dc,0) {$D_c$};
+	\end{tikzpicture}
+	\caption{Frictional strength according to the slip-weakening law.}
+	\label{slipweakening}
+\end{marginfigure}
+
+\begin{equation}
+	\tau(\delta,T)=
+	\begin{cases}
+		\min(T,-\mu_s\sigma), & \delta = 0, \\[6pt]
+		-\left(\mu_s+(\mu_d-\mu_s)\dfrac{\delta}{D_c}\right) \sigma,
+		& 0 < \delta < D_c, \\[6pt]
+		-\mu_d\sigma, & \delta \ge D_c,
+	\end{cases}
+	\label{eq:friction_law}
+\end{equation}
+where $T$ is the shear stress exerted on the fault surface by the surrounding
+continuum and $D_c$ is the characteristic weakening distance.
+
+\subsection{The rate-and-state friction law}
+
+The rate-and-state friction law formulates frictional strength in terms of the
+slip rate and of a variable called the \emph{state} variable; unlike
+slip-weakening, friction is not formulated in terms of slip. The law is based
+on the laboratory observations of \citet{Dieterich1979}.
+
+\begin{marginfigure}
+	\centering
+	\begin{tikzpicture}[scale=1.5, >={Stealth[length=10pt]}]
+		% Layout parameters
+		\def\xmin{-1}
+		\def\xzero{0}
+		\def\xright{+2}
+		\def\zsurf{0}
+		\def\zdeep{-.1}
+		\def\side{0.50}
+		\def\angle{0}
+		% Half-space shading (z <= 0)
+		\fill[pattern=north east lines, pattern color=black]
+		(\xmin,\zsurf) rectangle (\xright,\zdeep);
+		% Free surface line z=0
+		\draw[line width=1.8pt] (\xmin,\zsurf) -- (\xright,\zsurf);
+		% Short axes at origin (small arrows)
+		\draw[->, line width=0.6pt] (\side/2+1.3,\side/2) -- (\side/2+1.6,\side/2) node[below right,xshift=-10pt] {$v_{pl}$};
+		\draw[->, line width=0.6pt] (0,\side/2+0.9) -- (0.3,\side/2+0.9) node[below right,xshift=-10pt] {$v$};
+		\draw[->, line width=0.6pt] (0,\side/2+0.5) -- (0.3,\side/2+0.5) node[below right,xshift=-10pt] {$\delta$};
+		\draw[->, line width=0.6pt] (0,\side/2+1.7) -- (0,\side/2+1.3) node[below left,xshift=12pt,yshift=2pt] {$\sigma$};
+		\draw[-, line width=0.6pt] (-0.1,\side/2+1.7) -- (0.1,\side/2+1.7) ;
+		\draw[-, line width=0.6pt] (\side/2,\side/2) -- (\side/2+0.3,\side/2) node[below right,xshift=-10pt] {};
+		\draw[-, line width=0.6pt] (0,\side/2+0.4) -- (0,\side/2+0.6) ;
+		\draw[-, line width=0.6pt] (0,\side/2+0.8) -- (0,\side/2+1.0) ;
+		\draw[-, line width=10.0 pt](\side/2,\side/2) -- (\side/2+1.3,\side/2)   ;
+		% Block
+		\begin{scope}[shift={(0,\side/2+0.01)}, rotate=\angle]
+			\draw[thick, fill=gray!30]
+			({-\side/2},{-\side/2}) --
+			({\side/2},{-\side/2}) --
+			({\side/2},{\side/2}) --
+			({-\side/2},{\side/2}) -- cycle;
+		\end{scope}
+	\end{tikzpicture}
+	\caption{Spring-slider system in the limit of a very stiff spring.}
+	\label{rigidspringslider}
+\end{marginfigure}
+
+To begin, suppose that the spring in the spring-slider is very stiff, as in
+Figure~\ref{rigidspringslider}. The velocity of the load point is then equal
+to the velocity of the sliding block, $v=v_{pl}$. In this configuration we
+study the pulling force on the block, which equals the frictional resistance
+between the block and the surface, as a function of slip rate. An important
+concept to introduce here is the \textbf{steady state}: the condition in which
+the block has been sliding at a constant velocity. In this state the friction
+force between the surface and the block is observed to be constant as well.
+To examine how frictional strength responds to changes in slip rate, the block
+is subjected to a sudden increase or decrease in velocity, a so-called
+\emph{velocity step}.
+
+To become familiar with velocity steps and the resulting changes in
+frictional strength, consider Figure~\ref{rateandstatefrictionintro}, which
+follows the experiments of \citet{Dieterich1979}. In the experiment shown, the
+sliding block is first dragged at velocity $v_{pl}^{1}$ for some time, after
+which the velocity is increased to $v_{pl}^{2}$. In
+Figure~\ref{rateandstatefrictionintro} (top), $v_{pl}^{2}$ is one order of
+magnitude (ten times) larger than $v_{pl}^{1}$. As
+Figure~\ref{rateandstatefrictionintro} (bottom) shows, after the velocity
+increase the frictional strength first undergoes an \term{instantaneous}
+increase. Then, while the slip rate remains at $v_{pl}^{2}$, the frictional
+strength decreases until it reaches the steady-state level corresponding to
+the new slip rate.
+
+Note that in the steady-state behaviour observed in this experiment, the slip
+rate stays constant and, although the displacement is not zero, there is no
+loss of frictional strength. This is reminiscent of \textbf{creep} on faults:
+deformation occurs while the stress level does not change.
+
+The experiment shows that an increase in slip rate by one order of magnitude
+increases the instantaneous strength by a fixed amount, i.e.\ the
+instantaneous change in frictional strength scales linearly with the logarithm
+of the velocity ratio. For a step increase in slip rate, the instantaneous
+change in frictional strength is therefore
+\begin{equation}
+\Delta \tau_{\text{inst}} = a \ln{\frac{v^2_{pl}}{v^1_{pl}}}.
+\end{equation}
+
+The same behaviour is observed for a decrease in slip rate: when the slip rate
+drops by one order of magnitude, the same relation holds as for the increase.
+Note that this instantaneous change in strength occurs at the very moment of
+the velocity jump, independently of any slip on the surface. On the other
+hand, as explained below, the state variable can evolve only if the block
+slides on the surface; if the slip is zero, the state variable does not
+change.
+
+\begin{marginfigure}
+	\includegraphics[width=\textwidth]{rate-and-state-friction-intro.png}
+	\caption{%
+		(Top) Two velocity steps, the first positive and the second negative,
+		and the resulting changes in frictional strength, following the
+		experiments of \citet{Dieterich1979}.
+		(Bottom) Change in frictional strength after a velocity step: an
+		initial direct increase, followed by the evolution of frictional
+		strength towards the new steady state. (Illustrative curves computed
+		with the aging law.)
+	}
+	\label{rateandstatefrictionintro}
+\end{marginfigure}
+
+A second observation concerns the change in frictional strength once the
+friction has reached the new steady-state level. This change also depends only
+on the velocities $v^1_{pl}$ and $v^2_{pl}$. To describe the difference in
+frictional strength between the old and the new steady states we need a new
+parameter, denoted $b$, which gives the change of steady-state friction
+between two different velocities as
+\begin{equation}
+	\tau^2_{ss} - \tau^1_{ss} = (a - b) \ln{\frac{v^2_{pl}}{v^1_{pl}}}.
+\end{equation}
+
+If an increase in velocity leads to a decrease in steady-state frictional
+strength, i.e.\ if $a-b<0$, the surface is said to be \term{rate-weakening};
+otherwise it is \term{rate-strengthening}. Intuitively, when friction weakens
+with increasing velocity (rate-weakening behaviour), an instability can
+develop spontaneously, whereas in the rate-strengthening case it cannot.
+
+The next important question is the path followed by the friction force from
+steady state~1 to steady state~2. To describe this evolution, an additional
+variable, the \emph{state} variable $\phi$, is introduced. The state variable
+evolves during the transition from steady velocity~1 to steady velocity~2, and
+its rate of change is zero at steady state. Moreover, the state variable can
+evolve only if the block moves; without motion it does not change. The
+parameter $b$ can be interpreted as the proportionality factor between the
+change of the (non-dimensional) slip rate and the change of state: for a
+change of one order of magnitude in slip rate, the state variable decreases by
+$b$ units (in natural-log terms). The evolution of state takes place over a
+characteristic slip distance $D_c$. Based on this description, the friction
+coefficient can be formulated as
+\begin{align}
+	\tau       &= \mu \times \sigma           & \text{frictional strength} \\
+	\mu        &= a \ln\frac{v}{v^*} + \phi   & \text{rate-and-state friction coefficient} \\
+	\dot{\phi} &= 0                           & \text{steady state}
+\end{align}
+In this formulation, $v^*$ is a reference slip rate at which the friction
+coefficient is assumed to have been measured and is known a priori. At the
+reference velocity $v^*$, the friction coefficient is $\mu^{*}=\phi^{*}$.
+
+Two well-known laws for $\dot{\phi}$ are widely used: (1) the \term{aging} law
+(Eq.~\ref{aging}) and (2) the \term{slip} law (Eq.~\ref{slip}).
+
+In the aging law, the evolution of state is a linear function of slip rate.
+The rate of decrease of the state variable is taken as $-\frac{b v}{D_c}$; the
+ratio $\frac{v}{D_c}$ is the characteristic rate of state evolution, and
+$\frac{D_c}{v}$ the corresponding characteristic time.
+
+Two conditions must then hold for the state evolution: (1) if the velocity
+jump is zero, i.e.\ $v^{1}_{pl}=v^{2}_{pl}$, then $\dot{\phi}=0$; and (2) when
+$\phi = \phi_{ss}$, $\dot{\phi}=0$.
+
+The first condition can be enforced with the factor
+$1-\frac{v^1_{pl}}{v^2_{pl}}$. To enforce the second condition we need a
+function that vanishes when $\phi - \phi_{ss} = 0$.
+
+Both conditions can be built into a single function of the state variable.
+Note that the friction coefficient immediately after the velocity jump is
+$\mu_1 = a \ln{\frac{v^2_{pl}}{v^1_{pl}}} + \mu_0$, and at steady state after
+the jump it is $\mu_2 = (a-b) \ln{\frac{v^2_{pl}}{v^1_{pl}}} + \mu_0$.
+Writing these two friction coefficients in terms of the state variable gives
+$\mu_1 = a \ln{\frac{v^2_{pl}}{v^1_{pl}}} + \phi_1$ and
+$\mu_2 = a \ln{\frac{v^2_{pl}}{v^1_{pl}}} + \phi_{ss}$.
+From these two expressions it follows that
+$\phi_1-\phi_{ss} = b \ln{\frac{v^2_{pl}}{v^1_{pl}}}$.
+Hence the first condition can be implemented through the function
+$\left[1-\exp{\left(-\frac{\phi-\phi_{ss}}{b}\right)} \right]$,
+which equals $1-\frac{v^1_{pl}}{v^2_{pl}}$ immediately after the velocity
+jump, and vanishes at steady state, thereby also satisfying the second
+condition.
+
+\begin{ntdefinition}[Aging law]
+	According to the aging law, the rate of change of the state variable is
+	defined as
+	\begin{align}\label{aging}
+	\dot{\phi} = - \frac{b v}{D_c}  \left[ 1- \exp\left(-\frac{\phi-\phi_{ss}}{b}\right) \right].
+	\end{align}
+	\ntsymbol{$\dot{\phi}$}{time rate of change of the state variable}
+\end{ntdefinition}
+
+In the slip law, the state variable evolves linearly towards the new steady
+state. Since the block must slide a distance $D_c$ to reach steady state, and
+the time needed to slide this distance at velocity $v$ is $\frac{D_c}{v}$,
+the state variable decreases by $\phi-\phi_{ss}$ over this time interval. The
+following relation formulates this evolution.
+
+\begin{ntdefinition}[Slip law]
+	According to the slip law, the rate of change of the state variable is
+	defined as
+	\begin{align}\label{slip}
+		\dot{\phi} = - \frac{v}{D_c}  \left[ \phi-\phi_{ss} \right].
+	\end{align}
+	\ntsymbol{$\dot{\phi}$}{time rate of change of the state variable}
+\end{ntdefinition}
+
+\subsection{State variable with the dimension of contact time}
+
+In the previous section the state variable had the dimension of a friction
+coefficient. It can alternatively be defined as a contact time between the two
+surfaces, in which case it is denoted $\theta$.
+
+In other words, the state variable represents the time during which two points
+on opposite sides of the frictional interface remain in contact. In this
+description we apply the change of variable
+\begin{equation}\label{phitheta}
+	\phi = f^{*} + b \ln{\frac{\theta}{\theta^{*}}},
+\end{equation}
+where $\theta^{*} = \frac{D_c}{v^{*}}$. We then have
+\begin{equation}\label{phidot}
+	\dot{\phi} = \frac{b \dot{\theta}}{\theta}.
+\end{equation}
+From the change of variable \eqref{phitheta},
+\begin{equation}\label{thetaphi}
+	\theta = \theta^{*} \exp{\frac{\phi - f^{*}}{b}},
+\end{equation}
+and therefore
+\begin{equation}\label{thetadot}
+	\frac{\dot{\theta}}{\theta^{*}} = \frac{\dot{\phi}}{b} \exp{\frac{\phi - f^{*}}{b}}.
+\end{equation}
+Moreover, since the friction coefficient at steady state equals
+$f^{*} + (a-b) \ln{\frac{v}{v^{*}}}$, we have
+\begin{equation}\label{phiss}
+	\phi_{ss} = f^{*} - b \ln{\frac{v}{v^{*}}}.
+\end{equation}
+
+\begin{nttheorem}[Aging law in terms of contact time]\label{agingtime}
+	In terms of $\theta$, the aging law reads
+	\[
+	\dot{\theta} = 1 - \frac{v \theta}{D_c}.
+	\]
+	\ntsymbol{$\dot{\theta}$}{time rate of change of the state variable (contact-time form)}
+\end{nttheorem}
+
+Substituting \eqref{phiss} into \eqref{aging} gives
+\begin{equation*}
+	\dot{\phi} = -\frac{b v}{D_c} \left[
+	1 - \exp \left( -\frac{\phi-f^{*}}{b} \right) \frac{v^*}{v}
+	\right].
+\end{equation*}
+Multiplying both sides by $\exp \left(\frac{\phi-f^{*}}{b}\right)$, and using
+\eqref{thetadot} on the left-hand side and \eqref{thetaphi} on the right-hand
+side, we obtain
+\begin{equation*}
+	\frac{b\dot{\theta}}{\theta^*} =
+	-\frac{b v}{D_c}  \left[
+	\frac{\theta}{\theta^*} - \frac{v^*}{v}
+	\right],
+\end{equation*}
+which, after substituting $\theta^{*} = \frac{D_c}{v^{*}}$, leads to
+Theorem~\ref{agingtime}.
+
+According to the aging law, the state variable evolves both \textbf{with
+elapsed time, in the absence of slip}, and \textbf{through slip, over a very
+short time}. Evolution due to the first mechanism is controlled by the
+term~$1$, and evolution due to the second mechanism by the term
+$-\frac{v \theta}{D_c}$.
+
+\begin{nttheorem}[Slip law in terms of contact time]\label{sliptime}
+	In terms of $\theta$, the slip law reads
+	\[
+	\dot{\theta} = -\frac{v \theta}{D_c} \ln \left( \frac{v \theta}{D_c} \right).
+	\]
+	\ntsymbol{$\dot{\theta}$}{time rate of change of the state variable (contact-time form)}
+\end{nttheorem}
+
+Substituting \eqref{phidot} into the left-hand side of \eqref{slip}, and
+\eqref{phitheta} and \eqref{phiss} into its right-hand side, gives
+\begin{equation*}
+	\frac{\dot{\theta}}{\theta} = -\frac{v}{D_c} \left[\ln \frac{\theta}{\theta^*} + \ln \frac{v}{v^*} \right].
+\end{equation*}
+The final form of Theorem~\ref{sliptime} follows by noting that
+$\frac{\theta v}{\theta^* v^*} = \frac{v \theta}{D_c}$.
+
+According to the slip law, the state variable does \textbf{not} evolve with
+\textbf{elapsed time}; only slip causes it to change.
+
+\section{Stability analysis of the spring-slider system}
+
+The key assumption in the stability analysis of the spring-slider is that the
+system is initially at steady state and is perturbed about this state.
+Dynamic effects, such as wave propagation or inertia, are neglected. The
+reason is that before the instability the system is in static equilibrium,
+and dynamic effects only matter after the instability, once the block
+accelerates. The stability analysis is therefore based on the static
+equilibrium equations, and is also called a \term{quasi-static} analysis.
+
+We now present the instability analysis of the spring-slider when the state
+evolution follows the aging law. In this analysis, the state evolution law is
+written in terms of time, in the form given in Theorem~\ref{agingtime}.
+
+First, the \term{equation of motion}, obtained from force balance, together
+with the state evolution law reads
+\begin{equation}\label{springsliderstabilityanalysis}
+	\begin{aligned}
+		& \sigma \left( f^{*} + a \ln \frac{v}{v^{*}} + b \ln \frac{v^{*} \theta}{D_c} \right) = k(v_{pl} t - \delta), \\
+		& \dot{\theta} = 1 - \frac{v \theta}{D_c}.
+	\end{aligned}
+\end{equation}
+
+We now slightly perturb this system about steady state. Recall that at steady
+state the state variable is $\theta_{ss} = \frac{D_c}{v_{pl}}$. The two
+primary variables of the system are the slip rate $v$ and the state variable
+$\theta$. In this stability analysis the unperturbed value of $\theta$ is
+$\theta_{ss}$, and the unperturbed slip rate of the block equals the load-point
+velocity $v_{pl}$:
+\begin{align*}
+	v' &= v_{pl} + \Delta v, \\
+	\theta' &= \theta_{ss} + \Delta \theta, \\
+	\delta' &= \delta + \Delta \delta.
+\end{align*}
+Substituting these variables into the equation of motion (frictional
+equilibrium) and linearising gives
+\begin{equation*}
+	\sigma \left( f^{*} + a \ln \frac{v_{pl}}{v^{*}} + \frac{a}{v_{pl}} \Delta v + b \ln \frac{v^{*} \theta_{ss}}{D_c}   + b \frac{\Delta \theta}{\theta_{ss}} \right)=k(v_{pl} t - \delta - \Delta \delta).
+\end{equation*}
+Subtracting the unperturbed equilibrium equation yields the perturbation
+equation
+\begin{equation*}
+	\sigma \left( \frac{a}{v_{pl}} \Delta v + b \frac{\Delta \theta}{\theta_{ss}} \right)=- k \Delta \delta.
+\end{equation*}
+Differentiating with respect to time, and assuming constant normal stress, the
+variable $\Delta \delta$ can be converted into $\Delta v$:
+\begin{equation}\label{eqmotion_perturb}
+	\sigma \left( \frac{a}{v_{pl}} \Delta \dot{v} + \frac{b v_{pl}}{D_c} \Delta \dot{\theta} \right) = -k \Delta v.
+\end{equation}
+
+Next, we apply the same perturbation to the state evolution about steady
+state. Since the state evolution law of Theorem~\ref{agingtime} is a function
+of $v$ and $\theta$, its perturbation is
+\begin{equation*}
+	\Delta \dot{\theta} = \frac{\partial \dot{\theta}}{\partial v}\bigg|_{v=v_{pl}} \Delta v + \frac{\partial \dot{\theta}}{\partial \theta}\bigg|_{\theta=\theta_{ss}} \Delta \theta,
+\end{equation*}
+where
+$\frac{\partial \dot{\theta}}{\partial v}\big|_{v=v_{pl}} = -\frac{\theta_{ss}}{D_c} = -\frac{1}{v_{pl}}$
+and
+$\frac{\partial \dot{\theta}}{\partial \theta}\big|_{\theta=\theta_{ss}} = -\frac{v_{pl}}{D_c}$,
+which leads to
+\begin{equation}\label{state_purturb}
+	\Delta \dot{\theta} = -\frac{1}{v_{pl}} \Delta v - \frac{v_{pl}}{D_c} \Delta \theta.
+\end{equation}
+
+Equations \eqref{eqmotion_perturb} and \eqref{state_purturb} form the
+\term{perturbed} system of equations, on which we carry out an
+\term{eigenvalue} analysis. Note that for the time-derivative operator
+$\frac{\mathrm{d}}{\mathrm{d}t}$, the function $e^{st}$ is an
+\term{eigenfunction}: applying the derivative operator to it returns the same
+function multiplied by the parameter $s$,
+\begin{equation*}
+	\frac{\mathrm{d} e^{st}}{\mathrm{d}t} = s e^{st}.
+\end{equation*}
+
+Any function of time can therefore be expanded in terms of these
+eigenfunctions and, owing to their orthogonality for distinct values of $s$,
+the perturbations of slip rate and state can be taken as
+\begin{align*}
+	\Delta v &= V e^{st}, \\
+	\Delta \theta &= \Theta e^{st}.
+\end{align*}
+Differentiating these two expressions gives
+\begin{align*}
+    \Delta \dot{v} &= sV e^{st}, \\
+	\Delta \dot{\theta} &= s\Theta e^{st}.
+\end{align*}
+Substituting them into \eqref{eqmotion_perturb} and \eqref{state_purturb} and
+cancelling $e^{st}$ on both sides gives
+\begin{align}
+	& \frac{a \sigma }{v_{pl}} s V = - \frac{b v_{pl} \sigma }{D_c}  s\Theta   -k  V, \\
+	& s\Theta = -\frac{1}{v_{pl}} V - \frac{v_{pl}}{D_c} \Theta.
+\end{align}
+This system can be solved for $s$: express $\Theta$ in terms of $V$ from one
+equation and substitute it into the other. This yields a quadratic equation
+in $s$:
+\begin{equation}\label{eigenfunction}
+	\sigma a s^2 + \bigg[ \sigma(a-b) \frac{v_{pl}}{D_c} + k v_{pl}\bigg] s + k v_{pl} \frac{v_{pl}}{D_c} = 0.
+\end{equation}
+Solving this equation gives the eigenvalues $s$ in terms of the physical
+parameters of the problem, such as $k$, $v_{pl}$, $a-b$, $D_c$ and $\sigma$.
+Taking $s$ to be complex, $s = \alpha + i\beta$, its significance is as
+follows: if $\operatorname{Re}(s)>0$ the slip-rate perturbation grows with
+time, so that any departure from steady state drives the velocity towards
+\textbf{infinity}. Conversely, if $\operatorname{Re}(s)<0$, any perturbation in
+slip rate decays to zero with time. The condition $\operatorname{Re}(s)=0$
+therefore defines the critical state in which the system is at the threshold
+of instability. Substituting $s = \alpha + i\beta$ into \eqref{eigenfunction}
+gives
+\begin{equation*}
+	\sigma a (\alpha^2 - \beta^2 + 2i \alpha \beta) + \bigg[ \sigma(a-b) \frac{v_{pl}}{D_c} + k v_{pl}\bigg] (\alpha+ i \beta) + k v_{pl} \frac{v_{pl}}{D_c} = 0.
+\end{equation*}
+
+Setting $\alpha=0$ yields the two equations below. Note that we have set
+$k=k_c$, since $k_c$ denotes the spring stiffness in the critical state at
+which the behaviour changes from stable to unstable:
+\begin{align*}
+	&-\sigma a \beta^2 + k_c v_{pl} \frac{v_{pl}}{D_c} = 0 \quad &\text{real part,} \\
+	&\sigma(a-b) \frac{v_{pl}}{D_c} + k_c v_{pl} = 0 \quad &\text{imaginary part.}
+\end{align*}
+
+The second equation gives $k_c = \frac{\sigma (b-a)}{D_c}$.
+
+\begin{remark}[Non-dimensionalisation of the system]
+The system formed by \eqref{eqmotion_perturb} and \eqref{state_purturb} can be
+made \term{dimensionless} through the following change of variables.
+Non-dimensionalisation makes it possible to study the behaviour of the system
+over the whole range of parameters:
+\begin{align*}
+	\bar{V} &= \frac{V}{v_{pl}}  \Longrightarrow V = v_{pl} \bar{V},\\
+	\bar{\Theta} &= \frac{\Theta}{D_c/v_{pl}}  \Longrightarrow \Theta = \frac{D_c}{v_{pl}} \bar{\Theta}, \\
+	\bar{t} &= \frac{t}{D_c/v_{pl}}  \Longrightarrow t = \frac{D_c}{v_{pl}} \bar{t}, \\
+	\bar{k} &= \frac{k}{\sigma b/ D_c} \Longrightarrow k = \frac{\sigma b}{D_c} \bar{k}.
+\end{align*}
+The time derivative is likewise converted to a derivative with respect to the
+normalised time $\bar{t}$ through
+$\frac{\partial}{\partial \bar{t}} = \frac{\partial}{\partial t} \frac{\mathrm{d}t}{\mathrm{d}\bar{t}}$.
+This normalisation of the variables of the differential system gives
+\begin{align}
+&-\bar{k}\bar{V} = \frac{a}{b} s \bar{V} + s \bar{\Theta}, \label{eqmotion_perturb_normalized} \\
+&s\bar{\Theta} = -\bar{V} - \bar{\Theta}, \label{state_purturb_normalized}
+\end{align}
+which are the normalised forms of \eqref{eqmotion_perturb} and
+\eqref{state_purturb}, respectively. Substituting
+$\bar{\Theta} = -\frac{\bar{V}}{1+s}$ from \eqref{state_purturb_normalized}
+into \eqref{eqmotion_perturb_normalized} gives
+\begin{equation}\label{eq:eigenval_normalized}
+	-\bar{k}\bar{V} = \left( \frac{a}{b} s - \frac{s}{1+s} \right) \bar{V}.
+\end{equation}
+Equation~\eqref{eq:eigenval_normalized} is an eigenvalue equation with
+eigenfunction $\bar{V}$ and eigenvalue $s$; it can be rewritten as
+\begin{equation}\label{eq:eigenval_normalized_2}
+	\frac{a}{b} s^2 + \left(\frac{a}{b} - 1 + \bar{k}\right)s + \bar{k}=0.
+\end{equation}
+Equation~\eqref{eq:eigenval_normalized_2} is the dimensionless version of the
+characteristic equation \eqref{eigenfunction}. From it, the critical stiffness
+$\bar{k}_c = 1-\frac{a}{b}$ follows.
+\end{remark}
+
+\section{Radiation damping}
+
+In the theory of mechanical wave propagation, when waves reach a
+discontinuity in the propagation medium, the amount of transmission and
+reflection across the discontinuity depends on a parameter called the
+\term{impedance}. The impedance is a property of the continuum, related to
+quantities such as wave speed or shear modulus, and equals the force required
+per unit velocity at the discontinuity. The concept of impedance is very
+similar to that of \term{stiffness}: stiffness is the force required for a
+unit deformation at a given point of the continuum, whereas impedance is the
+force required per unit velocity at the discontinuity.
+
+The radiation-damping parameter introduced by \citet{Rice1993} is in fact the
+impedance of a fault: it represents the force (stress) required per unit slip
+rate on the fault.
+
+\section{Quasi-dynamic modelling of the spring-slider}
+
+To capture cycles of stable and unstable behaviour of the spring-slider, wave
+propagation in the continuum, or inertia in the spring-slider system, must be
+included in the computation. If the slip history at a point on the fault is a
+\term{Heaviside} step function, the stress due to the elastic waves radiated
+in this case has two components: (1) the stress change due to wave radiation
+at the instant of the velocity jump of the Heaviside function, at the point
+where slip occurs; and (2) the stress change due to wave radiation at all
+other times and at all other points. The first component was introduced by
+\citet{Rice1993} and later by \citet{Cochard1994}, and is called
+\term{radiation damping}. The second component is given by a convolution
+integral, whereas the first is obtained as the radiation-damping coefficient
+times the slip rate at the point considered and at the current time. If the
+second component of the wave-propagation term is neglected in the equilibrium
+equation, so that the stress changes reduce to the static stress change plus
+radiation damping, the analysis is called \term{quasi-dynamic}. Below we solve
+this equation for the spring-slider system as an example.
+
+\begin{margintable}[-2cm]
+	\caption{Parameters used to model the unstable spring-slider system.}
+	\label{exampleparameters}
+	\centering
+	\begin{tabular}{ccc}
+		\toprule
+		Parameter & Value & Unit \\
+		\midrule
+		$a$ & $8.0\times10^{-4}$ & -- \\
+		$a/b$ & $0.9$ & -- \\
+		$b$ & $8.889\times10^{-4}$ & -- \\
+		$v_{pl}$ & $1.0\times10^{-9}$ & m/s \\
+		$D_c$ & $5.0\times10^{-6}$ & m \\
+		$v_0$ & $1.0\times10^{-6}$ & m/s \\
+		$\eta$ & $8.0\times10^{5}$ & Pa$\cdot$s/m \\
+		$\sigma_0$ & $1.0\times10^{6}$ & Pa \\
+		$k_c$ & $1.778\times10^{7}$ & Pa/m \\
+		$k$ & $1.689\times10^{7}$ & Pa/m \\
+		\bottomrule
+	\end{tabular}
+\end{margintable}
+
+With the aging law, the equations of the spring-slider system under
+quasi-dynamic conditions are
+\begin{align*}
+	&\sigma \left( f^{*} + a \ln \frac{v}{v^{*}} + b \ln \frac{v^{*} \theta}{D_c} \right) = k(v_{pl} t - \delta) - \eta v, \\
+	&\dot{\theta} = 1 - \frac{v \theta}{D_c},
+\end{align*}
+where the parameter $\eta$ represents radiation damping. This system can be
+solved with standard ordinary-differential-equation solvers, such as
+\term{Runge--Kutta} methods.
+
+For example, with $k/k_c=0.95$ the slip rate evolves as stick-slip, as shown in
+Figure~\ref{stickslip}, whereas with a stiffer spring, such that $k/k_c>1$,
+the slip rate remains nearly constant, corresponding to \term{stable sliding}
+(Figure~\ref{stablesliding}), i.e.\ creep.
+
+\begin{marginfigure}
+	\includegraphics[width=\textwidth]{stick_slip.png}
+	\caption{Stick-slip obtained from quasi-dynamic modelling of the
+	spring-slider system ($k/k_c=0.95$, parameters of
+	Table~\ref{exampleparameters}). This behaviour is analogous to seismic
+	cycles.}
+	\label{stickslip}
+\end{marginfigure}
+
+\begin{marginfigure}
+	\includegraphics[width=\textwidth]{stable_sliding.png}
+	\caption{Stable sliding when the spring stiffness exceeds the critical
+	stiffness (here $k/k_c=1.2$). This behaviour is analogous to creep on
+	faults.}
+	\label{stablesliding}
+\end{marginfigure}
+
+Based on these two end-member behaviours, and given that the characteristic
+stiffness depends on the rate-and-state friction parameters, we can say that
+this friction law is able to predict both the occurrence of earthquakes and
+the occurrence of creep, and that these are two different modes of behaviour
+of one and the same mechanical system.
+
+\subsection{The no-healing approximation}
+
+The \term{no-healing approximation} simply assumes that, for the aging law and
+near the onset of nucleation, $\dot{\theta}=-\frac{v\theta}{D_c}$ instead of
+$\dot{\theta} = 1 - \frac{v\theta}{D_c}$. Indeed, in this regime
+$\left|\frac{v\theta}{D_c}\right|$ is much larger than $1$. This approximation
+reduces the system \eqref{springsliderstabilityanalysis} to a single equation
+and greatly simplifies the eigenvalue analysis. It has an important
+application in the linear stability analysis of faults, introduced in the next
+section. In this case the system \eqref{springsliderstabilityanalysis} becomes
+\begin{equation}
+\sigma \left( f^{*} + a \ln \frac{v}{v^{*}} + b \ln \frac{v^{*} \theta}{D_c} \right) = k(v_{pl} t - \delta),
+\end{equation}
+\begin{equation}
+ \dot{\theta} = - \frac{v \theta}{D_c}. \label{eq:state_no_healing}
+\end{equation}
+
+Differentiating the first relation gives
+$\sigma \left( \frac{a\dot{v}}{v} + \frac{b\dot{\theta}}{\theta} \right)= k (v_{pl}-v) \simeq -k v$
+(since $v \gg v_{pl}$ during nucleation). Substituting the no-healing
+approximation for the state evolution, the rate of change of velocity becomes
+\begin{equation}
+	\dot{v} = \frac{v^2}{a} \left( 	\frac{b}{D_c} - \frac{k}{\sigma} \right).
+\end{equation}
+
+If the term in parentheses is \textbf{positive}, the slip rate tends to
+infinity. For $\left(\frac{b}{D_c} - \frac{k}{\sigma}\right)>0$ to hold, we
+need $k<k_c = \frac{b\sigma}{D_c}$. In the literature on frictional
+instability, the symbol $k_b$ is sometimes used for this critical value; in
+the same way, $k_{b-a}$ is used for $\frac{\sigma(b-a)}{D_c}$.
+
+\section{Instability on an infinite fault}
+
+In the rest of this chapter we turn our attention to instability on faults,
+starting with an infinite fault. Consider a fault of infinite length, the
+interface between two infinite media, over the range
+$x \in [-\infty, +\infty]$. Without going into details, solid mechanics and
+\term{dislocation theory} give the stress change on this interface as the
+boundary integral
+\begin{equation}
+	\Delta \tau(x) = \frac{\mu'}{\pi} \int_{-\infty}^{+\infty} \frac{\delta'(\xi)}{\xi-x}\, \mathrm{d}\xi,
+\end{equation}
+where $\delta$ denotes slip in mode~II or mode~III, and
+$\delta'(\xi)=\frac{\mathrm{d}\delta}{\mathrm{d}\xi}$ is the spatial derivative
+of slip along the fault. In mode~III (\term{anti-plane slip}),
+$\mu'=\frac{\mu}{2}$, and in mode~II (\term{in-plane slip}),
+$\mu'=\frac{\mu}{2(1-\nu)}$. In each slip mode, $\tau$ denotes the shear stress
+in the direction of that mode.
+
+The quasi-static equilibrium along the fault reads
+\begin{equation}\label{eq:elastic-stress-along-strike}
+	\tau(x,t) = \tau_{b}(x,t) + \frac{\mu'}{\pi} \int_{-\infty}^{+\infty} \frac{\delta'(\xi)}{\xi-x}\, \mathrm{d}\xi.
+\end{equation}
+Recall that $\tau_{b}(x,t)$ is the background stress along the fault; in the
+present analysis its rate of change in time is constant,
+$\frac{\partial \tau_{b}(x,t)}{\partial t}=\text{const}$. The elastic stress
+along the fault must equal the frictional strength along the fault:
+\begin{equation}\label{eq:friction-along-strike}
+	\tau(x,t) = \sigma(x,t) \left( f^{*} + a \ln \frac{v(x,t)}{v^{*}} + b \ln \frac{v^{*} \theta(x,t)}{D_c} \right).
+\end{equation}
+
+In this analysis we assume that the parameters $a$, $b$, $D_c$ and $v^{*}$
+are uniform along the fault. Moreover, since the fault is planar (a straight
+line), the normal stress does not change with slip and remains equal to the
+background normal stress: $\sigma(x,t) = \sigma_b(x)$. The state variable
+evolves according to the aging law:
+\begin{equation}\label{eq:aging-along-strike}
+	\dot{\theta}(x,t) = 1-\frac{v(x,t) \theta(x,t)}{D_c}.
+\end{equation}
+We wish to analyse the system \eqref{eq:friction-along-strike} and
+\eqref{eq:aging-along-strike} with the linear stability method of
+\citet{Ruina1983}, and to show that it leads to a
+\term{critical length scale}. As for the spring-slider, we assume that the
+initial slip rate is uniform along the fault and equal to
+$v_0(x)=v_{pl}$, that all points along the fault are at steady state, that the
+initial slip is $\delta_0 = 0$, and that the state variable is uniform and
+equal to $\theta_0(x) = \frac{D_c}{v_{pl}}$. At steady state,
+$\frac{v_0(x) \theta_0(x)}{D_c} = 1$. We assume that the slip rate and the
+state variable are \term{perturbed} from this state:
+\begin{align*}
+	v(x,t) &= v_0(x) + \Delta v(x,t), \\
+	\theta(x,t) &= \theta_0(x) + \Delta \theta(x,t).
+\end{align*}
+
+Note that at time $0$ the static equilibrium is given by
+\eqref{eq:initial-balance-along-strike}, whereas once the slip rate and the
+state variable have been perturbed, equilibrium is given by
+\eqref{eq:perturbed-balance-along-strike}:
+\begin{align}
+	\tau_b (x,0)
+	&= \sigma_b(x) \left( f^{*} + a \ln \frac{v_0}{v^{*}} + b \ln \frac{v^{*} \theta_0}{D_c} \right),
+	\label{eq:initial-balance-along-strike} \\[1em]
+	\tau_b (x,t) + \frac{\mu'}{\pi} \int_{-\infty}^{+\infty} \frac{\delta'(\xi)}{\xi-x} \,\mathrm{d}\xi
+	&= \sigma_b(x) \Bigg( f^{*} + a \ln \frac{v_0 + \Delta v(x,t)}{v^{*}} \nonumber \\
+	&\qquad\qquad + b \ln \frac{v^{*} \left(\theta_0 + \Delta\theta(x,t)\right)}{D_c} \Bigg).
+	\label{eq:perturbed-balance-along-strike}
+\end{align}
+Subtracting \eqref{eq:initial-balance-along-strike} from
+\eqref{eq:perturbed-balance-along-strike} gives
+\begin{flalign}\label{eq:diff-balance-along-strike}
+&[\tau_b (x,t)- \tau_b (x,0) ] + \frac{\mu'}{\pi} \int_{-\infty}^{+\infty} \frac{\delta'(\xi,t)}{\xi-x} \,\mathrm{d}\xi = \nonumber \\
+&\sigma_b(x) \left(
+a \left[
+\ln \frac{v_0 + \Delta v(x,t)}{v^{*}} - \ln \frac{v_0}{v^{*}}
+\right] +
+b \left[
+\ln \frac{v^{*} \left(\theta_0 + \Delta\theta(x,t)\right)}{D_c} -
+\ln \frac{v^{*} \theta_0}{D_c}
+\right]
+\right).
+\end{flalign}
+In the limit $t \to 0$, the bracketed terms can be replaced by their time
+derivatives:
+\begin{flalign}
+&\lim_{t\to 0}[\tau_b (x,t)- \tau_b (x,0)] = \frac{\partial \tau_b}{\partial t}(x,0) \times \mathrm{d}t, \nonumber \\
+&\lim_{t\to 0} \frac{\mu'}{\pi} \int_{-\infty}^{+\infty} \frac{\delta'(\xi,t)}{\xi-x} \,\mathrm{d}\xi = \frac{\mu'}{\pi} \int_{-\infty}^{+\infty} \frac{v'(\xi,0)}{\xi-x} \,\mathrm{d}\xi \times \mathrm{d}t \nonumber \\
+&\phantom{\lim_{t\to 0} \frac{\mu'}{\pi} \int_{-\infty}^{+\infty} \frac{\delta'(\xi,t)}{\xi-x} \,\mathrm{d}\xi}
+=  \frac{\mu'}{\pi} \int_{-\infty}^{+\infty} \frac{v_0'(\xi) + \Delta v'(\xi,0)}{\xi-x} \,\mathrm{d}\xi \times \mathrm{d}t, \nonumber \\
+& \lim_{t\to 0} a \left[
+\ln \frac{v_0 + \Delta v(x,t)}{v^{*}} - \ln \frac{v_0}{v^{*}}
+\right] = \frac{a}{v_0(x)} \frac{\partial \Delta v}{\partial t }(x,0) \times \mathrm{d}t, \nonumber \\
+& \lim_{t\to 0} b \left[
+\ln \frac{v^{*} \left(\theta_0 + \Delta\theta(x,t)\right)}{D_c} -
+\ln \frac{v^{*} \theta_0}{D_c}
+\right] = \frac{b}{\theta_0} \frac{\partial \Delta \theta}{\partial t }(x,0) \times \mathrm{d}t.
+\end{flalign}
+Substituting these relations into \eqref{eq:diff-balance-along-strike} gives
+the following differential equation for the time derivatives of the
+perturbations, $\frac{\partial \Delta v}{\partial t }$ and
+$\frac{\partial \Delta \theta}{\partial t }$:
+\begin{multline}\label{eq:diff-balance-along-strike-with-ini}
+	\frac{\partial \tau_b}{\partial t}(x,0) +  \frac{\mu'}{\pi} \int_{-\infty}^{+\infty} \frac{v_0'(\xi) + \Delta v'(\xi,0)}{\xi-x} \,\mathrm{d}\xi \\ = \sigma_b(x) \left(
+	\frac{a}{v_0(x)} \frac{\partial \Delta v}{\partial t }(x,0) +
+	\frac{b}{\theta_0} \frac{\partial \Delta \theta}{\partial t }(x,0)
+	\right).
+\end{multline}
+When the perturbations vanish,
+\begin{equation}\label{eq:initial-condition-along-strike}
+	\frac{\partial \tau_b}{\partial t}(x,0) +  \frac{\mu'}{\pi} \int_{-\infty}^{+\infty} \frac{v_0'(\xi)}{\xi-x} \,\mathrm{d}\xi =0,
+\end{equation}
+which provides the initial condition of the system. Subtracting
+\eqref{eq:initial-condition-along-strike} from
+\eqref{eq:diff-balance-along-strike-with-ini} gives the following equation for
+the perturbations:
+\begin{equation}\label{eq:stability-equilib-along-strike}
+	 \frac{\mu'}{\pi} \int_{-\infty}^{+\infty} \frac{\Delta v'(\xi,0)}{\xi-x} \,\mathrm{d}\xi = \sigma_b(x) \left(
+	\frac{a}{v_0(x)} \frac{\partial \Delta v}{\partial t }(x,0) +
+	\frac{b}{\theta_0} \frac{\partial \Delta \theta}{\partial t }(x,0)
+	\right).
+\end{equation}
+Note the similarity between \eqref{eq:stability-equilib-along-strike} for the
+fault and \eqref{eqmotion_perturb} for the spring-slider: perturbing the
+frictional relations leads to very similar equations, the main difference
+being the spring stiffness term $-k \Delta v$ versus the boundary integral
+$\frac{\mu'}{\pi} \int_{-\infty}^{+\infty} \frac{\Delta v'(\xi,0)}{\xi-x} \,\mathrm{d}\xi$.
+This similarity between the governing equations allows us to obtain the
+elastic stability of different fault \term{configurations}. A differential
+equation for the perturbation of the state variable can also be obtained:
+\begin{flalign}\label{eq:stability-state-along-strike}
+	&\frac{\partial \theta}{\partial t}(x,0)
+	= \frac{\partial \left(\theta_0(x) + \Delta \theta(x,t)\right)}{\partial t}(x,0)
+	= \frac{\partial \Delta \theta(x,t)}{\partial t}(x,0) \nonumber \\
+	&\phantom{{}=\;}= 1-\frac{\left(v_0(x)+\Delta v(x,t)\right)\left(\theta_0(x)+\Delta \theta(x,t)\right)}{D_c} \nonumber \\
+	&\phantom{{}=\;}\simeq -\frac{\Delta v(x,t)}{v_0(x)}-\frac{\Delta \theta(x,t)}{\theta_0(x)}, &
+\end{flalign}
+where we have used $v_0 \theta_0 = D_c$ and kept only first-order terms. We
+now carry out the stability analysis of the system
+\eqref{eq:stability-equilib-along-strike} and
+\eqref{eq:stability-state-along-strike}. To solve it, the perturbations are
+expanded on the eigenfunctions $e^{st}$; this expansion is analogous to a
+Laplace transform of $\Delta v(x,t)$:
+\begin{align*}
+	\Delta v(x,t) &= V(x) e^{st}, \\
+	\Delta \theta(x,t) &= \Theta(x) e^{st}.
+\end{align*}
+Differentiating these two functions gives
+\begin{align*}
+	\Delta \dot{v}(x,t) &= sV(x) e^{st}, \\
+	\Delta \dot{\theta}(x,t) &= s\Theta(x) e^{st}.
+\end{align*}
+Substituting the perturbed quantities into
+\eqref{eq:stability-equilib-along-strike} and
+\eqref{eq:stability-state-along-strike} gives
+\begin{flalign}
+	&\frac{\mu'}{\pi} \int_{-\infty}^{+\infty} \frac{V'(\xi)}{\xi-x} \,\mathrm{d}\xi = \sigma_b(x) \left(
+	\frac{a\, s\, V(x)}{v_0(x)}  +
+	\frac{b\, s\, \Theta(x)}{\theta_0}
+	\right), \label{eq:pert-equilib-along-strike}  \\
+	&s \Theta(x) =  -\frac{V(x)}{v_0(x)}-\frac{\Theta(x)}{\theta_0(x)}. \label{eq:pert-state-along-strike}
+\end{flalign}
+From \eqref{eq:pert-state-along-strike},
+$\Theta(x) = -\frac{V(x)}{v_0(x)}\frac{\theta_0(x)}{s\theta_0(x)+1}$,
+and substituting this into \eqref{eq:pert-equilib-along-strike} gives the
+characteristic equation
+\begin{equation}\label{eq:eigen-equation-along-strike}
+	\frac{1}{\pi} \int_{-\infty}^{+\infty} \frac{V'(\xi)}{\xi-x} \,\mathrm{d}\xi =\frac{b\, \sigma_b(x)}{\mu'} \frac{V(x)}{v_0(x)} \left[ \frac{a}{b} s - \frac{s}{s\theta_0+1}\right].
+\end{equation}
+An important point must now be noted. The integral
+$\frac{1}{\pi} \int_{-\infty}^{+\infty} \frac{V'(\xi)}{x-\xi} \,\mathrm{d}\xi$
+is the \term{Hilbert transform} of $V'(x)$. The Hilbert transform has two
+important properties, given below.
+
+\begin{remark}[Properties of the Hilbert transform]
+	If $V(x)$ has \textbf{compact support}, its Hilbert transform
+	$\mathcal{H}(V)$ has two important properties:
+	\begin{enumerate}
+		\item $(\mathcal{H}(V))'=\mathcal{H}(V')$;
+		\item $\mathcal{H}(\mathcal{H}(V))=-V$.
+	\end{enumerate}
+\end{remark}
+
+Using these properties, the eigenvalue equation
+\eqref{eq:eigen-equation-along-strike} can be transformed into a second-order
+differential equation for $V(x)$. Rearranging
+\eqref{eq:eigen-equation-along-strike} as
+\begin{equation*}
+	- \mathcal{H}(V') =\frac{b\, \sigma_b(x)}{\mu' v_0(x)} \left[ \frac{a}{b} s - \frac{s}{s\theta_0+1}\right] V(x) = -\kappa V(x),
+\end{equation*}
+we have
+\begin{flalign*}
+	&\mathcal{H}(V') = \mathcal{H}(V)'=\kappa V, \\
+	&\mathcal{H}(\mathcal{H}(V)') = \mathcal{H}(\mathcal{H}(V))' = \kappa \mathcal{H}(V), \\
+	&\mathcal{H}(\mathcal{H}(V))''=-V''=\kappa \mathcal{H}(V)'=\kappa \times \kappa V = \kappa^2 V.
+\end{flalign*}
+We thus arrive at the eigenvalue equation $V''+\kappa^2 V = 0$, whose
+solutions are $\sin \kappa x$ and $\cos \kappa x$. Substituting this solution
+into \eqref{eq:eigen-equation-along-strike} gives
+\begin{equation}
+	 \frac{a\, \sigma_b(x)\, s}{\mu' v_0(x)}   - \frac{b\, \sigma_b(x)}{\mu' v_0(x)} \frac{s}{s\theta_0+1}  + \kappa  =0,
+\end{equation}
+which leads to the eigenvalue equation
+\begin{equation}\label{eq:eigenvalue-along-strike}
+	a\, \sigma_b(x)\, s^2 + \left( (a-b)\, \sigma_b(x) \frac{v_0(x)}{D_c} +\kappa\, \mu'\, v_0(x) \right) s + \frac{\kappa\, \mu'\, v_0(x)^2}{D_c} =0.
+\end{equation}
+Note the similarity between \eqref{eq:eigenvalue-along-strike} and
+\eqref{eigenfunction}. As for \eqref{eigenfunction}, the critical value
+follows from
+\begin{equation}
+	 (a-b)\, \sigma_b(x)\, \frac{v_0(x)}{D_c} +\kappa_c\, \mu'\, v_0(x) = 0,
+\end{equation}
+which gives $\kappa_c = \frac{(b-a)\,\sigma_b(x)}{\mu' D_c}$. When this value
+of $\kappa_c$ is used in the eigenfunctions of the problem, $\sin \kappa x$ or
+$\cos \kappa x$, it yields an oscillation with wavelength
+$\lambda_c=\frac{2\pi}{\kappa_c}$:
+\begin{equation}
+	\lambda_{b-a} = \frac{2\pi\, \mu' \, D_c}{(b-a)\, \sigma_b}.
+\end{equation}
+
+Had we used the no-healing approximation, the critical wavelength would have
+been
+\begin{equation}
+	\lambda_{b} = \frac{2\pi\, \mu' \, D_c}{b\, \sigma_b}.
+\end{equation}
+
+\section{Instability on a finite fault}
+
+% To be written.

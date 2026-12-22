@@ -1,0 +1,99 @@
+\documentclass[12pt]{article}
+
+% ---------------------------------------------------------------
+% This document requires XeLaTeX (or LuaLaTeX with luabidi) plus
+% the xepersian package to render the Persian (Farsi) text and
+% correct right-to-left layout.
+%
+% Compile with:  xelatex explanation_eq52.tex   (NOT pdflatex)
+%
+% IMPORTANT: amsmath/amssymb must be loaded BEFORE xepersian. The
+% bidi package (loaded internally by xepersian) refuses to work if
+% amsmath is loaded after it, and throws "Undefined control sequence"
+% errors inside every equation environment as a result.
+% ---------------------------------------------------------------
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{xepersian}
+\settextfont{XB Niloofar}
+
+\title{توضیح استخراج ضریب $\dfrac{1}{jk}$ از تابع پتانسیل $\Psi$ در دستگاه استوانه‌ای}
+\author{بر اساس مقالهٔ G. Müller, ``The reflectivity method: a tutorial'', J. Geophys. (1985) 58:153--174, ص.~۱۶۱، رابطهٔ (۵۲)}
+\date{}
+
+\begin{document}
+	\maketitle
+	
+	\section{صورت‌بندی مسئله}
+	
+	در دستگاه مختصات استوانه‌ای، رابطهٔ جابه‌جایی $u_z$ بر حسب پتانسیل‌ها [رابطهٔ (۶) مقاله] چنین است:
+	
+	\begin{equation}
+		u_z = \phi_{,z} - \Psi_{,rr} - \frac{1}{r}\Psi_{,r} - \frac{1}{r^2}\Psi_{,\varphi\varphi}.
+		\label{eq:uz-cyl}
+	\end{equation}
+	
+	پتانسیل $\Psi$ به‌صورت زیر است [رابطهٔ (۵۲)]:
+	
+	\begin{equation}
+		\Psi_i = \begin{Bmatrix}\cos l\varphi \\ \sin l\varphi\end{Bmatrix} J_l(kr)\big[C_i\, e^{-jl_i'(z-z_i)} + D_i\, e^{+jl_i'(z-z_i)}\big],
+		\label{eq:psi-raw}
+	\end{equation}
+	
+	که در آن $J_l(kr)\{\cos l\varphi,\sin l\varphi\}$ در معادلهٔ هلمهولتز افقی صدق می‌کند و $k$ عدد موج افقی است.
+	
+	\section{چرا یک عامل $k$ اضافه پدیدار می‌شود؟}
+	
+	چون تابع $J_l(kr)\{\cos l\varphi,\sin l\varphi\}$ جواب معادلهٔ هلمهولتز دوبعدی است، داریم:
+	
+	\begin{equation}
+		\Psi_{,rr} + \frac{1}{r}\Psi_{,r} + \frac{1}{r^2}\Psi_{,\varphi\varphi} = -k^2\,\Psi.
+		\label{eq:helmholtz}
+	\end{equation}
+	
+	با جای‌گذاری \eqref{eq:helmholtz} در \eqref{eq:uz-cyl}:
+	
+	\begin{equation}
+		u_z = \phi_{,z} + k^2\,\Psi.
+		\label{eq:uz-cyl-simplified}
+	\end{equation}
+	
+	اکنون این را با فرم متناظر در دستگاه دکارتی [رابطهٔ (۲) مقاله] مقایسه می‌کنیم:
+	
+	\begin{equation}
+		u_z = \phi_{,z} + \psi_{,x}.
+		\label{eq:uz-cart}
+	\end{equation}
+	
+	در حالت دکارتی، وابستگی افقی به‌صورت $e^{-jkx}$ است، پس مشتق‌گیریِ یک‌مرتبه‌ای فقط یک ضریب $-jk$ تولید می‌کند:
+	
+	\begin{equation}
+		u_z = \phi_{,z} - jk\,\psi.
+		\label{eq:uz-cart-simplified}
+	\end{equation}
+	
+	با مقایسهٔ \eqref{eq:uz-cyl-simplified} و \eqref{eq:uz-cart-simplified} مشخص می‌شود که تفاوت اصلی دو دستگاه در همین‌جاست: در حالت دکارتی $\psi$ با ضریب $jk$ (توان اول) وارد $u_z$ می‌شود، اما در حالت استوانه‌ای $\Psi$ با ضریب $k^2$ (توان دوم) ظاهر می‌شود. علت این تفاوت، شکل ساخت پتانسیل بردار است: در دکارتی $\mathbf u = \operatorname{grad}\phi + \operatorname{rot}(\mathbf e_y\psi) + \mathbf e_y u_y$ [رابطهٔ (۳)]، یعنی $\psi$ فقط یک مرتبه مشتق (یک $\operatorname{rot}$) می‌خورد؛ در حالی‌که در استوانه‌ای $\mathbf u = \operatorname{grad}\phi + \operatorname{rot\,rot}(\mathbf e_z\Psi) + \operatorname{rot}(\mathbf e_z\chi)$ [رابطهٔ (۵)]، یعنی $\Psi$ دو مرتبه مشتق ($\operatorname{rot\,rot}$) می‌خورد و همین یک مرتبهٔ اضافیِ $k$ را در $u_z$ پدید می‌آورد.
+	
+	\section{هدف از استخراج ضریب $1/(jk)$}
+	
+	برای اینکه معادلات جبری حاکم بر ضرایب $A_i, B_i, C_i, D_i$ در حالت استوانه‌ای (که از شرایط مرزی پیوستگی تنش و جابه‌جایی به دست می‌آیند) دقیقاً همان فرم معادلات دکارتی [رابطهٔ (۱۹) و شرایط مرزی (۸a,b)] را داشته باشند، باید این یک مرتبه ضریب اضافیِ $k$ جبران شود. به همین دلیل، در رابطهٔ (۵۲)، ضریب $\dfrac{1}{jk}$ از $\Psi$ بیرون کشیده می‌شود:
+	
+	\begin{equation}
+		\Psi_i = \begin{Bmatrix}\cos l\varphi \\ \sin l\varphi\end{Bmatrix} J_l(kr)\,\frac{1}{jk}\big[C_i\, e^{-jl_i'(z-z_i)} + D_i\, e^{+jl_i'(z-z_i)}\big].
+		\label{eq:psi-factored}
+	\end{equation}
+	
+	اکنون وقتی این عبارت را در رابطهٔ \eqref{eq:uz-cyl-simplified} جای‌گذاری کنیم:
+	
+	\begin{equation}
+		u_z = \phi_{,z} + k^2 \cdot \frac{1}{jk}\big[\,\cdots\,\big] = \phi_{,z} + \frac{k}{j}\big[\,\cdots\,\big] = \phi_{,z} - jk\big[\,\cdots\,\big],
+	\end{equation}
+	
+	که دقیقاً همان ضریب $-jk$ در معادلهٔ دکارتی \eqref{eq:uz-cart-simplified} است (با توجه به $1/j = -j$).
+	
+	\section{نتیجه}
+	
+	پس از این تفکیک، دستگاه معادلات جبری‌ای که ضرایب $A_i, B_i, C_i, D_i$ در حالت استوانه‌ای از آن به دست می‌آیند [بر پایهٔ شرایط مرزی (۹a,b)]، عیناً با دستگاه معادلات موج تخت در رابطهٔ (۱۹) یکسان می‌شود. در نتیجه، ماتریس‌های بازتاب و عبور $R^{d,u}$ و $T^{d,u}$ که در بخش ۳ مقاله برای امواج تخت (جدول‌های ۱ و ۲) مشتق شده بودند، بدون هیچ اشتقاق مجددی مستقیماً برای سنتز میدان موج چشمهٔ نقطه‌ای در دستگاه استوانه‌ای قابل استفاده‌اند [نگاه کنید به متن زیر رابطهٔ (۵۲)]. این دقیقاً همان مزیت محاسباتیِ روش بازتابندگی است که نویسنده به آن اشاره می‌کند.
+	
+\end{document}

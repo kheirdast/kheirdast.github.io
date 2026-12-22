@@ -1,0 +1,260 @@
+\chapter{انتگرال سامرفلد}
+
+\section{حل معادله موج در دستگاه استوانه‌ای  برای چشمه‌ی نقطه‌ای حجمی}
+
+موج حجمی کروی توسط چشمه‌ی حجمی نقطه‌ای در ارتفاع $h$ بالاتر از محیط لایه لایه تولید می‌شود. تابع پتانسیل این چشمه  به صورت زیر است:
+
+\begin{equation}
+	\phi_{1e} = \frac{1}{R} \exp\!\left[\, i\omega\!\left(t - \frac{R}{\alpha}\right)\right]
+\end{equation}
+
+
+که در آن $R^2=r^2+(z+h)^2$ می‌باشد. به علت تقارن مسئله حول محور $z$ از دستگاه استوانه‌ای $(r,\theta,z)$ استفاده می‌کنیم. معادله‌ی دیفرانسیل انتشار موج برای تابع پتانسیل در لایه‌ی $j$ام به صورت زیر است:
+
+\begin{flalign}\label{eq:P-wave-spherical}
+	\frac{\partial^2\phi_j}{\partial r^2} +
+	\frac{1}{r} \frac{\partial \phi_j}{\partial r}+
+	\frac{\partial^2\phi_j}{\partial z^2} =
+	\frac{1}{\alpha_j^2} \frac{\partial^2\phi_j}{\partial t^2}
+\end{flalign}
+
+یادآوری می‌شود که اپراتور لاپلاسین $\nabla^2$ در دستگاه مختصات استوانه‌ای به صورت زیر است:
+
+\begin{flalign}\label{eq:nabla2-spherical}
+	\nabla^2 \phi = \frac{1}{r} \frac{\partial}{\partial r} \left(
+	r \frac{\partial \phi}{\partial r} \right)+ \frac{1}{r^2} \frac{\partial^2 \phi}{\partial \theta^2} + 
+	\frac{\partial^2\phi}{\partial z^2}
+\end{flalign}
+
+به علت تقارن مسئله حول نسبت به $\theta$ (در هر $\theta$ مقدار $\phi$ یکسان است، از این‌رو می‌توان گفت مسئله مستقل از $\theta$ است و مشتقات نسبت به این متغیر برابر صفر است.) بنابراین معادله انتشار موج در دستگاه استوانه‌ای به صورت درمی‌آید:
+
+\begin{flalign}\label{eq:wave-equation-cylinrical}
+	\nabla^2 \phi = \frac{1}{r} \frac{\partial}{\partial r} \left(
+	r \frac{\partial \phi}{\partial r} \right)+ \frac{\partial^2\phi}{\partial z^2} = \frac{1}{\alpha^2} \frac{\partial^2\phi_j}{\partial t^2}
+\end{flalign}
+
+معادله‌ی دیفرانسیل با مشتقات جزئی~\ref{eq:wave-equation-cylinrical} را می‌خواهیم به روش جداسازی متغیرها حل کنیم. برای این منظور فرض می‌کنیم که:
+
+\begin{equation}\label{eq:separation-of-variables-Phi}
+	\phi(r,z,t) = \Phi(r) Z(z) T(t)
+\end{equation}
+با جایگذاری~\ref{eq:separation-of-variables-Phi} در \ref{eq:wave-equation-cylinrical} خواهیم داشت:
+
+
+\begin{equation*}
+\frac{\partial^2 \Phi(r)}{\partial r^2} Z(z) T(t)
++\frac{1}{r}\frac{\partial \Phi(r)}{\partial r} Z(z) T(t)
++\frac{\partial^2 Z(z)}{\partial z^2}\Phi(r) T(t)
+=
+\frac{1}{\alpha^2}
+\frac{\partial^2 T(t)}{\partial t^2}
+\Phi(r) Z(z)
+\end{equation*}
+
+طرفین معادله را بر $\Phi(r) Z(z) T(t)$  تقسیم می‌کنیم.
+\begin{equation}
+	\frac{\frac{d^2\Phi(r)}{dr^2} + \frac{1}{r}\frac{d\Phi(r)}{dr}}{\Phi(r)} 
+	+ \frac{\frac{d^2Z(z)}{dz^2}}{Z(z)} 
+	= \frac{\frac{1}{\alpha^2}\frac{\partial^2 T(t)}{\partial t^2}}{T(t)} 
+	= -k^2
+\end{equation}
+این معادله منجر به روابط ذیل می‌شود.
+\begin{align}
+	\frac{\frac{d^2\Phi(r)}{dr^2} + \frac{1}{r}\frac{d\Phi(r)}{dr}}{\Phi(r)} + \frac{\frac{d^2Z(z)}{dz^2}}{Z(z)} &= -k^2  \label{eq:wave-Phi-Z}\\
+	\frac{1}{\alpha^2}\frac{\partial^2 T(t)}{\partial t^2} + k^2 T(t) &= 0 \label{eq:wave-T}
+\end{align}
+
+حل معادله \ref{eq:wave-T} به صورت زیر است:
+\begin{align}
+	\frac{\partial^2 T(t)}{\partial t^2} &= -k^2\alpha^2 T(t) \\[10pt]
+	T &= \mathrm{e}^{ik\alpha t} \label{eq:T-fundamental-solution}
+\end{align}
+که در آن $\mathrm{e}^{ik\alpha t}$ یک حل اساسی برای تابع $T(t)$ است. رابطه‌ی  \ref{eq:wave-Phi-Z} را می‌توان به صورت زیر تبدیل کرد:
+
+\begin{equation}\label{eq:separation-r-z}
+	\frac{\frac{d^2\Phi(r)}{dr^2} + \frac{1}{r}\frac{d\Phi(r)}{dr}}{\Phi(r)} = -k^2 - \frac{\frac{d^2Z(z)}{dz^2}}{Z(z)} = -l^2 
+\end{equation}
+
+در معادله‌ی~\ref{eq:separation-r-z}، چون یک سمت معادله فقط تابعی از $r$ و سمت دیگر فقط تابعی از $z$ می‌باشد، و این دو مساوی با یکدیگر هستند، تنها حالت قابل قبول برای $l$ اسکالر بودن آن و عدم وابستگی آن به هر کدام از متغیرهای $r$ یا $z$ است. رابطه‌ی~\ref{eq:separation-r-z} به دو معادله ذیل منجر خواهد شد:
+
+\begin{align}
+	\frac{d^2\Phi(r)}{dr^2} + \frac{1}{r}\frac{d\Phi(r)}{dr} + l^2\Phi(r) &= 0 \label{eq:partial-Phi} \\[10pt]
+	\frac{d^2Z(z)}{dz^2} + (k^2 - l^2)Z(z) &= 0 \label{eq:partial-Z}
+\end{align}
+حل معادله‌ی~\ref{eq:partial-Z} به صورت زیر است:
+\begin{equation}\label{eq:solution-Z}
+Z(z) = \mathrm{e}^{\pm i\sqrt{k^2 - l^2}\, z}	
+\end{equation}
+
+در طرفین رابطه‌ی~\ref{eq:partial-Phi}، یک $r^2$ ضرب می‌کنیم.
+\begin{equation*}
+r^2\frac{d^2\Phi(r)}{dr^2} + r\frac{d\Phi(r)}{dr} + r^2 l^2\Phi(r) = 0 	
+\end{equation*}
+
+حال، در معادله اخیر تغییر متغیر $R=lr$ را اعمال می‌کنیم، در نتیجه
+$\frac{d\Phi}{dr} = \frac{d\Phi}{dR}\underbrace{\frac{dR}{dr}}_{l}$
+و 
+$\frac{d^2\Phi}{dr^2} = l^2\frac{d^2\Phi}{dR^2}$.
+
+ تغییر متغیرهای فوق رابطه‌ی~\ref{eq:partial-Phi} را به شکل زیر در می‌آورد
+
+\begin{equation}\label{eq:partial-Phi-R}
+	r^2 l^2 \frac{\mathrm{d}^2\Phi}{\mathrm{d}R^2}
+	+ \frac{R}{l}\times l \times \frac{\mathrm{d}\Phi}{\mathrm{d}R}
+	+ r^2 l^2\,\Phi(r) = 0
+\end{equation}
+و در نتیجه فرم نهایی~\ref{eq:partial-Phi-R} به صورت زیر خواهد شد:
+
+\begin{equation}\label{eq:partial-Phi-Bessel}
+	R^2 \frac{\mathrm{d}^2\Phi}{\mathrm{d}R^2}
+	+ R \frac{\mathrm{d}\Phi}{\mathrm{d}R}
+	+ R^2 \Phi(r) = 0
+\end{equation}
+معادله‌ی \ref{eq:partial-Phi-Bessel} دیفرانسیل بِسِل\LTRfootnote{Bessel}
+ از مرتبه‌ی صفر است که حل آن به صورت زیر است:
+ 
+ \begin{equation}
+ 	\Phi = J_0(R) = J_0(lr)
+ \end{equation}
+
+یکبار دیگر نتایج به دست آمده برای $\Phi(r)$، $Z(z)$ و $T(t)$ را می‌نویسیم:
+
+
+\begin{align*}
+	T &= \mathrm{e}^{\, ik\alpha t} \\
+	Z(z) &= \mathrm{e}^{\, \pm i\left(k^2 - l^2\right)^{\frac{1}{2}} z} \\
+	\Phi &= J_0(lr)
+\end{align*}
+
+با فرض $\omega=k \alpha$ و $k^2-l^2=p^2$ رابطه‌ی زیر بین $\omega$، $p$ و $l$ برقرار خواهد بود:
+
+\begin{equation}
+	\frac{\omega^2}{\alpha^2} - l^2 = p^2
+\end{equation}
+که در $l$ عدد موج افقی و $k$ عدد موج قائم است و با توجه به رابطه‌ی فوق، $p^2 + l^2 = \frac{\omega^2}{\alpha^2}$ که نتیجه‌ی می‌دهد:
+\begin{equation}
+		\Phi(r, z, t) = \mathrm{e}^{\, i\omega t}\, \mathrm{e}^{\, \pm ipz}\, J_0(lr)
+\end{equation}
+
+می‌خواهیم حل معادله موج در دستگاه کروی را بر حسب توابع ویژه در دستگاه مختصات استوانه‌ای بنویسیم، یعنی
+\begin{equation}\label{eq:sommerfeld-def}
+	\frac{1}{R}\, \mathrm{e}^{\, i\omega\left(t - \frac{R}{\alpha}\right)}
+	= \int_{0}^{\infty} g(k)\, J_0(kr)\,
+	\mathrm{e}^{\, il\abs{z}}\, \mathrm{e}^{\, i\omega t}\, \mathrm{d}k
+\end{equation}
+
+می‌دانیم $R^2=r^2+z^2$، اگر $z=0$،
+\begin{equation}\label{eq:sommerfeld-z0}
+	\frac{1}{r}\, \mathrm{e}^{\, i\omega\left(-\frac{r}{\alpha}\right)}
+	= \int_{0}^{\infty} g(k)\, J_0(kr)\, \mathrm{d}k
+\end{equation}
+برای یافتن $g(k)$ باید از تبدیل هنکل\LTRfootnote{Hankel Transform}استفاده کنیم، برای روشن‌تر شدن موضوع به طور کوتاه تبدیل هنکل را شرح می‌دهم. 
+از ریاضیات مهندسی به خاطر داریم با استفاده از تبدیل هنکل می‌توان هر تابع $f(r)$ را می‌توان به صورت حاصل جمع وزن‌دار تعداد نامتناهی از تابع بِسِل نوع 1 $J_{\nu}(kr)$ نوشت. تمامی توابع توابع بِسِل از مرتبه‌ی $\nu$ هستند و در آنها تنها پارامتر $k$ متفاوت است. به عبارت دیگر:
+
+\begin{equation}\label{eq:hankel-inverse}
+	f(r) = \int_{0}^{\infty} F_\nu(k)\, J_\nu(kr)\, k\, \mathrm{d}k
+\end{equation}
+که در آن $F_\nu(k)$ تبدیل هنکل $f(r)$ بوده و برابر است با:
+\begin{equation}\label{eq:hankel-forward}
+	F_\nu(k) = \int_{0}^{\infty} f(r)\, J_\nu(kr)\, r\, \mathrm{d}r
+\end{equation}
+این تبدیل از خاصیت تعامد توابع بسل نتیجه می‌شود:
+\begin{equation}\label{eq:bessel-orthogonality}
+	\int_{0}^{\infty} J_\nu(kr)\, J_\nu(k'r)\, r\, \mathrm{d}r
+	= \frac{\delta(k - k')}{k}
+\end{equation}
+
+بنابراین $g(k)$ را با استفاده از تبدیل هنکل به دست می‌آوریم، چنانچه فرض کنیم $g(k)=kf(k)$، انتگرال~\ref{eq:sommerfeld-z0} به فرم زیر می‌آید:
+
+\begin{equation}
+	\frac{1}{r}\, \mathrm{e}^{\, i\omega\left(-\frac{r}{\alpha}\right)}
+	= \int_{0}^{\infty} k f(k)\, J_0(kr)\, \mathrm{d}k
+	\tag{\ref{eq:sommerfeld-z0} مجدد}
+\end{equation}
+
+\begin{equation}\label{eq:fk-integral}
+	\begin{split}
+		f(k) &= \int_{0}^{\infty} \frac{1}{r}\,
+		\mathrm{e}^{\, i\omega\left(-\frac{r}{\alpha}\right)}
+		\times J_0(kr) \times r\, \mathrm{d}r
+		= \int_{0}^{\infty}
+		\mathrm{e}^{\, i\omega\left(-\frac{r}{\alpha}\right)}
+		\times J_0(kr) \times \mathrm{d}r \\
+		&= \int_{0}^{\infty}
+		\cos\!\left(\frac{\omega r}{\alpha}\right)
+		\times J_0(kr) \times \mathrm{d}r
+		- i\int_{0}^{\infty}
+		\sin\!\left(\frac{\omega r}{\alpha}\right)
+		\times J_0(kr) \times \mathrm{d}r
+	\end{split}
+\end{equation}
+
+از خواص تابع بسل:
+\begin{align}
+	\int_{0}^{\infty}
+	\cos\!\left(\frac{\omega r}{\alpha}\right)
+	\times J_0(kr) \times \mathrm{d}r
+	&=
+	\begin{cases}
+		0 & 0 < k < \dfrac{\omega}{\alpha} \\[8pt]
+		\left(k^2 - \dfrac{\omega^2}{\alpha^2}\right)^{\!-\frac{1}{2}}
+		& k > \dfrac{\omega}{\alpha}
+	\end{cases} \\[10pt]
+	\int_{0}^{\infty}
+	\sin\!\left(\frac{\omega r}{\alpha}\right)
+	\times J_0(kr) \times \mathrm{d}r
+	&=
+	\begin{cases}
+		\left(\dfrac{\omega^2}{\alpha^2} - k^2\right)^{\!-\frac{1}{2}}
+		& 0 < k < \dfrac{\omega}{\alpha} \\[8pt]
+		0 & k > \dfrac{\omega}{\alpha}
+	\end{cases}
+\end{align}
+در نتیجه
+\begin{equation}\label{eq:fk-result}
+	f(k) =
+	\begin{cases}
+		-i\left(\dfrac{\omega^2}{\alpha^2} - k^2\right)^{\!-\frac{1}{2}}
+		= \dfrac{1}{il}
+		& 0 < k < \dfrac{\omega}{\alpha} \\[12pt]
+		\left(k^2 - \dfrac{\omega^2}{\alpha^2}\right)^{\!-\frac{1}{2}}
+		= \dfrac{1}{il}
+		& k > \dfrac{\omega}{\alpha}
+	\end{cases}
+\end{equation}
+دست آخر $g(k)=\frac{k}{il}$. در نهایت~\ref{eq:sommerfeld-def} به صورت زیر در می‌آید:
+
+\begin{equation}
+	\frac{1}{R}\, \mathrm{e}^{\, i\omega\left(t - \frac{R}{\alpha}\right)}
+	= \int_{0}^{\infty} \frac{k}{il}\, J_0(kr)\,
+	\mathrm{e}^{\, il\abs{z}}\, \mathrm{e}^{\, i\omega t}\, \mathrm{d}k
+	\tag{\ref{eq:sommerfeld-def} مجدد}
+\end{equation}
+
+برای این تابع پتانسیل شرایط مرزی را در حدفاصل دو لایه در دستگاه
+مختصات استوانه‌ای می‌نویسیم، در این صورت:
+\begin{itemize}
+	\item $\mathrm{e}^{\, i\omega t}$ در تساوی دو لایه از طرفین حذف می‌شود.
+	\item چون شرط مرزی در تمامی نقاط حدفاصل برقرار است، لذا $k$ در دو
+	لایه یکسان می‌باشد و عبارت $J_0(kr)$ نیز از طرفین حذف می‌گردد.
+	\item عدد موج قائم $l$ در دو لایه متفاوت می‌باشد.
+	\item در این مسئله به جای آنکه عدد موج قائم $l$ را تابعی از
+	$\varphi$ (زاویه‌ی تابش) در نظر بگیریم، $l$ را تابعی از $k$ (عدد موج
+	افقی) در نظر می‌گیریم. با این حساب همه‌چیز بر حسب $k$ محاسبه می‌شود.
+	آنگاه $R_{PP}$ به جای آنکه تابعی از $\varphi$ باشد، تابعی از $k$
+	می‌شود. می‌توان با استفاده از رابطه‌ی
+	$k = \frac{\omega}{\alpha_1}\sin\varphi$، به جای $\varphi$، $k$ را
+	در رابطه‌ی $R_{PP}$ جایگزین کرد. در واقع به جای آنکه
+	$R_{PP}(\omega, \varphi)$ داشته باشیم، $R_{PP}(\omega, k)$ داریم.
+	در این صورت:
+\end{itemize}
+
+\begin{equation}
+	\Phi_{1r} = \int_{0}^{\infty} \frac{k}{il}\,
+	J_0(kr)\,
+	\underbrace{R_{PP}(\omega, k)}_{\text{موجود}}\,
+	\mathrm{e}^{\, i l_1 (z - h)}\, \mathrm{e}^{\, i\omega t}\, \mathrm{d}k
+	\tag{\ref{eq:sommerfeld-def} مجدد}
+\end{equation}
+
+

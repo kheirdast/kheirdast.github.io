@@ -25,14 +25,20 @@ menu:
   - {name: CV, url: /CV.html}
   - {name: Courses, url: /Courses.html}
   - {name: Posts, url: /Posts.html}
-  - {name: Codes, url: "https://github.com/kheirdast"}
+  - {name: Codes, url: /Codes.html}
   - {name: Contact, url: /Contact.html}
   - {name: فارسی, url: /Persian.html, lang: fa}
 
 permalink: /posts/:title.html
 future: true
 plugins: [jekyll-feed, jekyll-sitemap]
-exclude: [README.md]
+# The LaTeX sources stay in the repository but are not published on the site
+exclude:
+  - README.md
+  - courses/frictional-instability/source
+  - courses/discrete-wavenumber/source
+  - courses/radiation-damping/source
+  - persian/theory-of-wave-propagation/source
 defaults:
   - scope: {path: "", type: pages}
     values: {layout: page}

@@ -1,0 +1,615 @@
+\chapter{توابع پتانسیل منتشر شونده از چشمه‌ی نقطه‌ای در دستگاه مختصات استوانه‌ای}\label{chap:point_source}
+
+\section{مقدمه}
+در بخش‌های قبلی، نحوه‌ی انتشار امواج مسطح\LTRfootnote{Plane Wave} را با استفاده از ماتریس‌های بازتاب و انتقال  در یک محیط چند لایه مشاهده کردیم. هنگامی که در یک محیط بی‌نهایت، امواج از یک چشمه‌ی نقطه‌ای منتشر شوند، دیگر نمی‌توان امواج منتشر شده از آن چشمه را با استفاده از توابع پتانسیل مسطح به دست آورد، و به جای آن باید این انتشار را به صورت امواجی کروی، منتشر شونده از آن چشمه‌ی نقطه‌ای در نظر بگیریم. 
+
+اما اگر بخواهیم انتشار امواج کروی را در محیط چند لایه به دست بیاوریم، ضرایب بازتاب و انتقال، قابلیت انتقال آنها را از یک لایه به لایه‌ی دیگر ندارند. به عبارت دیگر معادلات تعادل و سازگاری که منجر به ضرایب بازتاب و انتقال شده است، برای سطوحی افقی نوشته شده بودند. برای حل این مشکل، توابع پتانسیل کروی به دستگاه مختصات استوانه‌ای انتقال داده می‌شود. انتقال توابع پتانسیل ناشی از انتشار امواج نقطه‌ای به دستگاه مختصات استوانه‌ای مسئله‌ای کلاسیک است، که توسط روشی به نام انتگرال سامرفلد\LTRfootnote{Sommerfeld} صورت می‌پذیرد. در این فصل قصد داریم که ضرایب توابع پتانسیل انتشار امواج، منتشر شونده از چشمه‌ی نقطه‌ای را در محیط بی‌نهایت، در دستگاه مختصات استوانه‌ای به دست بیاوریم و در فصل‌های آتی، آن را با استفاده از روش ضرایب بازتاب و انتقال در یک محیط چند لایه منتشر کنیم.   
+\section{معادلات تغییر مکان ناشی از چشمه‌ی نقطه‌ای در دستگاه مختصات استوانه‌ای}
+در فصل قبل، حل استوکس را برای انتشار امواج از یک چشمه‌ی نقطه‌ای به دست آوردیم. با استفاده از ماتریس‌های دوران، می‌توان توابع پتانسیل را به دستگاه مختصات استوانه‌ای انتقال داد. فرض کنید نیروی وارده در چشمه‌ی نفطه‌ای دارای سه مؤلفه‌ی $f_1$، $f_2$ و $f_3$ به ترتیب در جهت $x$، $y$ و $z$ یا به طور معادل، $x_1$، $x_2$ و $x_3$ باشد. در فصل قبل، برای به دست آوردن حل استوکس، نیروی حجمی $\mathbf{f}=X_0(t) \delta(\mathbf{x}) \mathbf{e}_1$ را که یک نیروی واحد در جهت محور $\mathbf{e}_1$ بود را در مبدأ مختصات قرار دادیم. در این فصل به جای آن، نیروی حجمی  $\mathbf{f}=X_0(t) \delta(\mathbf{x}) f_m \delta_{mj} \mathbf{e}_j$ در معادله قرار داده و میدان تغییر مکان تحت اثر نیروی فوق‌الذکر را به دستگاه مختصات استوانه‌ای منتقل می‌کنیم.
+\begin{ntdefinition}
+	\textbf{ماتریس دوران برای انتقال یک بردار از مختصات کارتزین به مختصات قطبی}		
+	اگر در یک دستگاه مختصات کارتزین، امتداد جنوبی-شمالی (جهت مثبت به سمت شمال) را $x$ (با اندیس 1) و امتداد غربی-شرقی (جهت مثبت به سمت شرق) را $y$ (با اندیس 2) بنامیم، یک بردار را که مولفه‌های آن در این دستگاه کارتزین نوشته شده است را می‌توان با استفاده از رابطه‌ی ماتریسی	\ref{eq:rotation_matrix} به دستگاه مختصات قطبی انتقال داد.
+	\begin{equation} \label{eq:rotation_matrix}
+		\begin{bmatrix}
+			u_r \\
+			u_{\phi}
+		\end{bmatrix}=
+		\begin{bmatrix}
+			\cos(\phi) & \sin(\phi)\\
+			-\sin(\phi) & \cos(\phi)
+		\end{bmatrix}
+		\begin{bmatrix}
+			u_x \\
+			u_y
+		\end{bmatrix}
+	\end{equation}
+\end{ntdefinition}
+با استفاده از معادله‌ی \ref{eq:rotation_matrix}، حل استوکس را به شکل زیر می‌توان به دستگاه مختصات قطبی انتقال داد:
+	\begin{equation} \label{eq:rotation_stokes}
+	\begin{bmatrix}
+		u_r \\
+		u_{\phi}
+	\end{bmatrix}=
+	\frac{1}{4\pi \rho}
+	\begin{bmatrix}
+		\cos(\phi) & \sin(\phi)\\
+		-\sin(\phi) & \cos(\phi)
+	\end{bmatrix}
+	\begin{bmatrix}
+       \bigg( \frac{3 \gamma_1 \gamma_j f_j - f_1}{R^3}\bigg) F_3(t)  + (\frac{1}{R \alpha^2}) \gamma_1 f_j \gamma_j F_1(t) + (\frac{1}{R \beta^2}) (f_1-\gamma_1 \gamma_j f_j)  F_2(t)  \\
+ 	   \bigg( \frac{3 \gamma_2 \gamma_j f_j - f_2}{R^3}\bigg) F_3(t)  + (\frac{1}{R \alpha^2}) \gamma_2 f_j \gamma_j F_1(t) + (\frac{1}{R \beta^2}) (f_2-\gamma_2 \gamma_j f_j)  F_2(t)  \\
+	\end{bmatrix}
+\end{equation}
+ 
+که در آن $R$ فاصله‌ی میان چشمه و گیرنده (3 بُعدی) و $r$ فاصله‌ی افقی (در صفحه‌ی افقی $xy$) می‌باشد. بنابراین بین $R$ و $r$ رابطه‌ی $R^2=r^2+z^2$ برقرار است و 
+\begin{equation*}
+	F_1(t)=X_0(t-\frac{R}{\alpha}),	\hspace{1cm} F_2(t)=X_0(t-\frac{R}{\beta}),	\hspace{1cm} F_3(t)=\int_{R/{\alpha}}^{R/{\beta}} \tau X_0(t-\tau)\mathrm{d}\tau
+\end{equation*}
+ در مورد $\cos(\phi)$ و $ \sin(\phi)$ روابط زیر برقرار است:
+\begin{equation}
+	\cos(\phi) = \frac{x}{r}= \frac{x}{R} \times \frac{R}{r} = \gamma_1  \times \frac{R}{r}, \hspace{1cm}  
+	\sin(\phi) = \frac{x}{r}= \frac{y}{R} \times \frac{R}{r} = \gamma_2  \times \frac{R}{r}
+\end{equation}
+%از این روی، رابطه‌ی \ref{eq:rotation_stokes} به شکل زیر نیز نوشته می‌شود:
+%
+%\begin{equation} \label{eq:rotation_stokes_2}
+%	\begin{bmatrix}
+%		u_r \\
+%		u_{\phi}
+%	\end{bmatrix}=
+%	\frac{r}{4\pi \rho R} 
+%	\begin{bmatrix}
+%		 \gamma_1 &  \gamma_2\\
+%		-\gamma_2 &  \gamma_1
+%	\end{bmatrix}
+%	\begin{bmatrix}
+%		\bigg( \frac{3 \gamma_1 \gamma_i f_j - f_1}{R^3}\bigg) F_3(t)  + (\frac{1}{R \alpha^2}) \gamma_1 f_j \gamma_j + (\frac{1}{R \beta^2}) (f_1-\gamma_1 \gamma_j f_j)  F_2(t)  \\
+%		\bigg( \frac{3 \gamma_2 \gamma_i f_j - f_2}{R^3}\bigg) F_3(t)  + (\frac{1}{R \alpha^2}) \gamma_2 f_j \gamma_j + (\frac{1}{R \beta^2}) (f_2-\gamma_2 \gamma_j f_j)  F_2(t)  \\
+%	\end{bmatrix}
+%\end{equation}
+در نتیجه:
+
+\begin{eqnarray} \label{eq:ur}
+	u_r=\frac{1}{4\pi \rho}\bigg\{&  \bigg( 3 \gamma_j f_j \big(\gamma_1 \cos(\phi) + \gamma_2 \sin(\phi) \big) - \big(f_1 \cos(\phi) + f_2 \sin(\phi)\big) \bigg) \frac{F_3(t)}{R^3}  \nonumber \\ & + \frac{1}{R\alpha^2}  \big(\gamma_1 \cos(\phi) + \gamma_2 \sin(\phi)\big) f_j \gamma_j F_1(t) \nonumber \\ & +\frac{1}{R\beta^2} \big( (f_1-\gamma_1 \gamma_j f_j) \cos(\phi) + (f_2-\gamma_2 \gamma_j f_j) \sin(\phi) \big) F_2(t) \bigg\}
+\end{eqnarray}
+در مورد جمله‌ی سوم در رابطه‌ی \ref{eq:ur} نیز می‌توان نوشت:
+
+\begin{equation*}
+(f_1-\gamma_1 \gamma_j f_j) \cos(\phi) + (f_2-\gamma_2 \gamma_j f_j) \sin(\phi)  = \big(f_1 \cos(\phi) + f_2 \sin(\phi)\big) - f_j \gamma_j \big(\gamma_1 \cos(\phi) + \gamma_2 \sin(\phi) \big)
+\end{equation*}
+و
+\begin{eqnarray} \label{eq:uphi}
+	u_{\phi}=\frac{1}{4\pi \rho}\bigg\{&  \bigg( 3 \gamma_j f_j \big(-\gamma_1 \sin(\phi) + \gamma_2 \cos(\phi) \big) - \big(-f_1 \sin(\phi) + f_2 \cos(\phi)\big) \bigg) \frac{F_3(t)}{R^3}  \nonumber \\ & + \frac{1}{R\alpha^2}  \big(-\gamma_1 \sin(\phi) + \gamma_2 \cos(\phi)\big) f_j \gamma_j F_1(t) \nonumber \\ & +\frac{1}{R\beta^2} \big( -(f_1-\gamma_1 \gamma_j f_j) \sin(\phi) + (f_2-\gamma_2 \gamma_j f_j) \cos(\phi) \big) F_2(t) \bigg\}
+\end{eqnarray}
+در رابطه‌ی \ref{eq:uphi} دقت کنید که مقدار $\big(-\gamma_1 \sin(\phi) + \gamma_2 \cos(\phi)\big)$ برابر $0$ است و از هر سه جمله‌ی آن حذف خواهد شد، در نتیجه رایطه‌ی فوق به شکل زیر در خواهد آمد:
+
+\begin{eqnarray} \label{eq:uphi2}
+	u_{\phi}=\frac{1}{4\pi \rho}\bigg\{&  \bigg( - \big(-f_1 \sin(\phi) + f_2 \cos(\phi)\big) \bigg) \frac{F_3(t)}{R^3} +\frac{1}{R\beta^2} \big( -(f_1) \sin(\phi) + (f_2) \cos(\phi) \big) F_2(t) \bigg\}
+\end{eqnarray}
+
+ همچنین برای تغییر شکل قائم $u_z$، همانند مختصات کارتزین داریم:
+\begin{eqnarray}
+u_z = \frac{1}{4\pi \rho} \bigg\{ \bigg( \frac{3 \gamma_3 \gamma_j f_j - f_3}{R^3}\bigg) F_3(t)  + (\frac{1}{R \alpha^2}) \gamma_3 f_j \gamma_j F_1(t) + (\frac{1}{R \beta^2}) (f_3-\gamma_3 \gamma_j f_j)  F_2(t) \bigg\}
+\end{eqnarray}
+با استفاده از رابطه‌ی \ref{eq:rotation_matrix} می‌توان نیروی وارده در چشمه را نیز با مولفه‌های شعاعی $f_r=f_1 \cos(\phi) + f_2 \sin(\phi)$، مماسی $f_{\phi}=-f_1 \sin(\phi) + f_2 \cos(\phi)$ و قائم $f_z=f_3$ نشان داد. در این صورت $f_j \gamma_j= f_r \frac{r}{R} + f_z \frac{z}{R} $ و خواهیم داشت:
+
+\begin{equation*}
+	\gamma_1 \cos(\phi) + \gamma_2 \sin(\phi) = \frac{x^2}{Rr} + \frac{y^2}{Rr} = \frac{r}{R}
+\end{equation*}
+با جایگذاری آن در \ref{eq:ur} خواهیم داشت:
+\begin{eqnarray}
+	u_r=&\frac{1}{4\pi \rho}\bigg\{ \bigg( 3 (f_r \frac{r}{R} + f_z \frac{z}{R}) \frac{r}{R} - f_r \bigg) \frac{F_3(t)}{R^3} + \frac{1}{R\alpha^2}  \frac{r}{R} (f_r \frac{r}{R} + f_z \frac{z}{R}) F_1(t) +\frac{1}{R\beta^2} \big( f_r - \frac{r}{R} (f_r \frac{r}{R} + f_z \frac{z}{R}) \big) F_2(t) \bigg\} \nonumber \\
+	=&\frac{1}{4\pi \rho} \bigg\{ \big( (\frac{3r^2}{R^2} - 1 ) f_r  + \frac{3zr}{R^2} f_z \big) \frac{F_3(t)}{R^3} + \frac{1}{R\alpha^2} \big( \frac{r^2}{R^2} f_r + \frac{rz}{R^2} f_z \big)  F_1(t) + \frac{1}{R\beta^2} \big( (1-\frac{r^2}{R^2}) f_r - \frac{zr}{R^2}\big) F_2(t) \bigg\}
+\end{eqnarray}
+توجه کنید $\frac{3r^2}{R^2} - 1 = \frac{2r^2-z^2}{R^2}$ و $1-\frac{r^2}{R^2}=\frac{z^2}{R^2}$ درنتیجه:
+\begin{eqnarray} \label{eq:ur_2}
+	u_r = \frac{1}{4\pi \rho R^3} \bigg\{ \big( \frac{2r^2-z^2}{R^2} f_r  + \frac{3zr}{R^2} f_z \big) F_3(t) + \frac{1}{\alpha^2} \big( r^2 f_r + rz f_z \big)  F_1(t) + \frac{1}{\beta^2} \big( z^2 f_r - zr f_z \big) F_2(t) \bigg\}
+\end{eqnarray}
+همینطور رابطه‌ی \ref{eq:uphi2} به صورت زیر در می‌آید:
+\begin{eqnarray} \label{eq:uphi3}
+	u_{\phi}=\frac{f_{\phi}}{4\pi \rho R^3}\bigg\{  - F_3(t) +\frac{R^2}{\beta^2}  F_2(t) \bigg\}
+\end{eqnarray}
+و برای مؤلفه‌ی قائم نیز:
+\begin{eqnarray*}
+	u_z = \frac{1}{4\pi \rho} \bigg\{ \bigg( \frac{3 \frac{z}{R} ( f_r \frac{r}{R} + f_z \frac{z}{R}) - f_z}{R^3}\bigg) F_3(t)  + (\frac{1}{R \alpha^2}) \frac{z}{R} ( f_r \frac{r}{R} + f_z \frac{z}{R}) F_1(t) + (\frac{1}{R \beta^2}) (f_z-\frac{z}{R} ( f_r \frac{r}{R} + f_z \frac{z}{R}))  F_2(t) \bigg\}
+\end{eqnarray*}
+که در نهایت به صورت زیر در خواهد آمد:
+\begin{eqnarray*}
+	u_z = \frac{1}{4\pi \rho R^3} \bigg\{ \bigg(  \frac{3zr}{R^2} f_r + ( \frac{3z^2}{R^2} - 1) f_z \bigg) F_3(t)  + \frac{1}{\alpha^2}  ( zr f_r + z^2 f_z ) F_1(t) + \frac{1}{\beta^2} \big( (R^2-z^2) f_z- zr f_r \big)  F_2(t) \bigg\}
+\end{eqnarray*}
+
+توجه کنید که $\frac{3z^2}{R^2} - 1 = \frac{2z^2-r^2}{R^2}$ و $R^2-z^2 = r^2$ است، در نتیجه:
+\begin{eqnarray}\label{eq:uz}
+	u_z = \frac{1}{4\pi \rho R^3} \bigg\{ \bigg(  \frac{3zr}{R^2} f_r + \frac{2z^2-r^2}{R^2} f_z \bigg) F_3(t)  + (\frac{1}{\alpha^2})  ( zr f_r + z^2 f_z ) F_1(t) + (\frac{1}{\beta^2}) \big( r^2 f_z- zr f_r \big)  F_2(t) \bigg\}
+\end{eqnarray}
+
+سه معادله‌ی \ref{eq:ur_2}، \ref{eq:uphi3} و \ref{eq:uz} میدان تغییر مکان، ناشی از نیروی دلبخواه در چشمه‌ی نقطه‌ای را در دستگاه مختصات استوانه‌ای به دست می‌دهند. 
+\section{حالت بار نقطه‌ای هارمونیک}
+فرض کنید تغییرات زمانی بار نقطه‌ای مورد مطالعه‌ی ما به صورت هارمونیک باشد، به عبارت دیگر $X_0(t)=\exp(i\omega t)$، در این حالت سه نیروی 
+
+\begin{equation*}
+	F_1(t)=\exp\big(i\omega(t-\frac{R}{\alpha})\big),	\hspace{1cm} F_2(t)=\exp\big(i\omega(t-\frac{R}{\beta})\big),	\hspace{1cm} F_3(t)=\int_{R/{\alpha}}^{R/{\beta}} \tau \exp\big(i\omega(t-\tau)\big)\mathrm{d}\tau
+\end{equation*}
+در خواهند آمد. می‌خواهیم بدانیم در این حالت، چه توابع پتانسیلی میدان موج  معادلات \ref{eq:ur_2}، \ref{eq:uphi3} و \ref{eq:uz} را نتیجه خواهند داد.
+در معالات فوق دقت کنید که:
+
+\begin{equation*}
+	\hspace{1cm} F_3(t)=\int_{R/{\alpha}}^{R/{\beta}} \underbrace{\tau}_{u} \underbrace{\exp\big(i\omega(t-\tau)\big)}_{\mathrm{d}v}\mathrm{d}\tau =  \frac{-\tau}{i\omega} \exp\big(i\omega(t-\tau)\big) \bigg]_{R/{\alpha}}^{R/{\beta}}+ \int_{R/{\alpha}}^{R/{\beta}}\frac{1}{i\omega} \exp\big(i\omega(t-\tau)\big) \mathrm{d}\tau
+\end{equation*}
+با توجه به $\mathrm{d}v$ در معادله‌ی فوق، $v=\frac{-1}{i\omega} \exp\big(i\omega(t-\tau)\big) $ و در نتیجه:
+
+\begin{eqnarray}
+F_3(t)&=&\frac{-R/\beta}{i\omega} \exp\big( i\omega (t-\frac{R}{\beta})\big) + 
+\frac{R/\alpha}{i\omega} \exp\big( i\omega (t-\frac{R}{\alpha})\big) + \frac{1}{\omega^2} \exp \big( i\omega (t-\tau) \big)\bigg]_{R/{\alpha}}^{R/{\beta}}  \nonumber \\
+&=&\frac{-R/\beta}{i\omega} \exp\big( i\omega (t-\frac{R}{\beta})\big) + 
+\frac{R/\alpha}{i\omega} \exp\big( i\omega (t-\frac{R}{\alpha})\big) \nonumber \\  &+& \frac{1}{\omega^2} \exp \big( i\omega (t-\frac{R}{\beta}) \big) - \frac{1}{\omega^2} \exp \big( i\omega (t-\frac{R}{\alpha}) \big)
+\end{eqnarray}
+در نتیجه برای $u_r$، $u_{\phi}$ و $u_z$ داریم:
+\begin{eqnarray} 
+	u_r &=& \frac{1}{4\pi \rho R^3} \bigg\{ \big( \frac{2r^2-z^2}{R^2} f_r  + \frac{3zr}{R^2} f_z \big) \nonumber \\ &\bigg(&\frac{-R/\beta}{i\omega} \exp\big( i\omega (t-\frac{R}{\beta})\big) + 
+	\frac{R/\alpha}{i\omega} \exp\big( i\omega (t-\frac{R}{\alpha})\big) \nonumber + \frac{1}{\omega^2} \exp \big( i\omega (t-\frac{R}{\beta}) \big) - \frac{1}{\omega^2} \exp \big( i\omega (t-\frac{R}{\alpha})) \bigg) \nonumber \\ &+& \frac{1}{\alpha^2} \big( r^2 f_r + rz f_z \big)  \exp\big(i\omega(t-\frac{R}{\alpha})\big) + \frac{1}{\beta^2} \big( z^2 f_r - zr f_z \big) \exp\big(i\omega(t-\frac{R}{\beta})\big) \bigg\} = \nonumber \\
+	\frac{1}{4\pi \rho R^3} &\bigg\{& 
+	f_r \bigg[ \bigg(\frac{2r^2-z^2}{R^2} (\frac{R/\alpha}{i\omega} - \frac{1}{\omega^2} ) + \frac{r^2}{\alpha^2} \bigg) \exp\bigg(i\omega(t-\frac{R}{\alpha})\bigg) +
+	\bigg( 
+	\frac{2r^2-z^2}{R^2} ( \frac{-R/\beta}{i\omega}  + \frac{1}{\omega^2} )  + \frac{z^2}{\beta^2}
+	\bigg) \exp\bigg(i\omega(t-\frac{R}{\beta})\bigg) 
+	\bigg]
+	 + \nonumber \\
+	 &+&f_z \bigg[ 
+	  \bigg(\frac{3zr}{R^2}  (\frac{R/\alpha}{i\omega} - \frac{1}{\omega^2} ) + \frac{rz}{\alpha^2} \bigg) \exp\bigg(i\omega(t-\frac{R}{\alpha})\bigg) +
+	  	\bigg( 
+	  \frac{3zr}{R^2} ( \frac{-R/\beta}{i\omega}  + \frac{1}{\omega^2} )  - \frac{zr}{\beta^2}
+	  \bigg) \exp\bigg(i\omega(t-\frac{R}{\beta})\bigg) 
+	 \bigg] \bigg\}
+\end{eqnarray}
+
+\begin{eqnarray} \label{eq:ur_harmonic}
+u_r= \frac{1}{4\pi \rho} &\bigg\{& 
+f_r \bigg[ \bigg(\frac{2r^2-z^2}{\alpha R^3} \frac{1}{i\omega} - \frac{2r^2-z^2}{R^4} \frac{1}{\omega^2}  + \frac{r^2}{R^2 \alpha^2} \bigg) \frac{1}{R} \exp\bigg(i\omega(t-\frac{R}{\alpha})\bigg) \nonumber \\ &+&
+\bigg( 
+\frac{2r^2-z^2}{\beta R^3}  \frac{-1}{i\omega}  + \frac{2r^2-z^2}{R^4}  \frac{1}{\omega^2}   + \frac{z^2}{ R^2 \beta^2}
+\bigg) \frac{1}{R} \exp\bigg(i\omega(t-\frac{R}{\beta})\bigg) 
+\bigg]
+\nonumber \\
+&+&f_z \bigg[ 
+\bigg( \frac{3zr}{\alpha R^3} \frac{1}{i\omega} - \frac{3zr}{R^4} \frac{1}{\omega^2} + \frac{rz}{ R^2 \alpha^2} \bigg) \frac{1}{R} \exp\bigg(i\omega(t-\frac{R}{\alpha})\bigg) \nonumber \\ &+&
+\bigg( 
+ \frac{3zr}{\beta R^3} \frac{-1}{i\omega}  +\frac{3zr}{R^4} \frac{1}{\omega^2}   - \frac{rz}{ R^2 \beta^2}
+\bigg)  \frac{1}{R} \exp\bigg(i\omega(t-\frac{R}{\beta})\bigg) 
+\bigg] \bigg\}
+\end{eqnarray}
+
+\begin{eqnarray} 
+	u_{\phi}&=&\frac{f_{\phi}}{4\pi \rho R^3}\bigg\{  - \bigg( 
+	\frac{-R/\beta}{i\omega} \exp\big( i\omega (t-\frac{R}{\beta})\big) + 
+	\frac{R/\alpha}{i\omega} \exp\big( i\omega (t-\frac{R}{\alpha})\big) \nonumber \\  &+& \frac{1}{\omega^2} \exp \big( i\omega (t-\frac{R}{\beta}) \big) - \frac{1}{\omega^2} \exp \big( i\omega (t-\frac{R}{\alpha}) \big)
+	\bigg) +\frac{R^2}{\beta^2}  \exp\bigg(i\omega(t-\frac{R}{\beta})\bigg) \bigg\} \nonumber \\
+	u_{\phi}&=&\frac{f_{\phi}}{4\pi \rho R^3}\bigg\{  
+		\bigg( 
+		-  \frac{R/\alpha}{i\omega} 
+		+  \frac{1}{\omega^2}
+		\bigg)
+		\exp\bigg( i\omega (t-\frac{R}{\alpha})\bigg) 
+		+
+		\bigg(
+		   \frac{R/\beta}{i\omega}
+		-  \frac{1}{\omega^2} 
+		+  \frac{R^2}{\beta^2}
+		\bigg)
+		\exp \bigg( i\omega (t-\frac{R}{\beta}) \bigg)
+	\bigg\} \nonumber \\ 
+	u_{\phi}&=&\frac{f_{\phi}}{4\pi \rho }\bigg\{  
+	\bigg( 
+	\frac{1}{R \alpha} \frac{-1}{i\omega} 
+	+  \frac{1}{R^2} \frac{1}{\omega^2}
+	\bigg)
+	\frac{1}{R} \exp\bigg( i\omega (t-\frac{R}{\alpha})\bigg) 
+	+
+	\bigg(
+	\frac{1}{R \beta} \frac{1}{i\omega}
+	+ \frac{1}{R^2} \frac{-1}{\omega^2} 
+	+  \frac{1}{\beta^2}
+	\bigg)
+	\frac{1}{R} \exp \bigg( i\omega (t-\frac{R}{\beta}) \bigg)
+	\bigg\}
+\end{eqnarray}
+
+\begin{eqnarray} \label{eq:uphi_harmonic}
+	u_z &=& \frac{1}{4\pi \rho R^3} \bigg\{ \bigg(  \frac{3zr}{R^2} f_r + \frac{2z^2-r^2}{R^2} f_z \bigg) \bigg(\frac{-R/\beta}{i\omega} \exp\big( i\omega (t-\frac{R}{\beta})\big) + 
+	\frac{R/\alpha}{i\omega} \exp\big( i\omega (t-\frac{R}{\alpha})\big) \nonumber \\  &+& \frac{1}{\omega^2} \exp \big( i\omega (t-\frac{R}{\beta}) \big) - \frac{1}{\omega^2} \exp \big( i\omega (t-\frac{R}{\alpha}) \big) \bigg)  + (\frac{1}{\alpha^2})  ( zr f_r + z^2 f_z ) \exp\big(i\omega(t-\frac{R}{\alpha})\big) \nonumber \\ &+& (\frac{1}{\beta^2}) \big( r^2 f_z- zr f_r \big)  \exp\big(i\omega(t-\frac{R}{\beta})\big) \bigg\} \nonumber \\
+	&=&  \frac{1}{4\pi \rho R^3} \bigg\{ 
+	f_r
+	\bigg[
+		\bigg(
+	     	\frac{3zr}{R^2} \frac{R/\alpha}{i\omega} - \frac{3zr}{R^2} \frac{1}{\omega^2} + \frac{zr}{\alpha^2}
+		\bigg) 
+	\exp\big( i\omega (t-\frac{R}{\alpha})\big) +
+		\bigg(
+			\frac{3zr}{R^2} \frac{-R/\beta}{i\omega} + \frac{3zr}{R^2} \frac{1}{\omega^2} - \frac{zr}{\beta^2}
+		\bigg) 
+	\exp \big( i\omega (t-\frac{R}{\beta}) \big) 
+	\bigg] \nonumber \\
+	&+& f_z
+	\bigg[
+	\bigg(
+		\frac{2z^2-r^2}{R^2} \frac{R/\alpha}{i\omega} - \frac{2z^2-r^2}{R^2} \frac{1}{\omega^2} + \frac{z^2}{\alpha^2}
+	\bigg)	
+		\exp\big( i\omega (t-\frac{R}{\alpha})\big) \nonumber \\ &+&
+	\bigg(
+		\frac{2z^2-r^2}{R^2} \frac{-R/\beta}{i\omega} + \frac{2z^2-r^2}{R^2} \frac{1}{\omega^2} + \frac{r^2}{\beta^2}
+	\bigg)
+		\exp\big( i\omega (t-\frac{R}{\beta})\big)
+	\bigg]
+	\bigg\}
+\end{eqnarray}
+
+\begin{eqnarray} \label{eq:uz_harmonic}
+	u_z &=& \frac{1}{4\pi \rho} \bigg\{ 
+	f_r
+	\bigg[
+	\bigg(
+	\frac{3zr}{\alpha R^3} \frac{1}{i\omega} - \frac{3zr}{R^4} \frac{1}{\omega^2} + \frac{zr}{R^2 \alpha^2}
+	\bigg) 
+	\frac{1}{R} \exp\big( i\omega (t-\frac{R}{\alpha})\big) +
+	\bigg(
+	\frac{3zr}{\beta R^3} \frac{-1}{i\omega} + \frac{3zr}{R^4} \frac{1}{\omega^2} - \frac{zr}{R^2\beta^2}
+	\bigg) 
+	\frac{1}{R} \exp \big( i\omega (t-\frac{R}{\beta}) \big) 
+	\bigg] \nonumber \\
+	&+& f_z
+	\bigg[
+	\bigg(
+	\frac{2z^2-r^2}{\alpha R^3} \frac{1}{i\omega} - \frac{2z^2-r^2}{R^4} \frac{1}{\omega^2} + \frac{z^2}{R^2 \alpha^2}
+	\bigg)	
+	\frac{1}{R} \exp\big( i\omega (t-\frac{R}{\alpha})\big) \nonumber \\ &+&
+	\bigg(
+	\frac{2z^2-r^2}{\beta R^3} \frac{-1}{i\omega} + \frac{2z^2-r^2}{R^4} \frac{1}{\omega^2} + \frac{r^2}{R^2 \beta^2}
+	\bigg)
+	\frac{1}{R} \exp\big( i\omega (t-\frac{R}{\beta})\big)
+	\bigg]
+	\bigg\}
+\end{eqnarray}
+
+
+\begin{ntdefinition}
+	\textbf{جواب تابع پتانسیل معادله‌ی انتشار موج در حالت تقارن کروی}		
+حالتی را در نظر بگیرید که فقط موج فشاری در محیط وجود دارد، تقارن شعاعی در مسئله داریم و می‌خواهیم جواب خصوصی مسئله‌‌ی انتشار امواج را به دست بیاوریم. در این حالت باید معادله‌ی دیفرانسیلی با مشتقات جزئی زیر را حل کنیم:
+\begin{equation}\label{eq:P-wave}
+	\nabla^2 \Phi = \frac{1}{\alpha^2} \frac{\partial^2 \Phi}{\partial t^2}
+\end{equation} 
+با وجود تقارن کروی، این معادله به صورت زیر و فقط تابعی از یک متغیر $R$ خواهد بود:
+\begin{equation*}
+	\frac{\partial^2 (R\Phi)}{\partial R^2} =\frac{1}{\alpha^2} \frac{\partial^2 (R \Phi)}{\partial t^2}
+\end{equation*}
+این معادله جواب آشنای زیر را دارد:
+\begin{equation*}
+	 R\Phi= \{F(t-\frac{R}{\alpha}) + G(t+\frac{R}{\alpha}) \}
+\end{equation*}
+با توجه به شرط تشعشع (هیچ موجی از بی‌نهایت تابانده نمی‌شود) جمله‌ی دوم امکان پذیر نیست و لکن تابع پتانسیل برابر است با
+
+\begin{equation} \label{eq:spherical_p_potential}
+	\Phi= \frac{1}{R} F(t-\frac{R}{\alpha}) 
+\end{equation}
+\end{ntdefinition}
+
+با توجه به تابع پتانسیل  \ref{eq:spherical_p_potential} در حالت تقارن کروی، علاقه‌مندیم که میدان موج بر حسب توابع 
+
+\begin{equation} \label{eq:spherical_potentials}
+	M_1=\frac{1}{R} \exp(i\omega(t-R/\alpha)), \hspace{3cm} M_2=\frac{1}{R} \exp(i\omega(t-R/\beta))
+\end{equation}
+
+که توابع پتانسیل معادلات انتشار موج از چشمه‌ی نقطه‌ای و با تقارن کروی هستند، بیان شود. برای این منظور باید سه معادله‌ی \ref{eq:ur_2}، \ref{eq:uphi3} و \ref{eq:uz} را با جایگذاری بار هارمونیک نوشته و سپس آن را بر حسب مشتقات $M_1$ و $M_2$ یعنی $\frac{\partial^2 M_{1,2}}{\partial r^2}$، $\frac{\partial^2 M_{1,2}}{\partial r \partial z}$، $\frac{\partial M_{1,2}}{\partial r}$ و $\frac{\partial^2 M_{1,2}}{\partial z^2}$ بیان کنیم. در این صورت، میدان موج مورد نظر ما توسط توابع پتانسیل $M_1$ و $M_2$ تولید خواهد شد. توجه کنید که مشتق $M_1$ و $M_2$ نسبت به مختصات زاویه‌ای $\theta$، به دلیل تقارن برابر صفر است.
+
+در حالت کلی می‌توان توابع پتانسیل \ref{eq:spherical_potentials} را به شکل $M=\frac{1}{R} \exp(i \omega R/v)$ نشان داد.
+
+\begin{eqnarray}
+	\frac{\partial M}{\partial r} &=&- \frac{1}{R^2} \exp(-i \omega R/v ) \frac{r}{R} + \frac{1}{R} \frac{-i\omega}{v} \frac{r}{R} \exp(-i \omega R/v )=  \frac{-rM}{R} \bigg( \frac{1}{R}+\frac{i\omega}{v}\bigg) \\
+	\frac{\partial M}{\partial z} &=&- \frac{z}{R^3} \exp(-i \omega R/v ) + \frac{z}{R^2} \frac{-i\omega}{v} \exp(-i \omega R/v )=  \frac{-zM}{R} \bigg( \frac{1}{R}+\frac{i\omega}{v}\bigg) \\		
+	\frac{\partial^2 M}{\partial r^2} &=& \frac{\partial}{\partial r} \bigg( \frac{-r}{R} \bigg) \times \bigg( \frac{1}{R}+\frac{i\omega}{v}\bigg) \times M +  \frac{-r}{R} \times \frac{\partial}{\partial r} \bigg( \frac{1}{R}+\frac{i\omega}{v}\bigg) \times M +
+	\frac{-r}{R} \times \bigg( \frac{1}{R}+\frac{i\omega}{v}\bigg) \times \frac{\partial M}{\partial r}\\
+	\frac{\partial^2 M}{\partial r \partial z} &=& \frac{\partial}{\partial z} \bigg( \frac{-r}{R} \bigg) \times \bigg( \frac{1}{R}+\frac{i\omega}{v}\bigg) \times M +  \frac{-r}{R} \times \frac{\partial}{\partial z} \bigg( \frac{1}{R}+\frac{i\omega}{v}\bigg) \times M +
+	\frac{-r}{R} \times \bigg( \frac{1}{R}+\frac{i\omega}{v}\bigg) \times \frac{\partial M}{\partial z}\\
+	\frac{\partial^2 M}{\partial z^2} &=& \frac{\partial}{\partial z} \bigg( \frac{-z}{R} \bigg) \times \bigg( \frac{1}{R}+\frac{i\omega}{v}\bigg) \times M +  \frac{-z}{R} \times \frac{\partial}{\partial z} \bigg( \frac{1}{R}+\frac{i\omega}{v}\bigg) \times M +
+	\frac{-z}{R} \times \bigg( \frac{1}{R}+\frac{i\omega}{v}\bigg) \times \frac{\partial M}{\partial z}
+\end{eqnarray}
+
+\begin{ntdefinition}
+	\begin{equation} \label{eq:rond_M_rond_r}
+		\frac{1}{\omega^2} \frac{\partial M}{\partial r} = \frac{-rM}{R} \bigg( \frac{1}{R} \frac{1}{\omega^2}-\frac{1}{v} \frac{1}{i\omega}\bigg)
+	\end{equation}
+\end{ntdefinition}
+
+\begin{eqnarray} \label{eq:rond_M_rond_r2_and_z2}
+	\frac{\partial^2 M}{\partial r^2} &=&  \bigg( \frac{-R-\frac{r}{R}(-r)}{R^2} \bigg) \times \bigg( \frac{1}{R} +\frac{i\omega}{v}\bigg) \times M  \nonumber \\ &+&  \frac{-r}{R} \times \bigg( - \frac{1}{R^2} \frac{r}{R}\bigg) \times M \nonumber \\ &+&
+	\frac{-r}{R} \times \bigg( \frac{1}{R}+\frac{i\omega}{v}\bigg) \times \frac{-r}{R} \bigg( \frac{1}{R}+\frac{i\omega}{v}\bigg) M \\	
+	\frac{\partial^2 M}{\partial r \partial z} &=&  \bigg( \frac{0-\frac{z}{R}(-r)}{R^2} \bigg) \times \bigg( \frac{1}{R} +\frac{i\omega}{v}\bigg) \times M  \nonumber \\ &+&  \frac{-r}{R} \times \bigg( - \frac{1}{R^2} \frac{z}{R}\bigg) \times M \nonumber \\ &+&
+	\frac{-r}{R} \times \bigg( \frac{1}{R}+\frac{i\omega}{v}\bigg) \times \frac{-z}{R} \bigg( \frac{1}{R}+\frac{i\omega}{v}\bigg) M \\	
+	\frac{\partial^2 M}{\partial z^2} &=&  \bigg( \frac{-R-\frac{z}{R}(-z)}{R^2} \bigg) \times \bigg( \frac{1}{R} +\frac{i\omega}{v}\bigg) \times M  \nonumber \\ &+&  \frac{-z}{R} \times \bigg( - \frac{1}{R^2} \frac{z}{R}\bigg) \times M \nonumber \\ &+&
+	\frac{-z}{R} \times \bigg( \frac{1}{R}+\frac{i\omega}{v}\bigg) \times \frac{-z}{R} \bigg( \frac{1}{R}+\frac{i\omega}{v}\bigg) M
+\end{eqnarray}
+
+توجه کنید  $ \frac{-R-\frac{r}{R}(-r)}{R^2}  = \frac{-z^2}{R^3}$،
+$ \frac{-R-\frac{z}{R}(-z)}{R^2}  = \frac{-r^2}{R^3}$
+و
+$\frac{\partial}{\partial z}\bigg(\frac{1}{R}\bigg) = \frac{-1}{R^2} \frac{\partial R}{\partial z}=\frac{-1}{R^2} \frac{z}{R}=\frac{-z}{R^3}$
+
+
+در نتیجه:
+
+\begin{eqnarray} \label{eq:rond_M_rond_r2_2}
+	\frac{\partial^2 M}{\partial r^2} &=&  \bigg\{ \bigg( \frac{-z^2}{R^3} \bigg) \bigg( \frac{1}{R} +\frac{i\omega}{v}\bigg)  +  \frac{r^2}{R^4}  +
+	\frac{r^2}{R^2} \bigg( \frac{1}{R}+\frac{i\omega}{v}\bigg)^2  \bigg\} M  \nonumber \\
+	&=& \bigg\{ \frac{-r^2\omega^2}{R^2v^2} + \frac{2r^2-z^2}{R^3} \frac{i\omega}{v} + \frac{2r^2-z^2}{R^4} \bigg\} \frac{1}{R} \exp(i \omega \frac{R}{v})
+\end{eqnarray}
+
+\begin{ntdefinition}
+\begin{eqnarray} \label{eq:rond_M_rond_r2_3}
+	\frac{1}{\omega^2} \frac{\partial^2 M}{\partial r^2} = \bigg\{ \frac{-r^2}{R^2v^2} + \frac{2r^2-z^2}{R^3 v} \frac{-1}{i\omega} + \frac{2r^2-z^2}{R^4} \frac{1}{\omega^2} \bigg\} \frac{1}{R} \exp(i \omega \frac{R}{v})
+\end{eqnarray}
+	
+\end{ntdefinition}
+
+\begin{eqnarray} \label{eq:rond_M_rond_rz}
+	\frac{\partial^2 M}{\partial r \partial z} &=&  \bigg\{ \bigg( \frac{rz}{R^3} \bigg) \bigg( \frac{1}{R} +\frac{i\omega}{v}\bigg)  +  \frac{rz}{R^4}  +
+	\frac{rz}{R^2} \bigg( \frac{1}{R}+\frac{i\omega}{v}\bigg)^2  \bigg\} M  \nonumber \\
+	&=& \bigg\{ \frac{-rz\omega^2}{R^2v^2} + \frac{3rz}{R^3} \frac{i\omega}{v} + \frac{3rz}{R^4} \bigg\} \frac{1}{R} \exp(i \omega \frac{R}{v})
+\end{eqnarray}
+
+\begin{ntdefinition}
+\begin{eqnarray} \label{eq:rond_M_rond_rz_3}
+	\frac{1}{\omega^2} \frac{\partial^2 M}{\partial r \partial z} = \bigg\{ \frac{-rz}{R^2v^2} + \frac{3rz}{R^3 v} \frac{-1}{i\omega} + \frac{3rz}{R^4} \frac{1}{\omega^2} \bigg\} \frac{1}{R} \exp(i \omega \frac{R}{v})
+\end{eqnarray}
+\end{ntdefinition}
+
+\begin{eqnarray} \label{eq:rond_M_rond_z2_2}
+	\frac{\partial^2 M}{\partial z^2} &=&  \bigg\{ \bigg( \frac{-r^2}{R^3} \bigg) \bigg( \frac{1}{R} +\frac{i\omega}{v}\bigg)  +  \frac{z^2}{R^4}  +
+	\frac{z^2}{R^2} \bigg( \frac{1}{R}+\frac{i\omega}{v}\bigg)^2  \bigg\} M  \nonumber \\
+	&=& \bigg\{ \frac{-z^2\omega^2}{R^2v^2} + \frac{2z^2-r^2}{R^3} \frac{i\omega}{v} + \frac{2z^2-r^2}{R^4} \bigg\} \frac{1}{R} \exp(i \omega \frac{R}{v})
+\end{eqnarray}
+
+\begin{ntdefinition}
+\begin{eqnarray} \label{eq:rond_M_rond_z2_3}
+	\frac{1}{\omega^2} \frac{\partial^2 M}{\partial z^2} =\bigg\{ \frac{-z^2}{R^2v^2} + \frac{2z^2-r^2}{R^3 v} \frac{-1}{i\omega} + \frac{2z^2-r^2}{R^4} \frac{1}{\omega^2} \bigg\} \frac{1}{R} \exp(i \omega \frac{R}{v})
+\end{eqnarray}
+\end{ntdefinition}
+
+برای به دست آوردن پاسخ محیط تحت بارگذاری هارمونیک بر حسب توابع پتانسیل موج در دستگاه مختصات کروی، بیایید معادلات \ref{eq:ur_harmonic}، \ref{eq:uphi_harmonic}
+و \ref{eq:uz_harmonic} را بر حسب مشتقات توابع پتانسیل میدان موج در دستگاه کروی یعنی معادلات \ref{eq:rond_M_rond_r}، \ref{eq:rond_M_rond_r2_3}، \ref{eq:rond_M_rond_rz_3} و \ref{eq:rond_M_rond_z2_3} بنویسیم. 
+
+در معادلات  \ref{eq:ur_harmonic}، \ref{eq:uphi_harmonic}
+و \ref{eq:uz_harmonic} دقت کنید که:
+
+\begin{ntdefinition}
+\begin{eqnarray}
+-\frac{1}{\omega^2} \frac{\partial^2 M_1}{\partial r^2} &=& \bigg(\frac{2r^2-z^2}{\alpha R^3} \frac{1}{i\omega} - \frac{2r^2-z^2}{R^4} \frac{1}{\omega^2}  + \frac{r^2}{R^2 \alpha^2} \bigg) \frac{1}{R} \exp\bigg(i\omega(t-\frac{R}{\alpha})\bigg)  \nonumber \\
+\frac{1}{\omega^2} \frac{\partial^2 M_2}{\partial r^2}+\frac{1}{\beta^2}&=&\frac{1}{\omega^2} \frac{\partial^2 M_2}{\partial r^2} + \frac{r^2}{R^2 \beta^2} + \frac{z^2}{R^2 \beta^2} =
+\bigg( \frac{2r^2-z^2}{\beta R^3}  \frac{-1}{i\omega}  + \frac{2r^2-z^2}{R^4}  \frac{1}{\omega^2}   + \frac{z^2}{ R^2 \beta^2}
+\bigg) \frac{1}{R} \exp\bigg(i\omega(t-\frac{R}{\beta})\bigg) \nonumber \\
+-\frac{1}{\omega^2} \frac{\partial^2 M_1}{\partial r \partial z} &=& 
+\bigg( \frac{3zr}{\alpha R^3} \frac{1}{i\omega} - \frac{3zr}{R^4} \frac{1}{\omega^2} + \frac{rz}{ R^2 \alpha^2} \bigg) \frac{1}{R} \exp\bigg(i\omega(t-\frac{R}{\alpha})\bigg) \nonumber \\
+\frac{1}{\omega^2} \frac{\partial^2 M_2}{\partial r \partial z} &=& 
+\bigg( \frac{3zr}{\beta R^3} \frac{-1}{i\omega}  +\frac{3zr}{R^4} \frac{1}{\omega^2}   - \frac{rz}{ R^2 \beta^2} \bigg)  \frac{1}{R} \exp\bigg(i\omega(t-\frac{R}{\beta})\bigg) \nonumber \\
+-\frac{1}{r} \frac{1}{\omega^2} \frac{\partial M_1}{\partial r} &=& \bigg( \frac{1}{R \alpha} \frac{-1}{i\omega} +  \frac{1}{R^2} \frac{1}{\omega^2} \bigg)
+\frac{1}{R} \exp\bigg( i\omega (t-\frac{R}{\alpha})\bigg) \nonumber \\
+-\frac{1}{r} \frac{1}{\omega^2} \frac{\partial M_2}{\partial r} + \frac{1}{\beta^2} &=&
+\bigg(\frac{1}{R \beta} \frac{1}{i\omega}+ \frac{1}{R^2} \frac{-1}{\omega^2} +  \frac{1}{\beta^2}\bigg) \frac{1}{R} \exp \bigg( i\omega (t-\frac{R}{\beta}) \bigg) \nonumber \\
+-\frac{1}{\omega^2} \frac{\partial^2 M_1}{\partial z^2} &=& \bigg(
+\frac{2z^2-r^2}{\alpha R^3} \frac{1}{i\omega} - \frac{2z^2-r^2}{R^4} \frac{1}{\omega^2} + \frac{z^2}{R^2 \alpha^2}
+\bigg)	
+\frac{1}{R} \exp\big( i\omega (t-\frac{R}{\alpha})\big) \nonumber \\
+\frac{1}{\omega^2} \frac{\partial^2 M_2}{\partial z^2} + \frac{1}{\beta^2} &=& \frac{1}{\omega^2} \frac{\partial^2 M_2}{\partial z^2} + \frac{r^2}{R^2 \beta^2} + \frac{z^2}{R^2 \beta^2} = 	\bigg(
+\frac{2z^2-r^2}{\beta R^3} \frac{-1}{i\omega} + \frac{2z^2-r^2}{R^4} \frac{1}{\omega^2} + \frac{r^2}{R^2 \beta^2}
+\bigg)
+\frac{1}{R} \exp\big( i\omega (t-\frac{R}{\beta})\big)  \nonumber 
+\end{eqnarray}
+\end{ntdefinition}
+در نتیجه معادلات دیفرانسیل \ref{eq:ur_harmonic}، \ref{eq:uphi_harmonic} و \ref{eq:uz_harmonic} را می‌توان به صورت زیر نوشت:
+
+\begin{ntdefinition}
+\begin{eqnarray}
+4\pi\rho \omega^2 u_r &=& f_r \bigg[ -\frac{\partial^2 M_1}{\partial r^2} + \frac{\partial^2 M_2}{\partial r^2} + \frac{\omega^2}{\beta^2} M_2 \bigg] + f_z \bigg[ -\frac{\partial^2 M_1}{\partial r \partial z} + \frac{\partial^2 M_2}{\partial r \partial z}\bigg] \\
+4\pi \rho \omega^2 u_{\phi} &=& f_{\phi} \bigg[ -\frac{1}{r} \frac{\partial M_1}{\partial r}  + \frac{1}{r} \frac{\partial M_2}{\partial r} + \frac{\omega^2}{\beta^2} M_2 \bigg] \\
+4\pi \rho \omega^2 u_z &=& f_r \bigg[ -\frac{\partial^2 M_1}{\partial r \partial z} + \frac{\partial^2 M_2}{\partial r \partial z} \bigg] + f_z \bigg[ 
+-\frac{\partial^2 M_1}{\partial z^2} + \frac{\partial^2 M_2}{\partial z^2} + \frac{\omega^2}{\beta^2} M_2 \bigg]
+\end{eqnarray}
+\end{ntdefinition}
+
+\section{انتگرال سامرفلد}
+با استفاده از انتگرال سامرفلد، می‌توان توابع پتانسیل هارمونیک در روابط \ref{eq:spherical_potentials} را بر حسب تابع بسل مرتبه‌ی صفر، $J_0(kr)$ و در دستگاه مختصات استوانه‌ای نوشت. وقتی که توابع پتانسیل را در دستگاه مختصات استوانه‌ای بنویسیم، می‌توانیم از ضرایب بازتاب و انتقالی که در فصول قبل تشریح کردیم، استفاده کرده و دامنه‌ی و فاز موج را در لایه‌هایی موازی با سطح افقی به دست بیاوریم. 
+
+\begin{ntdefinition}
+	\textbf{:انتگرال سامرفلد}
+	\begin{equation} \label{eq:sommerfeld-ch5}
+		M=\exp(i \omega t )\int_0^{\infty} \frac{k}{\nu} \exp(-|z|\nu) J_0(kr) dk, \hspace{2cm} \nu=k^2-\frac{\omega^2}{v^2}
+	\end{equation}
+\end{ntdefinition}
+بیایید مشتقات $\frac{\partial^2 M}{\partial r^2}$، $\frac{\partial M}{\partial r}$، $\frac{\partial^2 M}{\partial r \partial z}$ و $\frac{\partial^2 M}{\partial z^2}$ را با استفاده از انتگرال سامرفلد به دست بیاوریم. پیش از پرداختن به جزئیات محاسبات، لازم است برخی از روابط کلاسیک تابع بسل را یادآوری کنیم:
+\begin{eqnarray}
+	\frac{\partial}{\partial r}J_0(kr)&=&-kJ_1(kr) \\
+	\frac{\partial}{\partial r}J_1(kr)&=&kJ_0(kr)-\frac{1}{r} J_1(kr)
+\end{eqnarray}
+در نتیجه:
+\begin{eqnarray}
+	\frac{\partial M}{\partial r} &=& \exp(i \omega t )\int_0^{\infty} \frac{k}{\nu} \exp(-|z|\nu) \bigg(-kJ_1(kr)\bigg) dk \\
+	\frac{\partial^2 M}{\partial r^2} &=& \exp(i \omega t )\int_0^{\infty} -\frac{k^2}{\nu} \exp(-|z|\nu) \bigg(kJ_0(kr)-\frac{1}{r} J_1(kr) \bigg) dk \\
+	\frac{\partial^2 M}{\partial r \partial z} &=& \exp(i \omega t )\int_0^{\infty} k^2 \sgn(z) \exp(-|z|\nu) \bigg(J_1(kr) \bigg) dk \\
+	\frac{\partial M}{ \partial z} &=& \exp(i \omega t )\int_0^{\infty} -k \sgn(z) \exp(-|z|\nu) \bigg(J_0(kr) \bigg) dk \\
+	\frac{\partial^2 M}{ \partial z^2} &=& \exp(i \omega t )\int_0^{\infty} k \nu \exp(-|z|\nu) \bigg(J_0(kr) \bigg) dk, \hspace{2cm} z\neq0
+\end{eqnarray}
+
+\begin{equation}
+	4\pi\rho \omega^2 u_r = f_r \bigg[ -\frac{\partial^2 M_1}{\partial r^2} + \frac{\partial^2 M_2}{\partial r^2} + \frac{\omega^2}{\beta^2} M_2 \bigg] + f_z \bigg[ -\frac{\partial^2 M_1}{\partial r \partial z} + \frac{\partial^2 M_2}{\partial r \partial z}\bigg] 
+\end{equation}
+
+\begin{eqnarray}
+	4\pi\rho \omega^2 u_r &=& f_r \bigg[ \exp(i \omega t )\int_0^{\infty} \bigg( \bigg\{ \frac{\exp(-|z|\nu_1)}{\nu_1} - \frac{\exp(-|z|\nu_2)}{\nu_2} \bigg\}  \bigg(k^3 J_0(kr)-\frac{k^2}{r} J_1(kr) \bigg)+ \frac{\omega^2}{\beta^2} \frac{k}{\nu_2} \exp(-|z|\nu_2) J_0(kr) \bigg) dk \bigg] \nonumber \\ &+& f_z \bigg[ \exp(i \omega t )\int_0^{\infty} k^2 \sgn(z) \bigg( \exp(-|z|\nu_2) - \exp(-|z|\nu_1) \bigg) J_1(kr)\bigg] 
+\end{eqnarray}
+معادله‌ی فوق را مرتب کنیم:
+
+\begin{eqnarray} \label{eq:u_r_bessel}
+	4\pi\rho \omega^2 u_r = \exp(i \omega t ) f_r  
+	&\bigg(&
+	\int_0^{\infty} \bigg\{  \frac{k^3}{\nu_1} \bigg\} \big(\exp(-|z|\nu_1)J_0(kr)\big) dk  \circled{1} \nonumber \\
+	&+& \int_0^{\infty} \bigg\{ -\frac{k^3}{\nu_2} + \frac{\omega^2 k}{\beta^2 \nu_2}  \bigg\} \big(\exp(-|z|\nu_2)J_0(kr)\big) dk \circled{2} \nonumber \\ 
+	&+& \int_0^{\infty} \bigg\{ -\frac{k^2}{r\nu_1} \bigg\} \big(\exp(-|z|\nu_1)J_1(kr)\big) dk	 \circled{3} \nonumber \\ 
+	&+& \int_0^{\infty} \bigg\{ \frac{k^2}{r\nu_2} \bigg\} \big(\exp(-|z|\nu_2)J_1(kr)\big) dk \circled{4}	\bigg) 	\nonumber  \\
+    + \exp(i \omega t ) f_z&\bigg(& \int_0^{\infty} \bigg\{-k^2 \sgn(z) \bigg\} \big( \exp(-|z|\nu_1) J_1(kr) \big) dk \circled{3} \nonumber  \\
+    &+&  \int_0^{\infty} \bigg\{k^2 \sgn(z) \bigg\} \big( \exp(-|z|\nu_2) J_1(kr) \big) dk \circled{4}
+    \bigg)
+\end{eqnarray}
+
+\begin{eqnarray}
+	4\pi \rho \omega^2 u_{\phi} &=& f_{\phi} \bigg[ -\frac{1}{r} \frac{\partial M_1}{\partial r}  + \frac{1}{r} \frac{\partial M_2}{\partial r} + \frac{\omega^2}{\beta^2} M_2 \bigg] 
+\end{eqnarray}
+
+\begin{eqnarray} \label{eq:u_phi_bessel}
+	4\pi \rho \omega^2 u_{\phi} =\exp(i \omega t ) f_{\phi} &\bigg(&  \int_0^{\infty} \bigg\{\frac{k^2}{r\nu_1}\bigg\}  \big(\exp(-|z|\nu_1)J_1(kr)\big) dk \nonumber \circled{1} \\  &+& \int_0^{\infty} \bigg\{\frac{-k^2}{r \nu_2}\bigg\} \big( \exp(-|z|\nu_2) J_1(kr)\big) dk \nonumber \circled{2} \\ &+& \int_0^{\infty} \bigg\{\frac{\omega^2 k}{\beta^2 \nu_2} \bigg\}\big( \exp(-|z|\nu_2) J_0(kr) \big) dk \circled{3} \bigg)
+\end{eqnarray}
+
+\begin{eqnarray}
+	4\pi \rho \omega^2 u_z &=& f_r \bigg[ -\frac{\partial^2 M_1}{\partial r \partial z} + \frac{\partial^2 M_2}{\partial r \partial z} \bigg] + f_z \bigg[ 
+	-\frac{\partial^2 M_1}{\partial z^2} + \frac{\partial^2 M_2}{\partial z^2} + \frac{\omega^2}{\beta^2} M_2 \bigg]
+\end{eqnarray}
+
+\begin{eqnarray} \label{eq:u_z_bessel}
+	4\pi \rho \omega^2 u_z = \exp(i \omega t ) f_r &\bigg(& \int_0^{\infty} \bigg\{k^2 \sgn(z)\bigg\} \big( \exp(-|z|\nu_2) J_1(kr) \big) dk \nonumber \circled{1} \\
+	 &+& \int_0^{\infty} \bigg\{-k^2 \sgn(z)\bigg\} \big( \exp(-|z|\nu_1) J_1(kr) \big) dk \circled{2} \bigg) \nonumber \\
+	 + \exp(i \omega t ) f_z &\bigg(& 	 \int_0^{\infty} \bigg\{-k \nu_1\bigg\}  \big(\exp(-|z|\nu_1)J_0(kr) \big) dk \nonumber \circled{3} \\ 
+	 &+& \int_0^{\infty} \bigg\{k \nu_2\bigg\} \big( \exp(-|z|\nu_2) J_0(kr) \big) dk \nonumber \circled{4}\\ 
+	 &+& \int_0^{\infty} \bigg\{\frac{\omega^2 k}{\beta^2 \nu_2}\bigg\} \big( \exp(-|z|\nu_2) J_0(kr) \big) dk \circled{4}\bigg)
+\end{eqnarray}
+
+\citet{Chandra1968}
+{}نشان داد که توابع پتانسیل انتشار امواج، یعنی
+ $\Phi$
+ ، 
+ $\Psi$
+  و 
+  $\chi$
+   را به صورت روابط زیر برای متغیرهای در مختصات استوانه‌ای نوشت:
+\begin{eqnarray}
+	\Phi=\exp(i \omega t ) \sum_{n=0}^{\infty} \int_{0}^{\infty} (A_n \cos n\phi + B_n \sin n\phi) \exp(-|z|\nu_1) J_n(kr) dk \label{eq:cahndra_phi} \\
+	\Psi=\exp(i \omega t ) \sum_{n=0}^{\infty} \int_{0}^{\infty} (C_n \cos n\phi + D_n \sin n\phi) \exp(-|z|\nu_2) J_n(kr) dk \label{eq:cahndra_psi} \\
+	\chi=\exp(i \omega t ) \sum_{n=0}^{\infty} \int_{0}^{\infty} (E_n \cos n\phi + F_n \sin n\phi) \exp(-|z|\nu_2) J_n(kr) dk \label{eq:cahndra_chi}	
+\end{eqnarray}
+با توجه به معادلات \ref{eq:u_r_bessel}، \ref{eq:u_phi_bessel} و \ref{eq:u_z_bessel} معادلات  \ref{eq:cahndra_phi} تا \ref{eq:cahndra_chi} فقط تا جمله‌ی $n=1$ بسط یافته و ضرایب $A_n, B_n, ..., F_n$ برای مقادیر $n>1$ برابر $0$ است.
+
+\begin{eqnarray}
+	\Phi=\exp(i \omega t ) \bigg\{\int_{0}^{\infty} A_0 \exp(-|z|\nu_1) J_0(kr) dk + \int_{0}^{\infty} (A_1 \cos \phi + B_1 \sin \phi) \exp(-|z|\nu_1) J_1(kr) dk \bigg\} \\
+	\Psi=\exp(i \omega t ) \bigg\{\int_{0}^{\infty} C_0 \exp(-|z|\nu_2) J_0(kr) dk + \int_{0}^{\infty} (C_1 \cos \phi + D_1 \sin \phi) \exp(-|z|\nu_2) J_1(kr) dk \bigg\} \\
+	\chi=\exp(i \omega t ) \bigg\{\int_{0}^{\infty} E_0 \exp(-|z|\nu_2) J_0(kr) dk + \int_{0}^{\infty} (E_1 \cos \phi + F_1 \sin \phi) \exp(-|z|\nu_2) J_1(kr) dk \bigg\} 
+\end{eqnarray}
+در مختصات استوانه‌ای، توابع پتانسیل از طریق معادلات زیر به جابجایی تبدیل می‌شوند:
+\begin{eqnarray}
+	u_r= \frac{\partial \Phi}{\partial r} + \frac{\partial^2 \Psi}{\partial r \partial z} +\frac{1}{r} \frac{\partial \chi}{\partial \phi} \\
+	u_{\phi}= \frac{1}{r} \frac{\partial \Phi}{\partial \phi} + \frac{1}{r} \frac{\partial^2 \Psi}{\partial \phi \partial z} -\frac{\partial \chi}{\partial r} \\
+	u_z= \frac{\partial \Phi}{\partial z} + \frac{\partial^2 \Psi}{ \partial z^2} -\frac{1}{\beta^2} \frac{\partial^2 \Psi}{\partial t^2} 
+\end{eqnarray}
+به مشتقگیری‌های زیر توجه کنید
+\begin{eqnarray}
+	\frac{\partial \Phi}{\partial r} &=&\exp(i \omega t ) \bigg\{\int_{0}^{\infty} A_0 \exp(-|z|\nu_1) \big(-k J_1(kr)\big) dk + \int_{0}^{\infty} (A_1 \cos \phi + B_1 \sin \phi) \exp(-|z|\nu_1) \big(kJ_0(kr)-\frac{1}{r}J_1(kr)\big) dk \bigg\} \nonumber \\ 
+	\frac{\partial \Psi}{\partial r} &=&\exp(i \omega t ) \bigg\{\int_{0}^{\infty} C_0 \exp(-|z|\nu_2) \big(-k J_1(kr)\big) dk + \int_{0}^{\infty} (C_1 \cos \phi + D_1 \sin \phi) \exp(-|z|\nu_2) \big(kJ_0(kr)-\frac{1}{r}J_1(kr)\big) dk \bigg\} \nonumber \\ 	
+	\frac{\partial \chi}{\partial r} &=&\exp(i \omega t ) \bigg\{\int_{0}^{\infty} E_0 \exp(-|z|\nu_2) \big(-k J_1(kr)\big) dk + \int_{0}^{\infty} (E_1 \cos \phi + F_1 \sin \phi) \exp(-|z|\nu_2) \big(kJ_0(kr)-\frac{1}{r}J_1(kr)\big) dk \bigg\} \nonumber \\ 	
+	\frac{\partial \Phi}{\partial \phi }&=& \exp(i \omega t ) \bigg\{ \int_{0}^{\infty} (-A_1 \sin \phi + B_1 \cos \phi) \exp(-|z|\nu_1) J_1(kr) dk \bigg\} \nonumber \\ 	
+	\frac{\partial \Phi}{\partial z} &=&\exp(i \omega t )  \bigg\{\int_{0}^{\infty} A_0 \big[-\nu_1 \sgn(z) \big] \exp(-|z|\nu_1) J_0(kr) dk \nonumber \\ &+& \int_{0}^{\infty} (A_1 \cos \phi + B_1 \sin \phi) \big[-\nu_1 \sgn(z) \big] \exp(-|z|\nu_1) J_1(kr) dk \bigg\} \nonumber \\
+	\frac{\partial \Psi}{\partial z} &=&\exp(i \omega t )  \bigg\{\int_{0}^{\infty} C_0 \big[-\nu_2 \sgn(z) \big] \exp(-|z|\nu_2) J_0(kr) dk \nonumber \\ &+& \int_{0}^{\infty} (C_1 \cos \phi + D_1 \sin \phi) \big[-\nu_2 \sgn(z) \big] \exp(-|z|\nu_2) J_1(kr) dk \bigg\} \nonumber \\
+	\frac{\partial^2 \Psi}{\partial r \partial z} &=&\exp(i \omega t )  \bigg\{\int_{0}^{\infty} C_0 \big[-\nu_2 \sgn(z) \big] \exp(-|z|\nu_2) \big(-k J_1(kr)\big) dk \nonumber \\ &+& \int_{0}^{\infty} (C_1 \cos \phi + D_1 \sin \phi) \big[-\nu_2 \sgn(z) \big] \exp(-|z|\nu_2) \big(kJ_0(kr)-\frac{1}{r}J_1(kr)\big) dk \bigg\} \nonumber	\\
+	\frac{\partial\chi}{\partial\phi}&=& \exp(i \omega t ) \bigg\{ \int_{0}^{\infty} (-E_1 \sin \phi + F_1 \cos \phi) \exp(-|z|\nu_2) J_1(kr) dk \bigg\} \nonumber \\
+	\frac{\partial^2 \Psi}{\partial\phi \partial z}&=& \exp(i \omega t ) \bigg\{ \int_{0}^{\infty} (-C_1 \sin \phi + D_1 \cos \phi) \big[-\nu_2 \sgn(z) \big] \exp(-|z|\nu_2) J_1(kr) dk \bigg\} \nonumber \\
+	\frac{\partial^2 \Psi}{\partial z^2} &=&\exp(i \omega t )  \bigg\{\int_{0}^{\infty} C_0 \big[-\nu_2 \delta(z) \exp(-|z|\nu_2) + \nu_2^2 (\sgn(z))^2 \exp(-|z|\nu_2)\big]  J_0(kr) dk \nonumber \\ &+& \int_{0}^{\infty} (C_1 \cos \phi + D_1 \sin \phi) \big[-\nu_2 \delta(z) \exp(-|z|\nu_2) + \nu_2^2 (\sgn(z))^2 \exp(-|z|\nu_2)\big] J_1(kr) dk \bigg\} \nonumber \\
+	\frac{\partial^2 \Psi}{\partial z^2} &=&\exp(i \omega t )  \bigg\{\int_{0}^{\infty} C_0 \big[\nu_2^2 \exp(-|z|\nu_2)\big]  J_0(kr) dk + \int_{0}^{\infty} (C_1 \cos \phi + D_1 \sin \phi) \big[ \nu_2^2 \exp(-|z|\nu_2)\big] J_1(kr) dk \bigg\} \nonumber \\
+	\frac{\partial^2 \Psi}{\partial t^2}&=&-\omega^2 \exp(i \omega t ) \bigg\{\int_{0}^{\infty} C_0 \exp(-|z|\nu_2) J_0(kr) dk + \int_{0}^{\infty} (C_1 \cos \phi + D_1 \sin \phi) \exp(-|z|\nu_2) J_1(kr) dk \bigg\} \nonumber
+\end{eqnarray}
+
+\begin{eqnarray}
+	u_r&=& \exp(i \omega t ) \bigg\{\int_{0}^{\infty} A_0 \exp(-|z|\nu_1) \big(-k J_1(kr)\big) dk + \int_{0}^{\infty} (A_1 \cos \phi + B_1 \sin \phi) \exp(-|z|\nu_1) \big(kJ_0(kr)-\frac{1}{r}J_1(kr)\big) dk \nonumber \\ &+&  \int_{0}^{\infty} C_0 \big[-\nu_2 \sgn(z) \big] \exp(-|z|\nu_2) \big(-k J_1(kr)\big) dk \nonumber \\ &+& \int_{0}^{\infty} (C_1 \cos \phi + D_1 \sin \phi) \big[-\nu_2 \sgn(z) \big] \exp(-|z|\nu_2) \big(kJ_0(kr)-\frac{1}{r}J_1(kr)\big) dk  \nonumber \\ &+& \frac{1}{r}   \int_{0}^{\infty} (-E_1 \sin \phi + F_1 \cos \phi) \exp(-|z|\nu_2) J_1(kr) dk \bigg\}
+\end{eqnarray}
+
+\begin{eqnarray} \label{eq:_ur_potential_unknown}
+	u_r&=& \exp(i \omega t ) \bigg\{\int_{0}^{\infty} -A_0 k \big( \exp(-|z|\nu_1) J_1(kr)\big) dk \circled{3}\nonumber \\ 
+	&+& \int_{0}^{\infty} (A_1 \cos \phi + B_1 \sin \phi) k  \big( \exp(-|z|\nu_1) J_0(kr)\big) dk \circled{1}\nonumber \\ &+&
+	\int_{0}^{\infty} -\frac{1}{r} (A_1 \cos \phi + B_1 \sin \phi)  \big( \exp(-|z|\nu_1) J_1(kr)\big) dk \circled{3}\nonumber \\
+	&+&  \int_{0}^{\infty} -k  C_0 \big[-\nu_2 \sgn(z) \big]  \big(\exp(-|z|\nu_2) J_1(kr)\big) dk \circled{4}\nonumber \\ 
+	&+& \int_{0}^{\infty} k (C_1 \cos \phi + D_1 \sin \phi) \big[-\nu_2 \sgn(z) \big]  \big( \exp(-|z|\nu_2) J_0(kr)\big) dk \circled{2} \nonumber \\
+	&+& \int_{0}^{\infty} -\frac{1}{r} (C_1 \cos \phi + D_1 \sin \phi) \big[-\nu_2 \sgn(z) \big]  \big( \exp(-|z|\nu_2) J_1(kr)\big) dk \circled{4}  \nonumber \\ 
+    &+& \frac{1}{r}   \int_{0}^{\infty} (-E_1 \sin \phi + F_1 \cos \phi) \big( \exp(-|z|\nu_2) J_1(kr)\big) dk  \circled{4}  \bigg\}
+\end{eqnarray}
+
+\begin{eqnarray} \label{eq:_uphi_potential_unknown}
+		u_{\phi} &=&  \exp(i \omega t ) \bigg\{ \int_{0}^{\infty} \frac{1}{r} (-A_1 \sin \phi + B_1 \cos \phi) \big( \exp(-|z|\nu_1) J_1(kr) \big) dk  \circled{1}\nonumber \\ 
+		&+&  \int_{0}^{\infty} \frac{1}{r} (-C_1 \sin \phi + D_1 \cos \phi) \big[-\nu_2 \sgn(z) \big] \big(\exp(-|z|\nu_2) J_1(kr)\big) dk  \circled{2} \nonumber \\  
+		&+&  \int_{0}^{\infty} k  E_0  \big(\exp(-|z|\nu_2) J_1(kr)\big) dk \circled{2} \nonumber \\ 
+		&-& \int_{0}^{\infty} (E_1 \cos \phi + F_1 \sin \phi) k  \big(\exp(-|z|\nu_2) J_0(kr)\big) dk\circled{3} \nonumber \\ &+&
+		\int_{0}^{\infty} \frac{1}{r} (E_1 \cos \phi + F_1 \sin \phi)  \big(\exp(-|z|\nu_2) J_1(kr)\big) dk \circled{2} \bigg\}
+\end{eqnarray}
+
+\begin{eqnarray} \label{eq:_uz_potential_unknown}
+	u_z&=& \exp(i \omega t )  \bigg\{\int_{0}^{\infty} A_0 \big[-\nu_1 \sgn(z) \big] \big(\exp(-|z|\nu_1) J_0(kr)\big) dk \circled{3} \nonumber \\ 
+	&+& \int_{0}^{\infty} (A_1 \cos \phi + B_1 \sin \phi) \big[-\nu_1 \sgn(z) \big] \big(\exp(-|z|\nu_1) J_1(kr)\big) dk \circled{2} \nonumber \\
+	&+& \int_{0}^{\infty} C_0 \big[\nu_2^2 \big] \big(\exp(-|z|\nu_2) J_0(kr) \big) dk \circled{4} \nonumber \\
+	&+& \int_{0}^{\infty} (C_1 \cos \phi + D_1 \sin \phi) \big[ \nu_2^2 \big] \big(\exp(-|z|\nu_2) J_1(kr) \big) dk \circled{1} \nonumber \\ 
+	&+& \int_{0}^{\infty} \frac{\omega^2}{\beta^2} C_0 \big( \exp(-|z|\nu_2) J_0(kr) \big) dk \circled{4} \nonumber \\
+	&+& \int_{0}^{\infty} \frac{\omega^2}{\beta^2} (C_1 \cos \phi + D_1 \sin \phi) \big( \exp(-|z|\nu_2) J_1(kr) \big) dk \circled{1}  \bigg\} 
+\end{eqnarray}
+با مقایسه‌ی ضرایب $\exp(-|z|\nu)J_{0,1}(kr)$ در معادلات \ref{eq:u_r_bessel}، \ref{eq:u_phi_bessel} و \ref{eq:_uz_potential_unknown} با معادلات \ref{eq:_ur_potential_unknown}، \ref{eq:_uphi_potential_unknown} و \ref{eq:_uz_potential_unknown} می‌توان ضرایب مجهول را در توابع پتانسیل تعیین نمود.
+
+با مقایسه‌ی \ref{eq:u_r_bessel}-\circled{1}
+\begin{eqnarray}
+	(A_1 \cos \phi + B_1 \sin \phi)k&=&\frac{f_r}{4\pi\rho\omega^2} \frac{k^3}{\nu_1} \nonumber \\
+	(A_1 \cos \phi + B_1 \sin \phi)&=&\frac{f_r}{4\pi\rho\omega^2} \frac{k^2}{\nu_1} \nonumber \\
+	(A_1 \cos \phi + B_1 \sin \phi)&=&\frac{f_r}{4\pi\rho\omega^2} \frac{u^2\omega^2}{\omega \sqrt{u^2-\alpha^{-2}}} = \frac{f_r}{4\pi\rho} \frac{u^2}{\omega \sqrt{u^2-\alpha^{-2}}}\nonumber 
+\end{eqnarray}
+با مقایسه‌ی \ref{eq:u_phi_bessel}-\circled{1}
+\begin{eqnarray}
+	\frac{1}{r} (-A_1 \sin \phi + B_1 \cos \phi)&=&\frac{f_{\phi}}{4 \pi \rho \omega^2}\frac{k^2}{r\nu_1} \nonumber \\
+	 (-A_1 \sin \phi + B_1 \cos \phi)&=&\frac{f_{\phi}}{4 \pi \rho \omega^2}\frac{k^2}{\nu_1} \nonumber 
+\end{eqnarray}
+با مقایسه‌ی \ref{eq:u_phi_bessel}-\circled{3}
+\begin{eqnarray}
+- (E_1 \cos \phi + F_1 \sin \phi) k &=& \frac{f_{\phi}}{4\pi\rho\omega^2} \frac{\omega^2 k}{\beta^2 \nu_2} \nonumber \\
+(E_1 \cos \phi + F_1 \sin \phi)  &=& \frac{-f_{\phi}}{4\pi\rho} \frac{1}{\omega\beta^2 \sqrt{u^2-\beta^{-2}}} \nonumber 
+\end{eqnarray}
+با مقایسه‌ی \ref{eq:u_r_bessel}-\circled{2}
+\begin{eqnarray} \label{eq:a}
+	 k (C_1 \cos \phi + D_1 \sin \phi) \big[-\nu_2 \sgn(z) \big] &=& \frac{f_r}{4\pi\rho\omega^2}\bigg( -\frac{k^3}{\nu_2} + \frac{\omega^2 k}{\beta^2 \nu_2}  \bigg) \nonumber \\
+  (C_1 \cos \phi + D_1 \sin \phi) \big[ \sgn(z) \big] &=& \frac{f_r}{4\pi\rho\omega^2}\bigg( \frac{k^2}{\nu_2^2} -\frac{\omega^2 }{\beta^2 \nu_2^2}  \bigg) \nonumber \\
+    (C_1 \cos \phi + D_1 \sin \phi) \big[ \sgn(z) \big] &=& \frac{f_r}{4\pi\rho\omega^2 \nu_2^2}\underbrace{\bigg( k^2 -\frac{\omega^2 }{\beta^2}  \bigg)}_{\nu_2^2} \nonumber \\
+ (C_1 \cos \phi + D_1 \sin \phi)  &=& \frac{f_r}{4\pi\rho\omega^2} \sgn(z)     
+\end{eqnarray}
+توجه کنید که اگر از طرفین \ref{eq:a} مشتق بگیریم، خواهیم داشت:
+
+\begin{equation} \label{eq:b}
+	 (-C_1 \cos \phi + D_1 \cos \phi) = \frac{f_{\phi}}{4\pi\rho\omega^2} \sgn(z)   
+\end{equation}
+با مقایسه‌ی \ref{eq:u_phi_bessel}-\circled{2}
+\begin{eqnarray}
+	 \frac{1}{r} \underbrace{(-C_1 \sin \phi + D_1 \cos \phi)}_{\frac{f_{\phi}}{4\pi\rho\omega^2} \sgn(z)} \big[-\nu_2 \sgn(z) \big] +  k  E_0 +  \frac{1}{r} \underbrace{(E_1 \cos \phi + F_1 \sin \phi)}_{\frac{-f_{\phi}}{4\pi\rho} \frac{1}{\omega\beta^2 \sqrt{u^2-\beta^{-2}}}} =  \frac{f_{\phi}}{4\pi\rho\omega^2} \bigg\{\frac{-k^2}{r \nu_2}\bigg\} \nonumber \\
+	 \frac{f_{\phi}}{4\pi\rho\omega^2} \bigg\{ \frac{-\nu_2}{\omega} - \frac{1}{\beta^2 \sqrt{u^2-\beta^{-2}}}\bigg\} +  k  E_0 = \frac{f_{\phi}}{4\pi\rho\omega^2} \bigg\{\frac{-k^2}{r \nu_2}\bigg\} \nonumber
+\end{eqnarray}
+توجه کنید که (نشان دهید) $\bigg\{ \frac{-\nu_2}{\omega} - \frac{1}{\beta^2 \sqrt{u^2-\beta^{-2}}}\bigg\}=\bigg\{\frac{-k^2}{r \nu_2}\bigg\} $ در نتیجه $E_0=0$.
+
+با مقایسه‌ی \ref{eq:u_z_bessel}-\circled{4}
+\begin{eqnarray}
+	 C_0 \bigg\{\nu_2^2 + \frac{\omega^2}{\beta^2}\bigg\}=\frac{f_z}{4 \pi \rho \omega^2}(k\nu_2+\frac{\omega^2 k}{\beta^2 \nu_2}) \nonumber \\
+	 C_0 k^2 = \frac{f_z k}{4 \pi \rho \omega^2 \nu_2} \underbrace{(\nu_2^2 + \frac{\omega^2}{\beta^2})}_{k^2} \nonumber \\
+	 C_0 =  \frac{f_z k}{4 \pi \rho \omega^2 \nu_2} = \frac{f_z}{4 \pi \rho \omega^2 } \frac{u \omega}{\omega \sqrt{u^2-\beta^{-2}}}  =  \frac{f_z}{4 \pi \rho \omega^2 } \frac{u}{\sqrt{u^2-\beta^{-2}}} 
+\end{eqnarray}
+در نهایت با مقایسه‌ی \ref{eq:u_z_bessel}-\circled{3}
+\begin{eqnarray}
+	-A_0 \nu_1 \sgn(z) = \frac{f_z}{4 \pi \rho \omega^2}\times -k \nu_1 \nonumber \\
+	A_0  = \frac{f_z k}{4 \pi \rho \omega^2}  \sgn(z) = \frac{f_z u \omega}{4 \pi \rho \omega^2} \sgn(z) =  \frac{f_z u }{4 \pi \rho \omega}   \sgn(z)\nonumber
+\end{eqnarray}
+توابع پتانسیل به صورت زیر به دست می‌آید:
+\begin{eqnarray} \label{eq:potentials}
+	\Phi&=&\exp(i \omega t ) \bigg\{\int_{0}^{\infty}  \frac{f_z \sgn(z) u }{4 \pi \rho \omega} \exp(-|z|\nu_1) J_0(kr) dk + \int_{0}^{\infty} \frac{f_r}{4\pi\rho} \frac{u^2}{\omega \sqrt{u^2-\alpha^{-2}}} \exp(-|z|\nu_1) J_1(kr) dk \bigg\} \nonumber \\
+	\Psi&=&\exp(i \omega t ) \bigg\{\int_{0}^{\infty} \frac{f_z}{4 \pi \rho \omega^2 } \frac{u}{\sqrt{u^2-\beta^{-2}}} \exp(-|z|\nu_2) J_0(kr) dk + \int_{0}^{\infty} \frac{f_r}{4\pi\rho\omega^2} \sgn(z) \exp(-|z|\nu_2) J_1(kr) dk \bigg\} \nonumber  \\
+	\chi&=&\exp(i \omega t ) \bigg\{ \int_{0}^{\infty}  \frac{-f_{\phi}}{4\pi\rho} \frac{1}{\omega\beta^2 \sqrt{u^2-\beta^{-2}}} \exp(-|z|\nu_2) J_1(kr) dk \bigg\} 
+\end{eqnarray}
+با توجه به رابطه‌ی $k=\omega u$ و در نتیجه $\mathrm{d}k=\omega\mathrm{d}u$، معادلات \ref{eq:potentials} به صورت زیر به دست می‌آيند که از فرم اخیر در محاسبات بازتاب و انتقال استفاده خواهیم نمود:
+
+\begin{eqnarray}
+	\Phi&=&\exp(i \omega t ) \bigg\{ \frac{f_z \sgn(z) }{4 \pi \rho}  \int_{0}^{\infty} u \exp(-|z|\nu_1) J_0(kr) du + \frac{f_r}{4\pi\rho} \int_{0}^{\infty}  \frac{u^2}{\sqrt{u^2-\alpha^{-2}}} \exp(-|z|\nu_1) J_1(kr) du \bigg\} \nonumber \\
+	\Psi&=&\exp(i \omega t ) \bigg\{\frac{f_z}{4 \pi \rho \omega } \int_{0}^{\infty}  \frac{u}{\sqrt{u^2-\beta^{-2}}} \exp(-|z|\nu_2) J_0(kr) du + \frac{f_r \sgn(z)}{4\pi\rho\omega}  \int_{0}^{\infty}  \exp(-|z|\nu_2) J_1(kr) du \bigg\} \nonumber  \\
+	\chi&=&\exp(i \omega t ) \bigg\{\frac{-f_{\phi}}{4\pi\rho\beta^2}  \int_{0}^{\infty}   \frac{1}{ \sqrt{u^2-\beta^{-2}}} \exp(-|z|\nu_2) J_1(kr) du \bigg\}  
+\end{eqnarray}
+

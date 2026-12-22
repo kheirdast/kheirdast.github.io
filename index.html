@@ -14,11 +14,8 @@ title: Home
 </section>
 
 <section class="box">
-<h2>Latest posts</h2>
-<ul class="list">
-{% for post in site.posts limit: 3 %}<li><a href="{{ post.url | relative_url }}">{{ post.title }}</a><span class="date">{{ post.date | date: "%-d %b %Y" }}</span></li>
-{% endfor %}</ul>
-<p><a href="{{ '/Posts.html' | relative_url }}">All posts</a></p>
+<video class="fig" controls autoplay muted loop playsinline preload="metadata" width="1920" height="1464" poster="{{ '/media/jamaica-coseismic-rupture.jpg' | relative_url }}" aria-label="Animation of an earthquake rupture spreading over a network of faults in Jamaica"><source src="{{ '/media/jamaica-coseismic-rupture.mp4' | relative_url }}" type="video/mp4"></video>
+<p>Co-seismic ruptures informed from long-term geodynamical models: linking SeisSol to pTatin3D.</p>
 </section>
 
 <div class="two">

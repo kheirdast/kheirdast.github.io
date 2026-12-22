@@ -4,7 +4,7 @@ title: Publications
 edit: _data/publications.yml
 ---
 <h1>Publications</h1>
-{% for p in site.data.publications %}<section class="box">
+{% for p in site.data.publications %}<section class="box" id="{{ p.key }}">
 {% include publication.html p=p %}
 {% if p.summary %}{{ p.summary | markdownify }}{% endif %}
 {% for f in p.figures %}<figure><img class="fig" src="{{ f.src | relative_url }}" alt="{{ f.alt | escape }}" loading="lazy"><figcaption>{{ f.caption }}</figcaption></figure>

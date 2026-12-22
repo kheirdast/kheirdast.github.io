@@ -1,0 +1,854 @@
+\chapter{روش بازتاب، ضرایب بازتاب و انتقال موج \lr{P}	در محیط مایع لایه لایه}\label{chap:layered-media-P-wave}
+% ------------------------------------------------------------------
+% فصل: ضرایب بازتاب و شکست در محیط لایه‌لایه
+% تبدیل‌شده از chapter2.docx
+% پیش‌نیازها (در پیش‌گفتار سند):
+%   \usetikzlibrary{angles, arrows.meta}
+%   \usepackage{mathtools} + \DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+% قراردادها: زاویه‌ها \varphi، پتانسیل‌ها \Phi، توان‌ها \frac{1}{2}
+% ------------------------------------------------------------------
+
+
+تا به حال ضرایب بازتاب و شکست را برای یک حدِفاصل\LTRfootnote{Interface} بررسی
+کردیم، حال می‌خواهیم چندین حدِفاصل را در محیط در نظر بگیریم. در حالت
+دو لایه (وجود یک حدِفاصل) ضرایب بازتاب و شکست به مشخصات نیم‌فضا و
+زاویه‌ی تابش بستگی دارد. تنها اگر زاویه‌ی تابش از زاویه‌ی بحرانی بیشتر
+شود، وابستگی به فرکانس پدیدار می‌شود. علامت فاز از روی علامت فرکانس
+به دست می‌آید. در محیط چندلایه وابستگی به فرکانس برجسته‌تر است. در
+چنین محیطی تداخل امواج (تداخل سازنده و مخرب) نیز مطرح می‌گردد. در
+ادامه به مطالعه‌ی ضرایب بازتاب و شکست مجموعه‌ای از لایه‌های
+\textbf{مایع} بین دو \textbf{نیم‌فضای مایع} می‌پردازیم. موج P در محیط
+مایع و موج SH در محیط جامد، دارای فرمولاسیون یکسان هستند. در تمامی
+مراحل از \textbf{فرمولاسیون ماتریسی} استفاده می‌کنیم که به راحتی قابل
+برنامه‌نویسی است.
+
+% ---------- شکل: محیط لایه‌لایه ----------
+\begin{figure}[htb]
+	\centering
+	\begin{tikzpicture}[line cap=round, scale=0.8,
+		>={Stealth[length=2.8mm, width=2.2mm, inset=0.6mm, round]}]
+		% پرتو تابشی و محور قائم
+		\coordinate (O) at (0,0);
+		\coordinate (Ztop) at (0,2.8);
+		\coordinate (I) at (-1.5,2.7);
+		\draw[line width=0.5pt] (Ztop) -- (0,-3.0);
+		\draw[->, line width=0.5pt] (0,-3.0) -- (0,-3.6);
+		\draw[->, line width=0.7pt] (I) -- (O);
+		\pic [draw, angle radius=10mm, angle eccentricity=1.4,
+		pic text={$\varphi$}] {angle = Ztop--O--I};
+		% مرزهای لایه‌ها
+		\draw[line width=0.9pt] (-3.4,0)    -- (3.4,0);      % z_1 = z_2 = 0
+		\draw[line width=0.9pt] (-3.4,-1.2) -- (3.4,-1.2);   % z_3
+		\draw[line width=0.9pt] (-3.4,-2.4) -- (3.4,-2.4);   % z_4
+		\draw[line width=0.9pt] (-3.4,-5.4) -- (3.4,-5.4);   % z_j
+		\draw[line width=0.9pt] (-3.4,-6.6) -- (3.4,-6.6);
+		\draw[line width=0.9pt] (-3.4,-8.6) -- (3.4,-8.6);   % z_n
+		% برچسب مرزها
+		\node[above left=1pt] at (-2.6,0)    {$z_1 = z_2 = 0$};
+		\node[above left=1pt] at (-2.6,-1.2) {$z_3$};
+		\node[above left=1pt] at (-2.6,-2.4) {$z_4$};
+		\node[above left=1pt] at (-2.6,-5.4) {$z_j$};
+		\node[above left=1pt] at (-2.6,-8.6) {$z_n$};
+		% ضخامت لایه‌ها
+		\draw[<->, line width=0.5pt] (0.45,0)    -- (0.45,-1.2)
+		node[midway, right=1pt] {$d_2$};
+		\draw[<->, line width=0.5pt] (0.45,-1.2) -- (0.45,-2.4)
+		node[midway, right=1pt] {$d_3$};
+		\draw[<->, line width=0.5pt] (0.45,-5.4) -- (0.45,-6.6)
+		node[midway, right=1pt] {$d_j$};
+		% خصوصیات لایه‌ها
+		\node at (2.2, 0.55)  {$\alpha_1, \rho_1$};
+		\node at (2.2,-0.6)   {$\alpha_2, \rho_2$};
+		\node at (2.2,-1.8)   {$\alpha_3, \rho_3$};
+		\node at (2.2,-6.0)   {$\alpha_j, \rho_j$};
+		\node at (2.2,-9.2)   {$\alpha_n, \rho_n$};
+		% برچسب‌های فارسی
+		\node[font=\small] at (2.2, 1.35) {\RL{نیم‌فضای بی‌نهایت}};
+		\node[font=\small] at (2.2,-9.9)  {\RL{نیم‌فضای بی‌نهایت}};
+		% سه‌نقطه‌ی لایه‌های حذف‌شده
+		\node at (0,-3.95) {$\vdots$};
+		\node at (0,-7.55) {$\vdots$};
+	\end{tikzpicture}
+	\caption{
+		محیط لایه‌لایه از مایعات که در آن‌ها $\alpha_i$، سرعت موج فشاری، $\phi_i$ چگالی، و $d_i$ ضخامت لایه‌ی $i$اُم می‌باشد. مختصات $z_i$، مختصات سطح پایینی لایه‌ی $i$اُم می‌باشد.
+		}
+	\label{fig:layered-media}
+\end{figure}
+
+برای مسئله، محیط شکل~\ref{fig:layered-media} را در نظر می‌گیریم، در
+این شکل فرض می‌شود:
+\begin{equation*}
+	z_1 = z_2 = 0
+\end{equation*}
+
+تابع پتانسیل موج P در لایه‌ی $j$ام ($j = 1, 2, \ldots, n$) در معادله‌ی
+موج زیر صدق می‌کند.
+\begin{equation}\label{eq:wave-eq-layer}
+	\frac{\partial^2\Phi_j}{\partial x^2}
+	+ \frac{\partial^2\Phi_j}{\partial z^2}
+	= \frac{1}{\alpha_j^2}\frac{\partial^2\Phi_j}{\partial t^2}
+\end{equation}
+
+تابع ویژه‌ی این معادله‌ی دیفرانسیلی که به موج هارمونیک تعبیر می‌شود به
+صورت زیر است:
+\begin{equation}\label{eq:eigenfunction}
+	\exp\!\left[\, i\bigl(\omega t \pm k_j x \pm l_j z\bigr)\right]
+\end{equation}
+
+اگر جواب~\eqref{eq:eigenfunction} را در معادله‌ی
+دیفرانسیل~\eqref{eq:wave-eq-layer} قرار دهیم خواهیم دید:
+\begin{equation*}
+	\begin{split}
+		-\bigl(k_j\bigr)^2 \exp\!\left[\, i\bigl(\omega t \pm k_j x \pm l_j z\bigr)\right]
+		&- \bigl(l_j\bigr)^2 \exp\!\left[\, i\bigl(\omega t \pm k_j x \pm l_j z\bigr)\right] \\
+		&= -\frac{\omega^2}{\alpha_j^2}
+		\exp\!\left[\, i\bigl(\omega t \pm k_j x \pm l_j z\bigr)\right]
+	\end{split}
+\end{equation*}
+
+و رابطه‌ی~\eqref{eq:dispersion} باید بین $k_j$، $l_j$ و $\omega$
+برقرار باشد.
+\begin{equation}\label{eq:dispersion}
+	k_j^2 + l_j^2 = \frac{\omega^2}{\alpha_j^2}
+\end{equation}
+
+در روابط فوق $k_j$ عدد موج افقی و $l_j$ عدد موج قائم است. فرض
+می‌کنیم $\omega$ مثبت و $k_j$ غیرمنفی باشد (موج‌ها تنها در جهت $+x$
+حرکت کنند)؛ با این فرض از علامت $+$ برای $k_j$ صرف‌نظر می‌کنیم.
+
+نمی‌توانیم از هیچ‌یک از علامت‌های $+l_j z$ و $-l_j z$ صرف‌نظر کنیم، چرا
+که در تمامی لایه‌های ما (به غیر از لایه‌ی $n$ام) موج در جهت‌های $+z$ و
+$-z$ منتشر می‌شود.
+
+تابع پتانسیل در لایه‌ی $j$اُم به صورت زیر است.
+\begin{equation}\label{eq:potential-layer}
+	\begin{split}
+		\Phi_j &= A_j \exp\!\left[\, i\bigl(
+		\omega t - k_j x - l_j (z - z_j)\bigr)\right] \\
+		&\quad + B_j \exp\!\left[\, i\bigl(
+		\omega t - k'_j x + l'_j (z - z_j)\bigr)\right]
+	\end{split}
+\end{equation}
+
+که در آن، $A_j$ دامنه‌ی موج پایین رونده (با گذشت زمان، برای آنکه فاز تابع نمایی ثابت بماند، $(z - z_j)$ باید افزایش بیابد) و $B_j$ دامنه‌ی موج بالارونده است. 
+بین پارامترهای~\eqref{eq:potential-layer}
+رابطه‌ی~\eqref{eq:dispersion} برقرار است.
+\begin{equation*}
+	k_j^2 + l_j^2 = {k'_j}^2 + {l'_j}^2 = \frac{\omega^2}{\alpha_j^2}
+\end{equation*}
+
+از آنجا که هیچ موجی از بی‌نهایت به سوی محیط ما نمی‌آید، و لایه‌ی $n$اُم، در یک انتها به سوی بی‌نهایت می‌رود، $B_n = 0$ خواهد بود.
+
+در حال حاضر فرض کردیم که عدد موج در هنگام انتشار در جهت $+z$ و $-z$ متفاوت است. جمله‌ی
+$A_j \exp\!\left[\, i\bigl(\omega t - k_j x - l_j (z - z_j)\bigr)\right]$
+موج تابیده‌ی~\lr{P} را نشان می‌دهد، از این روی $k_1$ و $l_1$ با زاویه‌ی تابش $\varphi$ رابطه دارند.
+\begin{align}
+	k_1 &= \frac{\omega}{\alpha_1}\sin\varphi \label{eq:k1} \\
+	l_1 &= \frac{\omega}{\alpha_1}\cos\varphi \label{eq:l1}
+\end{align}
+
+جمله‌ی $B_1 \exp\!\left[\, i\bigl(\omega t - k'_1 x + l'_1 z\bigr)\right]$
+موج بازتابیده از محیط لایه‌لایه‌ی $z > 0$ است. می‌خواهیم ضرایب بازتاب $R_{PP}$ و انتقال $B_{PP}$ (نسبت دامنه‌ی امواج) را برای محیط لایه‌لایه به‌دست آوریم.
+\begin{align}
+	R_{PP} &= \frac{B_1}{A_1} \label{eq:rpp-def} \\
+	B_{PP} &= \frac{\alpha_1}{\alpha_n}\frac{A_n}{A_1} \label{eq:bpp-def}
+\end{align}
+
+شرط مرزی در $z = z_2, z_3, \ldots, z_n$ عبارت است از:
+\begin{align}
+	\shortintertext{پیوستگی تغییرمکان قائم:}
+	w = \frac{\partial\Phi}{\partial z}\,, \qquad
+	&\left.\frac{\partial\Phi_j}{\partial z}
+	= \frac{\partial\Phi_{j-1}}{\partial z}\;\right|_{z=z_j}
+	\label{eq:bc-w} \\
+	\shortintertext{پیوستگی تنش نرمال بر سطح:}
+	\sigma_{zz} = \lambda\nabla^2\Phi
+	= \rho\frac{\partial^2\Phi}{\partial t^2}\,, \qquad
+	&\left.\rho_j\frac{\partial^2\Phi_j}{\partial t^2}
+	= \rho_{j-1}\frac{\partial^2\Phi_{j-1}}{\partial t^2}\;\right|_{z=z_j}
+	\label{eq:bc-szz}
+\end{align}
+
+با جای‌گذاری~\eqref{eq:potential-layer}، رابطه‌ی~\eqref{eq:bc-w} به
+شکل زیر درمی‌آید:
+\begin{equation*}
+	\begin{split}
+		-i l_j A_j \exp\!\left[\, i\bigl(\omega t - k_j x\bigr)\right]
+		&+ i l'_j B_j \exp\!\left[\, i\bigl(\omega t - k'_j x\bigr)\right] \\
+		= -i l_{j-1} A_{j-1}
+		&\exp\!\left[\, i\bigl(\omega t - k_{j-1} x - l_{j-1} d_{j-1}\bigr)\right] \\
+		+ i l'_{j-1} B_{j-1}
+		&\exp\!\left[\, i\bigl(\omega t - k'_{j-1} x + l'_{j-1} d_{j-1}\bigr)\right]
+	\end{split}
+\end{equation*}
+
+می‌توان $\exp(i\omega t)$ را از معادله حذف کرد.
+\begin{equation*}
+	\begin{split}
+		-i l_j A_j \exp\bigl(-i k_j x\bigr)
+		&+ i l'_j B_j \exp\bigl(-i k'_j x\bigr) \\
+		= -i l_{j-1} A_{j-1}
+		&\exp\bigl(-i k_{j-1} x - i l_{j-1} d_{j-1}\bigr) \\
+		+ i l'_{j-1} B_{j-1}
+		&\exp\bigl(-i k'_{j-1} x + i l'_{j-1} d_{j-1}\bigr)
+	\end{split}
+\end{equation*}
+
+رابطه‌ی~\eqref{eq:bc-szz} نیز به شکل زیر درمی‌آید.
+\begin{equation*}
+	\frac{\partial^2\Phi_j}{\partial t^2}
+	= -A_j\,\omega^2 \exp\!\left[\, i\bigl(\omega t - k_j x\bigr)\right]
+	- B_j\,\omega^2 \exp\!\left[\, i\bigl(\omega t - k'_j x\bigr)\right]
+\end{equation*}
+\begin{equation*}
+	\begin{split}
+		\frac{\partial^2\Phi_{j-1}}{\partial t^2}
+		&= -A_{j-1}\,\omega^2
+		\exp\!\left[\, i\bigl(\omega t - k_{j-1} x - l_{j-1} d_{j-1}\bigr)\right] \\
+		&\quad - B_{j-1}\,\omega^2
+		\exp\!\left[\, i\bigl(\omega t - k'_{j-1} x + l'_{j-1} d_{j-1}\bigr)\right]
+	\end{split}
+\end{equation*}
+
+در نتیجه:
+\begin{equation*}
+	\begin{split}
+		\rho_j A_j\,\omega^2 \exp\bigl(-i k_j x\bigr)
+		&+ \rho_j B_j\,\omega^2 \exp\bigl(-i k'_j x\bigr) \\
+		= -\rho_{j-1} A_{j-1}\,\omega^2
+		&\exp\!\left[\, i\bigl(-k_{j-1} x - l_{j-1} d_{j-1}\bigr)\right] \\
+		- \rho_{j-1} B_{j-1}\,\omega^2
+		&\exp\!\left[\, i\bigl(-k'_{j-1} x + l'_{j-1} d_{j-1}\bigr)\right]
+	\end{split}
+\end{equation*}
+
+این معادلات به ازای $j = 2, 3, \ldots, n$ و $d_j = z_j - z_{j-1}$ و
+$d_1 = 0$ صحیح است. این معادلات به ازای تمامی $x$ها برقرار است، به
+عبارت دیگر مستقل از $x$ است؛ برای این منظور می‌بایست
+$k_j = k'_j = k_{j-1} = k'_{j-1}$ باشد. از این رابطه‌ی بازگشتی می‌توان
+استنباط کرد که:
+\begin{equation}\label{eq:snell-layered}
+	k_n = k'_n = k_{n-1} = k'_{n-1} = \ldots = k'_1 = k_1
+	= \frac{\omega}{\alpha_1}\sin\varphi
+\end{equation}
+
+رابطه‌ی~\eqref{eq:snell-layered} بیان دیگری از قانون اسنل است. با
+استفاده از رابطه‌ی~\eqref{eq:dispersion} و~\eqref{eq:snell-layered}
+می‌توان عدد موج قائم را بر حسب عدد موج افقی محاسبه کرد.
+\begin{equation}\label{eq:vertical-wavenumber}
+	\begin{split}
+		{l'_j}^2 + {k'_j}^2 = \frac{\omega^2}{\alpha_j^2}
+		\;\Longrightarrow\;
+		l'_j &= \left(\frac{\omega^2}{\alpha_j^2} - {k'_j}^2\right)^{\!\frac{1}{2}}
+		= \left(\frac{\omega^2}{\alpha_j^2}
+		- \frac{\omega^2\sin^2\varphi}{\alpha_1^2}\right)^{\!\frac{1}{2}} \\
+		l'_j &= l_j
+	\end{split}
+\end{equation}
+
+اگر $\sin\varphi > \frac{\alpha_1}{\alpha_j}$ باشد، $l_j$ موهومی
+خواهد بود و در این صورت خواهیم داشت:
+\begin{equation*}
+	z \rightarrow \infty \;\Longrightarrow\; \Phi_n = 0
+\end{equation*}
+
+با ساده‌سازی صورت‌گرفته در مورد ضرایب $k_j$ خواهیم داشت:
+\begin{align}
+	A_j - B_j &= \frac{l_{j-1}}{l_j}
+	\Bigl(A_{j-1}\exp\bigl[-i(l_{j-1} d_{j-1})\bigr]
+	- B_{j-1}\exp\bigl[+i(l_{j-1} d_{j-1})\bigr]\Bigr)
+	\tag{\ref{eq:bc-w} مجدد} \\[6pt]
+	A_j + B_j &= \frac{\rho_{j-1}}{\rho_j}
+	\Bigl(A_{j-1}\exp\bigl[-i(l_{j-1} d_{j-1})\bigr]
+	+ B_{j-1}\exp\bigl[+i(l_{j-1} d_{j-1})\bigr]\Bigr)
+	\tag{\ref{eq:bc-szz} مجدد}
+\end{align}
+
+روابط بالا را به فرم ماتریسی می‌نویسیم.
+\begin{fullwidth}
+	\small
+	\begin{equation}\label{eq:matrix-form}
+		\begin{bmatrix} 1 & -1 \\ 1 & 1 \end{bmatrix}
+		\begin{bmatrix} A_j \\ B_j \end{bmatrix}
+		=
+		\begin{bmatrix}
+			\dfrac{l_{j-1}}{l_j}\exp\bigl[-i(l_{j-1} d_{j-1})\bigr] &
+			-\dfrac{l_{j-1}}{l_j}\exp\bigl[+i(l_{j-1} d_{j-1})\bigr] \\[10pt]
+			\dfrac{\rho_{j-1}}{\rho_j}\exp\bigl[-i(l_{j-1} d_{j-1})\bigr] &
+			\dfrac{\rho_{j-1}}{\rho_j}\exp\bigl[+i(l_{j-1} d_{j-1})\bigr]
+		\end{bmatrix}
+		\begin{bmatrix} A_{j-1} \\ B_{j-1} \end{bmatrix}
+	\end{equation}
+\end{fullwidth}
+
+\begin{fullwidth}
+	\small
+	\begin{equation}
+		\begin{bmatrix} A_j \\ B_j \end{bmatrix}
+		= \frac{1}{2}
+		\begin{bmatrix} 1 & 1 \\ -1 & 1 \end{bmatrix}
+		\times e^{-i l_{j-1} d_{j-1}}
+		\begin{bmatrix}
+			\dfrac{l_{j-1}}{l_j} &
+			-\dfrac{l_{j-1}}{l_j}\, e^{+2i l_{j-1} d_{j-1}} \\[10pt]
+			\dfrac{\rho_{j-1}}{\rho_j} &
+			\dfrac{\rho_{j-1}}{\rho_j}\, e^{+2i l_{j-1} d_{j-1}}
+		\end{bmatrix}
+		\begin{bmatrix} A_{j-1} \\ B_{j-1} \end{bmatrix}
+		\tag{\ref{eq:matrix-form} مجدد}
+	\end{equation}
+\end{fullwidth}
+
+\begin{fullwidth}
+	\small
+	\begin{equation}
+		\begin{bmatrix} A_j \\ B_j \end{bmatrix}
+		= \frac{e^{-i l_{j-1} d_{j-1}}}{2} \times
+		\begin{bmatrix}
+			\dfrac{l_{j-1}}{l_j} + \dfrac{\rho_{j-1}}{\rho_j} &
+			\left(-\dfrac{l_{j-1}}{l_j} + \dfrac{\rho_{j-1}}{\rho_j}\right)
+			e^{+2i l_{j-1} d_{j-1}} \\[10pt]
+			-\dfrac{l_{j-1}}{l_j} + \dfrac{\rho_{j-1}}{\rho_j} &
+			\left(\dfrac{l_{j-1}}{l_j} + \dfrac{\rho_{j-1}}{\rho_j}\right)
+			e^{+2i l_{j-1} d_{j-1}}
+		\end{bmatrix}
+		\begin{bmatrix} A_{j-1} \\ B_{j-1} \end{bmatrix}
+		\tag{\ref{eq:matrix-form} مجدد}
+	\end{equation}
+\end{fullwidth}
+
+\begin{fullwidth}
+	\small
+	\begin{equation}
+		\begin{bmatrix} A_j \\ B_j \end{bmatrix}
+		= \underbrace{\frac{e^{-i l_{j-1} d_{j-1}}}{2\rho_j l_j}
+			\times
+			\begin{bmatrix}
+				l_{j-1}\rho_j + l_j\rho_{j-1} &
+				\bigl(-l_{j-1}\rho_j + l_j\rho_{j-1}\bigr)
+				e^{+2i l_{j-1} d_{j-1}} \\[6pt]
+				-l_{j-1}\rho_j + l_j\rho_{j-1} &
+				\bigl(l_{j-1}\rho_j + l_j\rho_{j-1}\bigr)
+				e^{+2i l_{j-1} d_{j-1}}
+		\end{bmatrix}}_{m_j = \text{ماتریس لایه}}
+		\begin{bmatrix} A_{j-1} \\ B_{j-1} \end{bmatrix}
+		\tag{\ref{eq:matrix-form} مجدد}
+	\end{equation}
+\end{fullwidth}
+
+در واقع:
+\begin{equation*}
+	\begin{bmatrix} A_j \\ B_j \end{bmatrix}
+	= m_j \begin{bmatrix} A_{j-1} \\ B_{j-1} \end{bmatrix}
+\end{equation*}
+
+در حالتی که مجموعه‌ای از لایه‌ها را پشت سر هم داریم:
+\begin{equation*}
+	\begin{bmatrix} A_n \\ B_n \end{bmatrix}
+	= m_n \cdot m_{n-1} \cdot m_{n-2} \cdots m_2
+	\begin{bmatrix} A_1 \\ B_1 \end{bmatrix}
+	=
+	\begin{bmatrix} M_{11} & M_{12} \\ M_{21} & M_{22} \end{bmatrix}
+	\begin{bmatrix} A_1 \\ B_1 \end{bmatrix}
+\end{equation*}
+
+\begin{align}
+	A_n &= M_{11} A_1 + M_{12} B_1 \label{eq:An} \\
+	B_n &= M_{21} A_1 + M_{22} B_1 \label{eq:Bn}
+\end{align}
+
+بر اساس شرط تشعشع $B_n = 0$؛ از این رو~\eqref{eq:Bn} به صورت زیر
+درمی‌آید:
+\begin{equation*}
+	M_{21} A_1 = -M_{22} B_1
+\end{equation*}
+\begin{equation*}
+	\frac{B_1}{A_1} = \frac{-M_{21}}{M_{22}}
+\end{equation*}
+\begin{equation*}
+	\frac{A_n}{A_1}
+	= M_{11} + M_{12} \times \frac{B_1}{A_1}
+	= M_{11} + M_{12} \times \frac{-M_{21}}{M_{22}}
+\end{equation*}
+
+بنابراین بر اساس~\eqref{eq:rpp-def} و~\eqref{eq:bpp-def} ضرایب
+$R_{PP}$ و $B_{PP}$ به صورت زیر خواهد بود.
+\begin{equation*}
+	R_{PP} = \frac{-M_{21}}{M_{22}}
+\end{equation*}
+\begin{equation*}
+	B_{PP} = \frac{\alpha_1}{\alpha_j}
+	\left(M_{11} - \frac{M_{12}\times M_{21}}{M_{22}}\right)
+\end{equation*}
+
+\section*{مثال: دو نیم‌فضای همگن پشت سر هم}
+
+\begin{equation*}
+	m_2 = \frac{1}{2\rho_2 l_2} \times
+	\begin{bmatrix}
+		l_1\rho_2 + l_2\rho_1 & -l_1\rho_2 + l_2\rho_1 \\[4pt]
+		-l_1\rho_2 + l_2\rho_1 & l_1\rho_2 + l_2\rho_1
+	\end{bmatrix}
+\end{equation*}
+
+پیش‌تر در~\eqref{eq:k1} و~\eqref{eq:l1} دیدیم:
+\begin{align*}
+	k_1 &= \frac{\omega}{\alpha_1}\sin\varphi \\
+	l_1 &= \frac{\omega}{\alpha_1}\cos\varphi \\
+	k_2 &= k_1 \\
+	l_2 &= \frac{\omega}{\alpha_2}
+	\left(1 - \frac{\alpha_2^2}{\alpha_1^2}\sin^2\varphi\right)^{\!\frac{1}{2}}
+\end{align*}
+
+\begin{equation*}
+	\begin{split}
+		R_{PP} &= -\frac{-l_1\rho_2 + l_2\rho_1}{l_1\rho_2 + l_2\rho_1}
+		= \frac{l_1\rho_2 - l_2\rho_1}{l_1\rho_2 + l_2\rho_1}
+		= \frac{\dfrac{\omega}{\alpha_1}\cos\varphi\,\rho_2
+			- \dfrac{\omega}{\alpha_2}\cos\varphi_2\,\rho_1}
+		{\dfrac{\omega}{\alpha_1}\cos\varphi\,\rho_2
+			+ \dfrac{\omega}{\alpha_2}\cos\varphi_2\,\rho_1} \\[4pt]
+		&= \frac{\rho_2\alpha_2\cos\varphi - \rho_1\alpha_1\cos\varphi_2}
+		{\rho_2\alpha_2\cos\varphi + \rho_1\alpha_1\cos\varphi_2}
+	\end{split}
+\end{equation*}
+
+\begin{equation*}
+	B_{PP} = \frac{\alpha_1}{\alpha_2} \times
+	\left(\frac{l_1\rho_2 + l_2\rho_1}{2\rho_2 l_2}
+	- \frac{\bigl(l_2\rho_1 - l_1\rho_2\bigr)^2}{l_1\rho_2 + l_2\rho_1}\right)
+	= \frac{\alpha_1}{\alpha_2} \times
+	\left(\frac{2\rho_1 l_1}{l_1\rho_2 + l_2\rho_1}\right)
+\end{equation*}
+
+\section*{مثال: یک لایه در فضای بی‌نهایت\LTRfootnote{Lamella in full-space}}
+
+% ---------- شکل: مسئله‌ی لاملا ----------
+\begin{figure}[htb]
+	\centering
+	\begin{tikzpicture}[line cap=round, scale=0.9,
+		>={Stealth[length=2.8mm, width=2.2mm, inset=0.6mm, round]}]
+		% مرزهای لاملا
+		\draw[line width=0.9pt] (-4,0)    -- (4,0);
+		\draw[line width=0.9pt] (-4,-1.4) -- (4,-1.4);
+		\node[above left=1pt] at (-3.2,0)    {$z = 0$};
+		\node[below left=1pt] at (-3.2,-1.4) {$z = d_2$};
+		% ضخامت
+		\draw[<->, line width=0.5pt] (-0.5,0) -- (-0.5,-1.4)
+		node[midway, right=1pt] {$d_2$};
+		% موج تابشی قائم
+		\draw[->, line width=0.7pt] (1.5,1.6) -- (1.5,0.1);
+		\node[right=2pt] at (1.5,1.0) {$\varphi = 0$};
+		% خصوصیات محیط‌ها
+		\node at (2.8, 0.55)  {$\alpha_1, \rho_1$};
+		\node at (2.8,-0.7)   {$\alpha_2, \rho_2$};
+		\node at (2.8,-2.0)   {$\alpha_3 = \alpha_1,\ \rho_3 = \rho_1$};
+	\end{tikzpicture}
+	\caption{مسئله‌ی لاملا (یک لایه در فضای بی‌نهایت).}
+	\label{fig:lamella}
+\end{figure}
+
+فرض کنید موجی با امتداد قائم ($\varphi = 0$) از محیط ۱ به محیط ۲
+بتابد؛ می‌خواهیم موجی را که به محیط ۱ برمی‌گردد بررسی کنیم.
+
+در این حالت تعداد لایه‌ها $n = 3$،
+$l_1 = l_3 = \frac{\omega}{\alpha_1}$ و
+$l_2 = \frac{\omega}{\alpha_2}$ است.
+\begin{equation*}
+	\begin{split}
+		m_2 &= \frac{1}{2\rho_2\dfrac{\omega}{\alpha_2}} \times
+		\begin{bmatrix}
+			\dfrac{\omega}{\alpha_1}\rho_2 + \dfrac{\omega}{\alpha_2}\rho_1 &
+			-\dfrac{\omega}{\alpha_1}\rho_2 + \dfrac{\omega}{\alpha_2}\rho_1 \\[10pt]
+			-\dfrac{\omega}{\alpha_1}\rho_2 + \dfrac{\omega}{\alpha_2}\rho_1 &
+			\dfrac{\omega}{\alpha_1}\rho_2 + \dfrac{\omega}{\alpha_2}\rho_1
+		\end{bmatrix} \\[6pt]
+		&= \frac{\alpha_2}{2\rho_2} \times
+		\begin{bmatrix}
+			\dfrac{\rho_2}{\alpha_1} + \dfrac{\rho_1}{\alpha_2} &
+			-\dfrac{\rho_2}{\alpha_1} + \dfrac{\rho_1}{\alpha_2} \\[10pt]
+			-\dfrac{\rho_2}{\alpha_1} + \dfrac{\rho_1}{\alpha_2} &
+			\dfrac{\rho_2}{\alpha_1} + \dfrac{\rho_1}{\alpha_2}
+		\end{bmatrix}
+	\end{split}
+\end{equation*}
+
+\begin{equation*}
+	\begin{split}
+		m_2 &= \frac{\alpha_2}{2\rho_2} \times
+		\begin{bmatrix}
+			\dfrac{\rho_2\alpha_2 + \rho_1\alpha_1}{\alpha_1\alpha_2} &
+			\dfrac{-\rho_2\alpha_2 + \rho_1\alpha_1}{\alpha_1\alpha_2} \\[10pt]
+			\dfrac{-\rho_2\alpha_2 + \rho_1\alpha_1}{\alpha_1\alpha_2} &
+			\dfrac{\rho_2\alpha_2 + \rho_1\alpha_1}{\alpha_1\alpha_2}
+		\end{bmatrix} \\[6pt]
+		&= \frac{\alpha_2}{2\alpha_1} \times
+		\begin{bmatrix}
+			\dfrac{\rho_2\alpha_2 + \rho_1\alpha_1}{\rho_2\alpha_2} &
+			\dfrac{-\rho_2\alpha_2 + \rho_1\alpha_1}{\rho_2\alpha_2} \\[10pt]
+			\dfrac{-\rho_2\alpha_2 + \rho_1\alpha_1}{\rho_2\alpha_2} &
+			\dfrac{\rho_2\alpha_2 + \rho_1\alpha_1}{\rho_2\alpha_2}
+		\end{bmatrix}
+	\end{split}
+\end{equation*}
+
+با فرض اینکه
+\begin{equation*}
+	\gamma = \frac{\rho_1\alpha_1}{\rho_2\alpha_2}
+\end{equation*}
+نسبت امپدانس دو محیط باشد،
+\begin{equation*}
+	m_2 = \frac{\alpha_2}{2\alpha_1} \times
+	\begin{bmatrix}
+		1 + \gamma & -1 + \gamma \\
+		-1 + \gamma & 1 + \gamma
+	\end{bmatrix}
+\end{equation*}
+
+به همین صورت:
+\begin{equation*}
+	\gamma' = \frac{\rho_2\alpha_2}{\rho_1\alpha_1}
+\end{equation*}
+\begin{equation*}
+	m_3 = \frac{\alpha_1\exp\!\left[-i\left(\dfrac{\omega}{\alpha_2}d_2\right)\right]}{2\alpha_2}
+	\times
+	\begin{bmatrix}
+		1 + \gamma' &
+		\bigl(-1 + \gamma'\bigr)
+		\exp\!\left[2i\left(\dfrac{\omega d_2}{\alpha_2}\right)\right] \\[10pt]
+		-1 + \gamma' &
+		\bigl(1 + \gamma'\bigr)
+		\exp\!\left[2i\left(\dfrac{\omega d_2}{\alpha_2}\right)\right]
+	\end{bmatrix}
+\end{equation*}
+
+\begin{fullwidth}
+	\small
+	\begin{equation*}
+		M = m_3 \cdot m_2
+		= \frac{\alpha_1\exp\!\left[-i\left(\dfrac{\omega}{\alpha_2}d_2\right)\right]}{2\alpha_2}
+		\times
+		\begin{bmatrix}
+			1 + \gamma' &
+			\bigl(-1 + \gamma'\bigr)
+			\exp\!\left[2i\omega\dfrac{d_2}{\alpha_2}\right] \\[10pt]
+			-1 + \gamma' &
+			\bigl(1 + \gamma'\bigr)
+			\exp\!\left[2i\omega\dfrac{d_2}{\alpha_2}\right]
+		\end{bmatrix}
+		\cdot \frac{\alpha_2}{2\alpha_1} \times
+		\begin{bmatrix}
+			1 + \gamma & -1 + \gamma \\
+			-1 + \gamma & 1 + \gamma
+		\end{bmatrix}
+	\end{equation*}
+\end{fullwidth}
+
+\begin{fullwidth}
+	\footnotesize
+	\setlength{\arraycolsep}{1pt}
+	\begin{equation*}
+		M = \frac{e^{-i\frac{\omega}{\alpha_2}d_2}}{4}
+		\begin{bmatrix}
+			(1 + \gamma' + \gamma + \gamma'\gamma)
+			+ (1 - \gamma' - \gamma + \gamma\gamma') e^{2i\omega\frac{d_2}{\alpha_2}} &
+			(-1 - \gamma' + \gamma + \gamma\gamma')
+			+ (-1 + \gamma' - \gamma + \gamma\gamma') e^{2i\omega\frac{d_2}{\alpha_2}} \\[8pt]
+			(-1 - \gamma - \gamma' + \gamma\gamma')
+			+ (-1 - \gamma' + \gamma + \gamma\gamma') e^{2i\omega\frac{d_2}{\alpha_2}} &
+			(1 - \gamma' - \gamma + \gamma\gamma')
+			+ (1 + \gamma' + \gamma + \gamma'\gamma) e^{2i\omega\frac{d_2}{\alpha_2}}
+		\end{bmatrix}
+	\end{equation*}
+\end{fullwidth}
+
+حال می‌خواهیم ضریب بازتاب محیط را محاسبه کنیم:
+\begin{fullwidth}
+	\small
+	\begin{equation*}
+		R_{PP} = \frac{-M_{21}}{M_{22}}
+		= -\frac{\bigl(-1 + \gamma'\bigr)(1 + \gamma)
+			+ \bigl(1 + \gamma'\bigr)(-1 + \gamma)\,
+			e^{2i\omega\frac{d_2}{\alpha_2}}}
+		{\bigl(-1 + \gamma'\bigr)(-1 + \gamma)
+			+ \bigl(1 + \gamma'\bigr)(1 + \gamma)\,
+			e^{2i\omega\frac{d_2}{\alpha_2}}}
+	\end{equation*}
+\end{fullwidth}
+
+با فرض $R_0 = \frac{1 - \gamma}{1 + \gamma}$ خواهیم داشت:
+\begin{equation*}
+	\begin{split}
+		R_{PP} &= \frac{\bigl(1 - \gamma'\bigr)(1 + \gamma)
+			+ \bigl(1 + \gamma'\bigr)(1 - \gamma)
+			\exp\!\left[2i\omega\dfrac{d_2}{\alpha_2}\right]}
+		{\bigl(1 - \gamma'\bigr)(1 - \gamma)
+			+ \bigl(1 + \gamma'\bigr)(1 + \gamma)
+			\exp\!\left[2i\omega\dfrac{d_2}{\alpha_2}\right]} \\[6pt]
+		&= \frac{\bigl(1 + \gamma'\bigr)(1 - \gamma)}
+		{\bigl(1 + \gamma'\bigr)(1 + \gamma)}\;
+		\frac{\dfrac{\bigl(1 - \gamma'\bigr)(1 + \gamma)}
+			{\bigl(1 + \gamma'\bigr)(1 - \gamma)}
+			+ \exp\!\left[2i\omega\dfrac{d_2}{\alpha_2}\right]}
+		{\dfrac{\bigl(1 - \gamma'\bigr)(1 - \gamma)}
+			{\bigl(1 + \gamma'\bigr)(1 + \gamma)}
+			+ \exp\!\left[2i\omega\dfrac{d_2}{\alpha_2}\right]}
+	\end{split}
+\end{equation*}
+
+دقت کنید که:
+\begin{equation*}
+	R_0 = \frac{1 - \gamma}{1 + \gamma}
+	= \frac{\rho_2\alpha_2 - \rho_1\alpha_1}{\rho_2\alpha_2 + \rho_1\alpha_1}
+\end{equation*}
+و
+\begin{equation*}
+	\frac{1 - \gamma'}{1 + \gamma'}
+	= \frac{\rho_1\alpha_1 - \rho_2\alpha_2}{\rho_2\alpha_2 + \rho_1\alpha_1}
+	= -R_0
+\end{equation*}
+
+در نتیجه:
+\begin{equation*}
+	R_{PP} = R_0\,
+	\frac{-R_0 \times \dfrac{1}{R_0}
+		+ \exp\!\left[2i\omega\dfrac{d_2}{\alpha_2}\right]}
+	{-R_0^2 + \exp\!\left[2i\omega\dfrac{d_2}{\alpha_2}\right]}
+	= R_0\,
+	\frac{1 - \exp\!\left[-2i\omega\dfrac{d_2}{\alpha_2}\right]}
+	{1 - R_0^2 \exp\!\left[-2i\omega\dfrac{d_2}{\alpha_2}\right]}
+\end{equation*}
+
+چنانچه مقدار $R_0$ خیلی کوچک باشد ــ که معمولاً در ناپیوستگی‌های
+زمین این‌گونه است ــ می‌توان مخرج را برابر یک در نظر گرفت. در این
+صورت خواهیم داشت:
+\begin{equation*}
+	R_{PP} \approx R_0
+	\left(1 - \exp\!\left[-2i\omega\left(\frac{d_2}{\alpha_2}\right)\right]\right)
+\end{equation*}
+
+\section*{بحث در مورد $R_{PP}$}
+
+\textbf{سؤال ۱ ــ در چه صورت $R_{PP}$ مساوی صفر است؟}
+\begin{equation*}
+	\begin{split}
+		\left(1 - \exp\!\left[-2i\omega\left(\frac{d_2}{\alpha_2}\right)\right]\right) = 0
+		&\;\Longrightarrow\;
+		\exp\!\left[-2i\omega\left(\frac{d_2}{\alpha_2}\right)\right] = 1 \\
+		&\;\Longrightarrow\;
+		2\omega\left(\frac{d_2}{\alpha_2}\right) = 2k\pi
+	\end{split}
+\end{equation*}
+\begin{equation*}
+	\omega = 2\pi\nu
+\end{equation*}
+\begin{flalign}
+	\frac{\alpha_2}{\nu} = \Lambda
+	&& \text{طول موج} \nonumber
+\end{flalign}
+
+بنابراین:
+\begin{equation*}
+	\begin{split}
+		2\times 2\pi\nu\left(\frac{d_2}{\alpha_2}\right) = 2k\pi
+		&\;\Longrightarrow\;
+		2\nu\left(\frac{d_2}{\alpha_2}\right) = k
+		\;\Longrightarrow\;
+		\frac{d_2}{\dfrac{\alpha_2}{\nu}} = \frac{k}{2} \\
+		&\;\Longrightarrow\;
+		\frac{d_2}{\Lambda} = \frac{k}{2}
+		= \frac{1}{2}, 1, \frac{3}{2}, 2, \ldots
+	\end{split}
+\end{equation*}
+
+% TODO: در اینجا شکل اضافه شود (یادداشت متن اصلی)
+
+در این حالت $R_{PP} = 0$ و هیچ موجی بازتابیده نمی‌شود. در این حالت
+ضرایب شکست ماکزیمم هستند.
+
+\textbf{سؤال ۲ ــ در چه صورت $R_{PP}$ ماکزیمم است؟}
+
+در صورتی که $\abs{R_{PP}} = 2R_0$ یا:
+\begin{equation*}
+	\begin{split}
+		\exp\!\left[-2i\omega\left(\frac{d_2}{\alpha_2}\right)\right] = -1
+		&\;\Longrightarrow\;
+		2\omega\left(\frac{d_2}{\alpha_2}\right) = (2k+1)\pi \\
+		&\;\Longrightarrow\;
+		\frac{d_2}{\Lambda} = \frac{2k+1}{4}
+		= \frac{1}{4}, \frac{3}{4}, \frac{5}{4}, \ldots
+	\end{split}
+\end{equation*}
+
+$R_{PP}(\omega)$ طبیعتی تناوبی دارد؛ به عبارت دیگر چون دوره‌ی تناوب
+$\exp\!\left[-2i\omega\left(\frac{d_2}{\alpha_2}\right)\right]$
+برابر $\frac{\pi\alpha_2}{d_2}$ است، دوره‌ی تناوب $R_{PP}(\omega)$
+هم $\frac{\pi\alpha_2}{d_2}$ است.
+\begin{equation*}
+	R_{PP}\left(\omega + n\frac{\pi\alpha_2}{d_2}\right) = R_{PP}(\omega)
+\end{equation*}
+
+\section{مثال: موج بازتابیده از لاملا در صورتی که تحریک
+	$w_0 = F(t - z/\alpha_1)$ باشد}\label{sec:lamela}
+
+فرض کنید $\bar{F}(\omega)$ طیف تابع $F(t)$ باشد، آنگاه موج بازتابیده
+برابر است با:
+\begin{equation*}
+	w_1\left(t + \frac{z}{\alpha_2}\right)
+	= \frac{1}{2\pi}
+	\int_{-\infty}^{+\infty} R_{PP}(\omega)\,\bar{F}(\omega)\,
+	e^{\, i\omega\left(t + \frac{z}{\alpha_2}\right)}\,\mathrm{d}\omega
+\end{equation*}
+
+می‌توان $R_{PP}(\omega)$ را به صورت یک سری هندسی با قدر نسبت
+$R_0^2\exp\!\left[-2i\omega\left(\frac{d_2}{\alpha_2}\right)\right]$
+در نظر گرفت.
+\begin{equation*}
+	R_{PP}(\omega)
+	= R_0\left(1 - e^{-2i\omega\left(\frac{d_2}{\alpha_2}\right)}\right)
+	\sum_{n=0}^{\infty}
+	\left(R_0^2\, e^{-2i\omega\left(\frac{d_2}{\alpha_2}\right)}\right)^{\!n}
+\end{equation*}
+
+به ازای $n$های مختلف جملات این بسط را می‌نویسیم:
+\begin{align*}
+	n = 0 &: \quad
+	R_0\left(1 - e^{-i\omega\left(\frac{2d_2}{\alpha_2}\right)}\right) \\
+	n = 1 &: \quad
+	R_0\left(1 - e^{-i\omega\left(\frac{2d_2}{\alpha_2}\right)}\right)
+	R_0^2\, e^{-i\omega\frac{2d}{\alpha_2}} \\
+	n = 2 &: \quad
+	R_0\left(1 - e^{-i\omega\left(\frac{2d_2}{\alpha_2}\right)}\right)
+	R_0^2\, e^{-i\omega\frac{4d}{\alpha_2}}
+\end{align*}
+
+\begin{table}[htb]
+	\centering
+	\begin{tabular}{ccc}
+		\toprule
+		$n = 0$ & $R_0$ &
+		$-R_0\, e^{-i\omega\frac{2d_2}{\alpha_2}}$ \\[6pt]
+		$n = 1$ & $R_0^3\, e^{-i\omega\frac{2d}{\alpha_2}}$ &
+		$-R_0^3\, e^{-i\omega\frac{4d}{\alpha_2}}$ \\[6pt]
+		$n = 2$ & $R_0^5\, e^{-i\omega\frac{4d}{\alpha_2}}$ &
+		$-R_0^5\, e^{-i\omega\frac{6d}{\alpha_2}}$ \\
+		\bottomrule
+	\end{tabular}
+	\caption{جملات بسط سری هندسی $R_{PP}(\omega)$.}
+	\label{tab:series-terms}
+\end{table}
+
+جملاتی که دارای آرگومان یکسان هستند را با هم جمع می‌کنیم.
+\begin{equation*}
+	R_0
+	- R_0\bigl(1 - R_0^2\bigr) e^{-i\omega\frac{2d}{\alpha_2}}
+	- R_0^3\bigl(1 - R_0^2\bigr) e^{-i\omega\frac{4d}{\alpha_2}}
+	- R_0^5\bigl(1 - R_0^2\bigr) e^{-i\omega\frac{6d}{\alpha_2}}
+	- \ldots
+\end{equation*}
+
+اگر یکی از این جملات را (به طور مثال
+$-R_0^3\bigl(1 - R_0^2\bigr) e^{-i\omega\frac{4d}{\alpha_2}}$) داخل
+انتگرال مربوط به محاسبه‌ی $w_1$ بگذاریم خواهیم دید:
+\begin{equation*}
+	\begin{split}
+		-\frac{1}{2\pi} R_0^3&\bigl(1 - R_0^2\bigr)
+		\int_{-\infty}^{+\infty} \bar{F}(\omega)\,
+		e^{\, i\omega\left(t + \frac{z}{\alpha_2} - \frac{4d}{\alpha_2}\right)}
+		\,\mathrm{d}\omega \\
+		&= -R_0^3\bigl(1 - R_0^2\bigr) \times
+		F\left(t + \frac{z}{\alpha_2} - \frac{4d}{\alpha_2}\right)
+	\end{split}
+\end{equation*}
+
+بدین ترتیب $w_1$ برابر است با:
+\begin{equation*}
+	\begin{split}
+		w_1 &= R_0 \times F\left(t + \frac{z}{\alpha_2}\right)
+		- R_0\bigl(1 - R_0^2\bigr) \times
+		F\left(t + \frac{z}{\alpha_2} - \frac{2d}{\alpha_2}\right) \\
+		&\quad - R_0^3\bigl(1 - R_0^2\bigr) \times
+		F\left(t + \frac{z}{\alpha_2} - \frac{4d}{\alpha_2}\right) - \ldots
+	\end{split}
+\end{equation*}
+
+% ---------- شکل: بازتاب موج از لاملا ----------
+\begin{figure}[htb]
+	\centering
+	\begin{tikzpicture}[line cap=round, scale=0.9,
+		>={Stealth[length=2.6mm, width=2mm, inset=0.5mm, round]}]
+		% مرزهای لاملا
+		\draw[line width=0.9pt] (-4.5,0)    -- (4.5,0);
+		\draw[line width=0.9pt] (-4.5,-1.4) -- (4.5,-1.4);
+		\node[above left=1pt] at (-3.8,0)    {$z = 0$};
+		\node[below left=1pt] at (-3.8,-1.4) {$z = d$};
+		% موج تابشی
+		\draw[->, line width=0.7pt] (-4.0,1.6) -- (-3.0,0.05);
+		% بازتاب اول از z=0
+		\draw[->, line width=0.7pt] (-3.0,0.05) -- (-2.0,1.6)
+		node[above] {\small $R_0$};
+		% عبور به داخل، بازتاب از z=d، خروج (جمله‌ی دوم)
+		\draw[line width=0.6pt] (-3.0,0) -- (-2.3,-1.4) -- (-1.6,0);
+		\draw[->, line width=0.7pt] (-1.6,0.05) -- (-0.6,1.6)
+		node[above] {\small $-R_0(1 - R_0^2)$};
+		% دو رفت‌وبرگشت (جمله‌ی سوم)
+		\draw[line width=0.6pt] (-1.6,0) -- (-0.9,-1.4) -- (-0.2,0)
+		-- (0.5,-1.4) -- (1.2,0);
+		\draw[->, line width=0.7pt] (1.2,0.05) -- (2.2,1.6)
+		node[above] {\small $-R_0^3(1 - R_0^2)$};
+		% خصوصیات محیط‌ها
+		\node at (3.6, 0.7)  {$\alpha_1, \rho_1$};
+		\node at (3.6,-0.7)  {$\alpha_2, \rho_2$};
+		\node at (3.6,-2.0)  {$\alpha_1, \rho_1$};
+	\end{tikzpicture}
+	\caption{بازتاب موج از لاملا.}
+	\label{fig:lamella-reflection}
+\end{figure}
+
+جمله‌ی اول بازتاب از $z = 0$ را نشان می‌دهد. دامنه‌ی آن هم همان‌طور که
+انتظار می‌رفت برابر $R_0$ است. جمله‌ی دوم به اندازه‌ی دو بار عبور از
+لاملا تأخیر دارد و دامنه‌ی آن هم شامل یک بار شکست از سطح $z = 0$ با
+ضریب $2\rho_1\alpha_1/(\rho_1\alpha_1 + \rho_2\alpha_2)$، یک
+بار بازتاب از $z = d$ با ضریب $-R_0$ و شکست مجدد از سطح $z = 0$ با
+ضریب $2\rho_2\alpha_2/(\rho_1\alpha_1 + \rho_2\alpha_2)$ است.
+\begin{equation*}
+	\frac{2\rho_1\alpha_1}{\rho_1\alpha_1 + \rho_2\alpha_2}
+	\times
+	\frac{2\rho_2\alpha_2}{\rho_1\alpha_1 + \rho_2\alpha_2}
+	\times \bigl(-R_0\bigr)
+	= -R_0\bigl(1 - R_0^2\bigr)
+\end{equation*}
+
+
+% شکل: بازتاب‌های چندگانه‌ی موج از لاملا (چهار جمله‌ی نخست سری)
+% نیازمند: \usetikzlibrary{arrows.meta} در پیش‌گفتار
+% در صورت آینه‌شدن شکل در سند، آن را داخل \begin{LTR}...\end{LTR} قرار دهید.
+\begin{figure}[htb]
+    \centering
+    \begin{tikzpicture}[line cap=round, scale=0.85,
+        >={Stealth[length=2.8mm, width=2.2mm, inset=0.6mm, round]},
+        ray/.style={line width=0.7pt, ->}]   % فلش را داخل ray style بگذارید
+        
+        % مرزهای لاملا
+        \draw[line width=0.9pt] (-6.0,0)    -- (6.0,0);
+        \draw[line width=0.9pt] (-6.0,-1.7) -- (6.0,-1.7);
+        \node[right=4pt] at (6.0,0)    {$z = 0$};
+        \node[right=4pt] at (6.0,-1.7) {$z = d$};
+        
+        % جمله‌ی اول: بازتاب مستقیم از z=0
+        \draw[ray] (-5.35,1.6) -- (-5.0,0) -- (-4.72,1.6);
+        
+        % جمله‌ی دوم: یک رفت‌وبرگشت در لاملا
+        \draw[ray] (-3.0,1.6) -- (-2.6,-1.7) -- (-2.25,1.6);
+        
+        % جمله‌ی سوم: دو برخورد با z=d
+        \draw[ray] (-0.15,1.6) -- (0.25,-1.7) -- (0.65,0)
+        -- (1.05,-1.7) -- (1.42,1.6);
+        
+        % جمله‌ی چهارم: سه برخورد با z=d
+        \draw[ray] (3.2,1.6) -- (3.6,-1.7) -- (3.95,0)
+        -- (4.3,-1.7) -- (4.65,0) -- (5.0,-1.7) -- (5.37,1.6);
+    \end{tikzpicture}
+    \caption{بازتاب موج از لاملا.}
+    \label{fig:lamella-multiples}
+\end{figure}

@@ -6,14 +6,19 @@ edit: _data/courses.yml
 <h1>Courses</h1>
 {% for c in site.data.courses %}<section class="box">
 <h2>{{ c.course }}</h2>
+{% if c.figure %}<img class="fig" src="{{ c.figure.src | relative_url }}" alt="{{ c.figure.alt | escape }}" loading="lazy">{% endif %}
 <p>{{ c.about }}</p>
+{% if c.pdf %}<p><a href="{{ c.pdf | relative_url }}">Read the notes (PDF)</a></p>{% endif %}
+{% if c.videos %}<ul class="list">
+{% for v in c.videos %}<li><a href="{{ v.url }}">{{ v.title }}</a><span class="date">{{ v.kind }}</span></li>
+{% endfor %}</ul>{% endif %}
 </section>
-<div class="two">
+{% if c.languages %}<div class="two">
 {% for l in c.languages %}<section class="box" lang="{{ l.lang }}">
 <h2>{{ l.name }}</h2>
 <ul class="list">
 {% for f in l.files %}<li><a href="{{ f.file | relative_url }}">{{ f.title }}</a><span class="date">PDF</span></li>
 {% endfor %}</ul>
 </section>
-{% endfor %}</div>
+{% endfor %}</div>{% endif %}
 {% endfor %}

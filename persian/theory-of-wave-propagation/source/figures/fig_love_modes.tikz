@@ -1,0 +1,71 @@
+% ---------------------------------------------------------------------------
+% Graphical solution of the Love-wave dispersion equation  f(x,omega) = tan x,
+%     f(x,omega) = (mu2 / (mu1 x)) [ omega^2 d1^2 (b1^-2 - b2^-2) - x^2 ]^(1/2)
+% Each intersection x_i is one mode; x_0 is the root of f. Drawn with
+% x_0 = 4.4 and mu2/mu1 = 1.5, which gives two modes.
+%
+% Needs:  \usetikzlibrary{arrows.meta}
+% ---------------------------------------------------------------------------
+\begingroup
+% babel-french makes ; : ! ? active, which breaks the pgf syntax.
+% Plain catcodes undo that for this group, with or without babel.
+\catcode`\;=12 \catcode`\:=12 \catcode`\!=12 \catcode`\?=12 \relax
+\begin{tikzpicture}[
+    x=1.40cm, y=0.70cm,
+    >={Stealth[length=2.2mm,width=1.5mm]},
+    declare function={
+      xz    = 4.4;
+      rmu   = 1.5;
+      f(\x) = rmu/\x*sqrt(xz*xz - \x*\x);
+    }
+  ]
+  \def\ylo{-2.3} \def\yhi{6.1} \def\xhi{8.3}
+  \def\eps{0.125}          % keeps |tan| below 8 near each asymptote
+
+  % ---- asymptotes --------------------------------------------------------
+  \foreach \n in {0,1,2}
+    \draw[black!45,dash pattern=on 2.2pt off 1.8pt,line width=0.45pt]
+          ({(\n+0.5)*pi},\ylo) -- ({(\n+0.5)*pi},\yhi);
+
+  % ---- tan x, branch by branch, clipped to the frame ---------------------
+  \begin{scope}
+    \clip (0,\ylo) rectangle (7.95,\yhi);
+    \foreach \n in {0,1,2}{
+      \draw[line width=0.8pt,smooth,samples=90,
+            domain={\n*pi}:{(\n+0.5)*pi-\eps}]    plot (\x,{tan(\x r)});
+      \draw[line width=0.8pt,smooth,samples=90,
+            domain={(\n+0.5)*pi+\eps}:{(\n+1)*pi}] plot (\x,{tan(\x r)});
+    }
+    % ---- f(x,omega) ------------------------------------------------------
+    \draw[line width=1.3pt,smooth,samples=160,domain=0.85:4.4]
+          plot (\x,{f(\x)});
+  \end{scope}
+
+  % ---- axes --------------------------------------------------------------
+  \draw[->,line width=0.6pt] (0,0) -- (\xhi,0)
+        node[above left=-1pt,font=\footnotesize] {$x$};
+  \draw[->,line width=0.6pt] (0,\ylo) -- (0,\yhi);
+
+  % ---- ticks -------------------------------------------------------------
+  \foreach \p/\lab in {%
+      0.5/{$\tfrac{\pi}{2}$}, 1/{$\pi$}, 1.5/{$\tfrac{3\pi}{2}$},
+      2/{$2\pi$}, 2.5/{$\tfrac{5\pi}{2}$}}
+    \draw[line width=0.6pt] ({\p*pi},0) -- ++(0,-0.17)
+          node[below,font=\scriptsize,inner sep=3pt] {\lab};
+
+  % ---- the modes ---------------------------------------------------------
+  \foreach \r/\i/\dx in {1.3578/1/-7pt, 3.8398/2/-7pt}{
+    \draw[red!75!black,dotted,line width=0.8pt] (\r,0) -- (\r,{tan(\r r)});
+    \fill[red!75!black] (\r,{tan(\r r)}) circle[radius=1.7pt];
+    \node[red!75!black,font=\scriptsize,anchor=north,
+          xshift=\dx,yshift=-4pt] at (\r,0) {$x_\i$};
+  }
+  \fill (4.4,0) circle[radius=1.3pt];
+  \node[font=\scriptsize,anchor=south west,xshift=-5pt,yshift=2pt]
+        at (4.4,0) {$x_0$};
+
+  % ---- curve labels ------------------------------------------------------
+  \node[font=\footnotesize] at (2.80,4.20) {$\tan x$};
+  \node[font=\footnotesize] at (2.25,1.15) {$f(x,\omega)$};
+\end{tikzpicture}
+\endgroup

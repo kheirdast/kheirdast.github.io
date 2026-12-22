@@ -1,0 +1,161 @@
+\chapter{حل اساسی میدان موج در محیط بی‌نهایت و به دست آوردن حل استوکس}
+\section{مقدمه}
+در این بخش، جواب معادله‌ی دیفرانسیل ناویه را در محیط بی‌نهایت همگن به دست می‌آوریم. 
+\section{معادله‌ی ناویه}
+رابطه‌ی نیرو-تغییر شکل در یک جامد الاستیک توسط معادله‌‌ی دیفرانسیل ناویه بیان می‌شود.
+\begin{ntdefinition}
+	\textbf{معادله‌ی ناویه}		
+	چنانچه تغییر شکل در یک جامد الاستیک خطی همگن و همسانگرد، با ضریب لامه‌ی $\lambda$ و مدول برشی $\mu$، توسط میدان   برداری $\mathbf{u}(\mathbf{x},t)$ نمایش داده شده و به این جسم الاستیک نیروی حجمی $\mathbf{f}(\mathbf{x},t)$ وارد گردد، معادله‌ی دیفرانسیل زیر بر تغییر شکل این جسم حاکم خواهد بود. 
+	\begin{equation} \label{eq:navier_equation}
+		\rho \ddot{\mathbf{u}}(\mathbf{x},t)=\mathbf{f}(\mathbf{x},t)+(\lambda+2\mu)\nabla(\nabla \mathbf{u}(\mathbf{x},t)) - \mu \nabla\times(\nabla\times \mathbf{u}(\mathbf{x},t))
+	\end{equation}
+	
+\end{ntdefinition}
+معادله‌ی پیچیده‌ی فوق را با استفاده از تجزیه‌ی هوشمندانه‌ی هلم‌هولتز، می‌توان به معادلات دیفرانسیل ساده و قابل حل تبدیل کرد.
+\section{تجزیه‌ی هلم‌هولتز}
+برای میدان برداری $\mathbf{Z(x)}$ همواره تجزیه‌ی برداری (\ref{eq:helmholtz_decomposition}) وجود دارد، 
+\begin{equation} \label{eq:helmholtz_decomposition}
+	\mathbf{Z}=\nabla X + \nabla \times \mathbf{Y} \hspace{1cm}\textrm{با} \hspace{1cm} \nabla \cdot \mathbf{Y}=0
+\end{equation}
+حالا فرض کنید میدان برداری $\mathbf{Z(x)}$ را به ما بدهند و از ما بخواهند $X$ و $\mathbf{Y}$ را به دست بیاوریم، برای این منظور باید ابتدا معادله‌ی دیفرانسیل پوآسون (رابطه‌ی \ref{eq:poisson_equation}) را حل کنیم
+\begin{equation} \label{eq:poisson_equation}
+	\nabla^2 \mathbf{W}=\mathbf{Z}
+\end{equation}  
+و سپس از (اتحاد \ref{eq:identity}) برای به دست آوردن $X$ و $\mathbf{Y}$ استفاده نماییم.
+\begin{equation} \label{eq:identity}
+	\nabla^2 \mathbf{W}=\nabla(\underbrace{\nabla \cdot \mathbf{W}}_{X}) - \nabla \times (\underbrace{\nabla \times \mathbf{W}}_{\mathbf{Y}})
+\end{equation}
+
+\begin{ntdefinition}
+	\textbf{معادله‌ی دیفرانسیل پوآسون}
+	یکی از مشهورترین معادلات دیفرانسیل کلاسیک است
+	\begin{equation*}
+		\nabla^2 \phi=f
+	\end{equation*}
+	در میدان سه‌بعدی، حل خصوصی این معادله‌ی دیفرانسیل از رابطه‌ی زیر به دست می‌آید
+	\begin{equation} \label{eq:poisson_solution}
+		\phi(\mathbf{x})=-\int\int\int\frac{f(\xi)}{4 \pi |\mathbf{x-\xi}|}\mathrm{d}V(\xi)
+	\end{equation}
+	در حالت خاص، اگر $f=\delta(x)$ باشد، جواب معادله‌ی پوآسون برابر با $\frac{1}{4 \pi |\mathbf{x}|}$ یا $\frac{1}{4\pi r}$ است که در آن $r$ فاصله‌ی نقطه‌ی $\mathbf{x}$ تا مبدأ مختصات است.
+\end{ntdefinition}
+
+\section{قضیه‌ی لامه}
+اگر $\mathbf{u}$ معادله‌ی ناویه (\ref{eq:navier_equation}) را ارضا نماید، در صورتیکه که برای نیروی حجمی $\mathbf{f}$، مقدار اولیه‌ی $\mathbf{u}(\mathbf{x},0)$، و مشتق زمانی آن، $\dot{\mathbf{u}}(\mathbf{x},0)$، تجزیه‌ی هلم‌هولتز به شکل زیر موجود باشد: 
+\begin{eqnarray}
+	\mathbf{f}=\nabla \mathrm{\upphi} + \nabla \times \mathbf{\mathrm{\uppsi}} \hspace{1cm}\textrm{با} \hspace{1cm} \nabla \cdot \mathbf{\mathrm{\uppsi}}= 0 \\
+	\dot{\mathbf{u}}(\mathbf{x},0)=\nabla \mathrm{A} + \nabla \times \mathbf{\mathrm{B}} \hspace{1cm}\textrm{با} \hspace{1cm} \nabla \cdot \mathbf{\mathrm{B}}= 0 \\
+	\mathbf{u}(\mathbf{x},0)=\nabla \mathrm{C} + \nabla \times \mathbf{\mathrm{D}} \hspace{1cm}\textrm{با} \hspace{1cm} \nabla \cdot \mathbf{\mathrm{D}}= 0
+\end{eqnarray}
+آنگاه، $\phi$ و $\mathbf{\psi}$ وجود دارند به نحوی که
+\begin{eqnarray} 
+	&\mathbf{u}=\nabla \phi + \nabla \times \mathbf{\psi} \hspace{1cm}  \hspace{1cm} &\nabla \cdot \mathbf{\psi}=0 \label{eq:u}\\
+	&\ddot{\phi}=\frac{\upphi}{\rho}+\alpha^2 \nabla^2 \phi \hspace{1cm}  \hspace{1cm} &\alpha^2=\frac{\lambda+2\mu}{\rho} \label{eq:lame_phi}\\
+	&\mathbf{\ddot{\psi}}=\frac{\mathbf{\uppsi}}{\rho}+\beta^2 \nabla^2 \mathbf{\psi} \hspace{1cm}  \hspace{1cm} &\beta^2=\frac{\mu}{\rho} \label{eq:lame_psi}
+\end{eqnarray}
+گام اول حل معادله‌ی دیفرانسیل بالا تجزیه‌‌ی نیروی حجمی $\mathbf{f}$ و یافتن توابع پتانسیل $\upphi$ و $\mathbf{\uppsi}$ است، به عنوان ساده‌ترین حل فرض کنید نیروی $f_i$، نیروی واحد در جهت $\mathbf{e}_1$ در مبدأ مختصات است.
+
+\begin{equation}
+	\mathbf{f}=X_0(t) \delta(\mathbf{x}) \mathbf{e}_1
+\end{equation}
+برویم $\upphi$ و $\mathbf{\uppsi}$  را با استفاده از جواب معادله‌ی پوآسون (\ref{eq:poisson_solution}) به دست بیاوریم. حل معادله دیفرانسیل $\nabla^2 \mathbf{W}=X_0(t) \delta(\mathbf{x}) \mathbf{e}_1$  به صورت زیر است: 
+\begin{equation}
+	\mathbf{W}=-\frac{X_0(t)}{4\pi} \int \frac{\delta(\mathbf{\xi})}{|\mathbf{x-\xi}|}\mathrm{d}\mathbf{\xi}\mathbf{e}_1 = -\frac{X_0(t)}{4\pi r}\mathbf{e}_1
+\end{equation}
+حالا با محاسبه‌ی $\nabla \cdot \mathbf{W}$ و $-\nabla\times\mathbf{W}$ می‌توانیم $\upphi$ و $\mathbf{\uppsi}$ را محاسبه کنیم. از آنالیز تانسورها یادآوری می‌شود که $\nabla\times\mathbf{W}=-\epsilon_{i1k}W_{1,k} \mathbf{e}_i$ می‌باشد.
+\begin{eqnarray}
+	&\upphi=\nabla \cdot \mathbf{W}=-\frac{X_0(t)}{4\pi} \frac{\partial}{\partial x_1}(\frac{1}{r}) \label{eq:body_phi}\\
+	&\mathbf{\uppsi}=-\nabla \times \mathbf{W} = \epsilon_{i1k} W_{1,k} \mathbf{e}_i=-(\epsilon_{213} (\frac{1}{r})_{,3}\mathbf{e}_2+\epsilon_{312} (\frac{1}{r})_{,2}\mathbf{e}_3)\frac{X_0(t)}{4\pi} = (0,\frac{\partial}{\partial x_3} (\frac{1}{r}),-\frac{\partial}{\partial x_2} (\frac{1}{r}))\frac{X_0(t)}{4\pi} \label{eq:body_psi}
+\end{eqnarray}
+
+\section{یافتن توابع پتانسیل لامه}
+
+گام بعدی، یافتن توابع پتانسیل لامه، $\phi$ و $\mathbf{\psi}$ است که از روابط (\ref{eq:lame_phi} ،\ref{eq:lame_psi}) با جایگذاری توابع پتانسیل محاسبه شده در (روابط \ref{eq:body_phi} و \ref{eq:body_psi}) به معادلات دیفرانسیل انتشار موج منجر می‌شود:
+
+\begin{eqnarray}
+	&\ddot{\phi}= -\frac{X_0(t)}{4\rho\pi} \frac{\partial}{\partial x_1}(\frac{1}{r}) + \alpha^2 \nabla^2 \phi \label{eq:wave_phi}\\
+	&{\ddot{\psi}}_i=-\frac{X_0(t)}{4\rho \pi} \epsilon_{i1k} (\frac{1}{r})_{,k} \mathbf{e}_i +\beta^2 \nabla^2 {\psi}_i \label{eq:wave_psi}
+\end{eqnarray}
+با توجه به همگن و همسانگرد بودن محیط و اعمال شدن بار نقطه‌ای در مبدأ مختصات، جواب معادله دارای تقادن کروی خواهد بود. به عبارت دیگر، اگر فرض کنیم در حالت کلی در دستگاه مختصات کروی، 
+$\phi=\phi(r,\varphi,\theta)$
+باشد، با توجه به تقارن کروی فقط تابعی از $r$  خواهد بود، بنابراین چنانچه عملگر لاپلاسین ($\nabla^2$) را در دستگاه مختصات کروی بنویسیم، برابر است با:
+\begin{equation*}
+	\nabla^2 \phi=\frac{1}{r} \frac{\partial^2}{\partial r^2} (r\phi)
+\end{equation*}
+با جایگذاری اخیر، معادلات انتشار موج (\ref{eq:wave_phi} و \ref{eq:wave_psi}) به شکل زیر در می‌آیند.
+\begin{eqnarray}
+	&r\ddot{\phi}= -\frac{rX_0(t)}{4\rho\pi} \frac{\partial}{\partial x_1}(\frac{1}{r}) + \alpha^2 \frac{\partial^2}{\partial r^2} (r\phi) \label{eq:phi_diff}\\
+	&r{\ddot{\psi}}_i=-\frac{rX_0(t)}{4\rho \pi} \epsilon_{i1k} (\frac{1}{r})_{,k} \mathbf{e}_i +\beta^2 \frac{\partial^2}{\partial r^2} (r\psi_i) \label{eq:psi_diff}
+\end{eqnarray}
+برای یافتن جواب معادلات فوق بیایید ابتدا جواب خصوصی  برای معادله موج ناهمگن (رابطه‌ی زیر) را پیدا کنیم.
+
+\begin{equation*}
+	c^2 \frac{\partial^2}{\partial x^2} u(x,t) - \frac{\partial^2}{\partial t^2} u(x,t) = p(t)
+\end{equation*}
+جواب خصوصی معادله‌ی دیفرانسیلی فوق برابر است با \citep[بنگرید به معادله‌ی \lr{3.88} در][]{achenbach1974wave} :
+\begin{equation}
+	u(x,t)=-\int_0^{x/c} \tau p(t-\tau) \mathrm{d}\tau
+\end{equation}
+بیایید معادلات (\ref{eq:psi_diff} و \ref{eq:phi_diff}) را بار دیگر مرتب کنیم،
+\begin{eqnarray}
+	& \alpha^2 \frac{\partial^2}{\partial r^2} (r\phi) - \frac{\partial}{\partial t^2}(r{\phi})= \frac{rX_0(t)}{4\rho\pi} \frac{\partial}{\partial x_1}(\frac{1}{r})  \label{eq:phi_diff_ordered}\\
+	&\beta^2 \frac{\partial^2}{\partial r^2} (r\psi_i) - \frac{\partial}{\partial t^2} (r{\psi}_i)= \frac{rX_0(t)}{4\rho \pi} \epsilon_{i1k} (\frac{1}{r})_{,k} \mathbf{e}_i  \label{eq:psi_diff_ordered}
+\end{eqnarray}
+بنابراین جواب خصوصی معادلات دیفرانسیل (\ref{eq:psi_diff_ordered} و \ref{eq:phi_diff_ordered}) برابر می‌شود با:
+
+\begin{eqnarray}
+	\phi=-\frac{1}{4 \rho \pi} \frac{\partial}{\partial x_1}(\frac{1}{r}) \int_0^{r/{\alpha}} \tau X_0(t-\tau) \mathrm{d}\tau\\
+	\psi_i=-\frac{1}{4 \rho \pi} \epsilon_{i1k} (\frac{1}{r})_{,k} \mathbf{e}_i \int_0^{r/{\beta}} \tau X_0(t-\tau) \mathrm{d}\tau
+\end{eqnarray}
+با جایگذاری جوابهای فوق در (\ref{eq:u}) می‌‌توان جواب خصوصی معادله‌ی انتشار موج را به دست آورد.
+\begin{equation*}
+	\nabla \phi = -\frac{1}{4 \rho \pi} \frac{\partial}{\partial x_i}\bigg(\frac{\partial}{\partial x_1}(\frac{1}{r}) \int_0^{r/{\alpha}} \tau X_0(t-\tau)\mathrm{d}\tau\bigg) = 
+	-\frac{1}{4 \rho \pi} \bigg\{\bigg(\frac{\partial^2}{\partial x_i\partial x_1}(\frac{1}{r}) \int_0^{r/{\alpha}} \tau X_0(t-\tau)\mathrm{d}\tau\bigg)+ \frac{\partial}{\partial x_1}(\frac{1}{r}) \frac{1}{\alpha} \frac{\partial r}{\partial x_i} \frac{r}{\alpha} X_0(t-\frac{r}{\alpha})\bigg\}
+\end{equation*}
+و
+\begin{eqnarray*}
+	\nabla \times \mathbf{\psi} =-\epsilon_{min}\psi_{i,n}\mathbf{e}_m=(\frac{1}{4 \rho \pi}) \epsilon_{min} \frac{\partial}{\partial x_n} \bigg( \epsilon_{i1k} (\frac{1}{r})_{,k} \int_0^{r/{\beta}} \tau X_0(t-\tau) \mathrm{d}\tau \bigg) \mathbf{e}_m =\\
+	(\frac{1}{4 \rho \pi}) \bigg(\epsilon_{min}\epsilon_{i1k} (\frac{1}{r})_{,kn} \int_0^{r/{\beta}} \tau X_0(t-\tau) \mathrm{d}\tau + \epsilon_{i1k} (\frac{1}{r})_{,k}  \epsilon_{min} \frac{\partial r}{\partial x_n}  \frac{1}{\beta} \frac{r}{\beta} X_0(t-\frac{r}{\beta}) \bigg) \mathbf{e}_m
+\end{eqnarray*}
+
+دقت کنید 
+$\epsilon_{min}\epsilon_{i1k}=\delta_{n1}\delta_{mk}-\delta_{nk}\delta_{m1}$
+(چرا؟)
+\begin{eqnarray} \label{eq:psi_expansion}
+	\nabla \times \mathbf{\psi} = (\frac{1}{4 \rho \pi}) \bigg\{ \bigg( \frac{\partial^2}{\partial x_m\partial x_1}(\frac{1}{r}) - \frac{\partial^2}{\partial x_n\partial x_n}(\frac{1}{r}) \delta_{m1}\bigg) \int_0^{r/{\beta}} \tau X_0(t-\tau) \mathrm{d}\tau \nonumber \\
+	+\bigg( \frac{\partial}{\partial x_m} (\frac{1}{r}) \frac{\partial r}{\partial x_1} - \frac{\partial}{\partial x_n} (\frac{1}{r}) \frac{\partial r}{\partial x_n} \delta_{m1} \bigg) \frac{r}{\beta^2}X_0(t-\frac{r}{\beta}) \bigg\}
+	\mathbf{e}_m
+\end{eqnarray}
+دقت کنید که 
+$\frac{\partial r}{\partial x_i}$
+کسینوس هادی خط متصل کننده‌ی مبدأ‌ به نقطه‌ی مشاهده است و آن را با 
+$\gamma_i$
+نمایش می‌دهیم. همچنین 
+$ \frac{\partial}{\partial x_i} (\frac{1}{r}) = \frac{-\gamma_i}{r^2}$
+بنابراین
+\begin{eqnarray}
+	&\frac{\partial}{\partial x_m} (\frac{1}{r}) \frac{\partial r}{\partial x_1}  = \frac{-\gamma_1 \gamma_m}{r^2} \\
+	%&\frac{\partial^2}{\partial x_m \partial x_n} (\frac{1}{r}) = \frac{-\gamma_1 \gamma_m}{r^2} \\
+	&\frac{\partial}{\partial x_n} (\frac{1}{r}) \frac{\partial r}{\partial x_n}  = \frac{-\gamma_n \gamma_n}{r^2} = \frac{-1}{r^2}\\
+	&\bigg(  \frac{\partial}{\partial x_m} (\frac{1}{r}) \frac{\partial r}{\partial x_1} - \frac{\partial}{\partial x_n} (\frac{1}{r}) \frac{\partial r}{\partial x_n} \delta_{m1}  \bigg) = \frac{\delta_{m1} - \gamma_1 \gamma_m}{r^2} \\
+	&\frac{\partial}{\partial x_1}(\frac{1}{r})  \frac{\partial r}{\partial x_i} = \frac{-\gamma_1 \gamma_i}{r^2} 
+\end{eqnarray}
+از جواب معادله‌ی دیفرانسیل پوآسون (\ref{eq:poisson_solution}) یادآوری می‌شود که:
+\begin{equation*}
+	-(\frac{1}{4 \rho \pi})\frac{\partial^2}{\partial x_n\partial x_n}(\frac{1}{r})=\delta(r)
+\end{equation*}
+بنابراین جمله‌ی دوم رابطه‌ی (\ref{eq:psi_expansion}) در $r \neq 0$ برابر صفر خواهد بود. یعنی این جمله در خارج از مبدأ اثری ندارد.
+
+\begin{eqnarray*}
+	u_i (r,t)=&(\frac{1}{4 \rho \pi}) \bigg( \frac{\partial^2}{\partial x_i\partial x_1}(\frac{1}{r}) \int_{r/{\alpha}}^{r/{\beta}} \tau X_0(t-\tau)\mathrm{d}\tau \bigg) + (\frac{1}{4 \rho \pi}) (\frac{\gamma_1 \gamma_i}{r^2} ) \frac{r}{\alpha^2} X_0(t-\frac{r}{\alpha}) \\ &+ (\frac{1}{4 \rho \pi})  \frac{\delta_{m1}- \gamma_1 \gamma_m}{r^2} \frac{r}{\beta^2}X_0(t-\frac{r}{\beta}) \hspace{3cm} r\neq0
+\end{eqnarray*}
+همچنین 
+$\frac{\partial^2}{\partial x_i\partial x_1} (\frac{1}{r}) = \frac{3\gamma_i \gamma_1 - \delta_{1i}}{r^3}$
+و در نتیجه:
+\begin{eqnarray} \label{eq:stokes_solution}
+	u_i (r,t)=&(\frac{1}{4 \rho \pi}) \bigg(  \frac{3\gamma_i \gamma_1 - \delta_{1i}}{r^3}  \int_{r/{\alpha}}^{r/{\beta}} \tau X_0(t-\tau)\mathrm{d}\tau \bigg) + (\frac{1}{4 \rho r \pi \alpha^2}) (\gamma_1 \gamma_i)  X_0(t-\frac{r}{\alpha}) \nonumber \\ &+ (\frac{1}{4 \rho r \pi \beta^2}) (\delta_{m1}-\gamma_1 \gamma_m) X_0(t-\frac{r}{\beta})  \hspace{3cm} r\neq0
+\end{eqnarray}
+
+جواب 
+\ref{eq:stokes_solution}
+به حل استوکس مشهور است.
+
