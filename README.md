@@ -25,6 +25,7 @@ Use **Edit this page** at the bottom of any page, or open the file directly:
 | About, Contact, فارسی | `About.md`, `Contact.md`, `Persian.md` |
 | Publications | `_data/publications.yml` |
 | CV | `_data/cv.yml` (its publications come from `publications.yml`) |
+| Courses | `_data/courses.yml`, with the PDFs in `courses/english` and `courses/french` |
 | Menu, links, job title | `_config.yml` |
 | Colours | the first lines of `assets/style.css` |
 

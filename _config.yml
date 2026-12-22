@@ -23,6 +23,7 @@ menu:
   - {name: About, url: /About.html}
   - {name: Publications, url: /Publications.html}
   - {name: CV, url: /CV.html}
+  - {name: Courses, url: /Courses.html}
   - {name: Posts, url: /Posts.html}
   - {name: Codes, url: "https://github.com/kheirdast"}
   - {name: Contact, url: /Contact.html}

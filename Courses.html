@@ -1,0 +1,19 @@
+---
+layout: plain
+title: Courses
+edit: _data/courses.yml
+---
+<h1>Courses</h1>
+{% for c in site.data.courses %}<section class="box">
+<h2>{{ c.course }}</h2>
+<p>{{ c.about }}</p>
+</section>
+<div class="two">
+{% for l in c.languages %}<section class="box" lang="{{ l.lang }}">
+<h2>{{ l.name }}</h2>
+<ul class="list">
+{% for f in l.files %}<li><a href="{{ f.file | relative_url }}">{{ f.title }}</a><span class="date">PDF</span></li>
+{% endfor %}</ul>
+</section>
+{% endfor %}</div>
+{% endfor %}

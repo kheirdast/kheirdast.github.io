@@ -1,6 +1,6 @@
 # The CV page. Each "section" is one box; each entry is one line in it.
 # To add an entry, copy one, paste it where it belongs and change the values.
-# "where" and "detail" are optional. Publications come from publications.yml.
+# "where", "detail" and "link" are optional. Publications come from publications.yml.
 
 - section: Positions
   entries:
@@ -36,6 +36,7 @@
     - when: "2026 – present"
       what: "Ondes mécaniques 2 (lectures and practicals)"
       where: "Polytech Sorbonne, 4th year, shared with the M2 in geophysics and geotechnics"
+      link: {name: "Course material", url: /Courses.html}
     - when: "2020"
       what: "Teaching assistant, Strong Ground Motion (Ph.D. level)"
       where: "IIEES, Tehran"

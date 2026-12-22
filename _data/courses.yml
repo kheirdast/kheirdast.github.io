@@ -1,0 +1,22 @@
+# The Courses page. To add a document, put its PDF in courses/english or
+# courses/french, then copy an entry below and change the values.
+
+- course: "Mechanical Waves 2 / Ondes mécaniques 2"
+  about: "Polytech Sorbonne, 4th year, shared with the M2 in geophysics and geotechnics. Navid Kheirdast and Ali Janbein, Sorbonne Université."
+  languages:
+    - name: English
+      lang: en
+      files:
+        - {title: "Chapter 1: introduction and setting up", file: /courses/english/chapter-1-introduction.pdf}
+        - {title: "Chapter 2: P, P-SV and SH waves", file: /courses/english/chapter-2-sh-waves.pdf}
+        - {title: "Chapter 2: slides", file: /courses/english/chapter-2-slides.pdf}
+        - {title: "Surface waves", file: /courses/english/surface-waves.pdf}
+        - {title: "Class project", file: /courses/english/class-project.pdf}
+    - name: Français
+      lang: fr
+      files:
+        - {title: "Chapitre 1 : introduction et mise en place", file: /courses/french/chapitre-1-introduction.pdf}
+        - {title: "Chapitre 2 : ondes P, P-SV et SH", file: /courses/french/chapitre-2-ondes-sh.pdf}
+        - {title: "Chapitre 2 : diapositives", file: /courses/french/chapitre-2-diapositives.pdf}
+        - {title: "Les ondes de surface", file: /courses/french/ondes-de-surface.pdf}
+        - {title: "Projet de module", file: /courses/french/projet.pdf}

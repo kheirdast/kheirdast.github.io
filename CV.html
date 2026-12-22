@@ -6,7 +6,7 @@ edit: _data/cv.yml
 <h1>Curriculum vitae</h1>
 {% for s in site.data.cv %}<section class="box">
 <h2>{{ s.section }}</h2>
-{% for e in s.entries %}<div class="entry"><p class="when">{{ e.when }}</p><div><p class="what">{{ e.what }}</p>{% if e.where %}<p>{{ e.where }}</p>{% endif %}{% if e.detail %}<p class="date">{{ e.detail }}</p>{% endif %}</div></div>
+{% for e in s.entries %}<div class="entry"><p class="when">{{ e.when }}</p><div><p class="what">{{ e.what }}</p>{% if e.where %}<p>{{ e.where }}</p>{% endif %}{% if e.detail %}<p class="date">{{ e.detail }}</p>{% endif %}{% if e.link %}<p><a href="{{ e.link.url | relative_url }}">{{ e.link.name }}</a></p>{% endif %}</div></div>
 {% endfor %}</section>
 {% endfor %}
 <section class="box">
