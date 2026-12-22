@@ -1,0 +1,11 @@
+---
+layout: plain
+title: Posts
+---
+<h1>Posts</h1>
+{% for post in site.posts %}<section class="box">
+<h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
+<p class="date">{{ post.date | date: "%-d %B %Y" }}</p>
+<p>{{ post.excerpt | strip_html | strip | truncate: 260 }}</p>
+</section>
+{% endfor %}

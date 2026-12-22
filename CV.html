@@ -1,0 +1,15 @@
+---
+layout: plain
+title: CV
+edit: _data/cv.yml
+---
+<h1>Curriculum vitae</h1>
+{% for s in site.data.cv %}<section class="box">
+<h2>{{ s.section }}</h2>
+{% for e in s.entries %}<div class="entry"><p class="when">{{ e.when }}</p><div><p class="what">{{ e.what }}</p>{% if e.where %}<p>{{ e.where }}</p>{% endif %}{% if e.detail %}<p class="date">{{ e.detail }}</p>{% endif %}</div></div>
+{% endfor %}</section>
+{% endfor %}
+<section class="box">
+<h2>Peer-reviewed publications</h2>
+{% for p in site.data.publications %}<div class="entry"><p class="when">{{ p.year }}</p><div>{% include publication.html p=p %}</div></div>
+{% endfor %}</section>

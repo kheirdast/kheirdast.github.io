@@ -1,0 +1,39 @@
+# Site-wide settings. Change a value here and every page follows.
+title: Navid Kheirdast
+description: Earthquake mechanics and computational seismology
+role: Postdoctoral researcher in earthquake mechanics and computational seismology
+affiliation: Laboratoire Navier, Géotechnique team (CERMES), ENPC
+email: khairdast@gmail.com
+url: https://kheirdast.github.io
+repo: kheirdast/kheirdast.github.io
+branch: main
+
+# Links shown on the home page and in the footer of every page
+links:
+  - {name: Google Scholar, url: "https://scholar.google.com/citations?user=9ZWA_rAAAAAJ"}
+  - {name: ORCID, url: "https://orcid.org/0000-0003-2453-6136"}
+  - {name: ResearchGate, url: "https://www.researchgate.net/profile/Navid-Kheirdast"}
+  - {name: LinkedIn, url: "https://www.linkedin.com/in/navid-kheirdast-33186b210/"}
+  - {name: GitHub, url: "https://github.com/kheirdast"}
+  - {name: Twitter, url: "https://twitter.com/NavidKheirdast"}
+
+# Menu, in order
+menu:
+  - {name: Home, url: /}
+  - {name: About, url: /About.html}
+  - {name: Publications, url: /Publications.html}
+  - {name: CV, url: /CV.html}
+  - {name: Posts, url: /Posts.html}
+  - {name: Codes, url: "https://github.com/kheirdast"}
+  - {name: Contact, url: /Contact.html}
+  - {name: فارسی, url: /Persian.html, lang: fa}
+
+permalink: /posts/:title.html
+future: true
+plugins: [jekyll-feed, jekyll-sitemap]
+exclude: [README.md]
+defaults:
+  - scope: {path: "", type: pages}
+    values: {layout: page}
+  - scope: {path: "", type: posts}
+    values: {layout: post}

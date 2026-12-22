@@ -1,0 +1,79 @@
+# One block per paper, newest first. The Publications and CV pages both read this file.
+# To add a paper, copy a block, paste it at the top and change the values.
+# Optional lines: number, pages, note, pdf, data, summary, figures.
+
+- key: Almakari2026
+  title: "Fault volume digital twin to reproduce the full slip spectrum, scaling, and statistical laws"
+  authors: "Almakari, M., Kheirdast, N., Villafuerte, C., Thomas, M. Y., Dubernet, P., Cheng, J., Gupta, A., Romanet, P., Chaillat, S., & Bhat, H. S."
+  year: 2026
+  journal: "Journal of Geophysical Research: Solid Earth"
+  volume: 131
+  number: 5
+  pages: "e2025JB032915"
+  doi: 10.1029/2025JB032915
+  note: "M. Almakari and N. Kheirdast contributed equally to this work."
+  data: "https://doi.org/10.5281/zenodo.18599125"
+  summary: "We model a main fault together with the network of fractures around it. Adding this damage zone is enough to recover many of the slip behaviours and statistical laws seen in real earthquake catalogs."
+
+- key: Michel2026
+  title: "A rate-and-state friction based criterion for the probability of earthquake fault jumps"
+  authors: "Michel, S., Scotti, O., Hok, S., Bhat, H. S., Kheirdast, N., Romanet, P., Almakari, M., & Cheng, J."
+  year: 2026
+  journal: "Journal of Geophysical Research: Solid Earth"
+  volume: 131
+  number: 4
+  pages: "e2025JB031449"
+  doi: 10.1029/2025JB031449
+  summary: "When can a rupture jump from one fault to another? We propose a criterion built on rate-and-state friction and test it against seismic-cycle simulations, where it does better than the Coulomb stress change alone."
+
+- key: Alikhanzadeh2024
+  title: "Finite fault inversion and hybrid broadband simulation of strong-motion records from the May 28, 2004, Baladeh, Iran, earthquake (Mw = 6.2)"
+  authors: "Alikhanzadeh, R., Zafarani, H., & Kheirdast, N."
+  year: 2024
+  journal: "Physics of the Earth and Planetary Interiors"
+  volume: 357
+  pages: "107282"
+  doi: 10.1016/j.pepi.2024.107282
+
+- key: Zafarani2022
+  title: "Probabilistic tsunami hazard analysis for western Makran coasts, south-east Iran"
+  authors: "Zafarani, H., Etemadsaeed, L., Rahimi, M., Kheirdast, N., Rashidi, A., Ansari, A., Mokhtari, M., & Eskandari-Ghadi, M."
+  year: 2022
+  journal: "Natural Hazards"
+  volume: 115
+  number: 2
+  pages: "1275–1311"
+  doi: 10.1007/s11069-022-05595-2
+  summary: "We present a probabilistic tsunami hazard model for the Iranian coasts of the Makran subduction zone. Considering tsunamigenic events between M7.8 and M9.0, we simulate run-up heights for return periods of 475 and 2475 years. Chabahar has the highest tsunami risk and Sirik the lowest."
+  figures:
+    - {src: /images/tsunami.png, alt: "Tsunami hazard maps of the western Makran coast", caption: "Tsunami hazard maps for the western Makran coast."}
+
+- key: Kheirdast2021a
+  title: "Neuro-fuzzy kinematic finite-fault inversion: 1. Methodology"
+  authors: "Kheirdast, N., Ansari, A., & Custódio, S."
+  year: 2021
+  journal: "Journal of Geophysical Research: Solid Earth"
+  volume: 126
+  number: 8
+  pages: "e2020JB020770"
+  doi: 10.1029/2020JB020770
+  pdf: /files/jgrb55059.pdf
+  summary: "We present a frequency-domain kinematic finite-fault inversion that uses a fuzzy approximation system to expand the seismic source function with fewer basis functions. Fewer basis functions mean fewer small singular values, so the inversion is more stable and less sensitive to noise, at the cost of some resolution. The method works well for low-frequency ground motion; there is still room to improve the high-frequency part."
+  figures:
+    - {src: /images/Screenshot2022-12-27at23.48.44.png, alt: "A target function approximated by four fuzzy basis functions", caption: "A fuzzy system approximates an arbitrary function (black) with four basis functions (dashed)."}
+    - {src: /images/Screenshot2022-12-27at23.59.29.png, alt: "Singular values for increasing numbers of membership functions", caption: "Fewer fuzzy basis functions give fewer small singular values (generalised singular value decomposition)."}
+
+- key: Kheirdast2021b
+  title: "Neuro-fuzzy kinematic finite-fault inversion: 2. Application to the Mw6.2, August/24/2016, Amatrice earthquake"
+  authors: "Kheirdast, N., Ansari, A., & Custódio, S."
+  year: 2021
+  journal: "Journal of Geophysical Research: Solid Earth"
+  volume: 126
+  number: 8
+  pages: "e2020JB020773"
+  doi: 10.1029/2020JB020773
+  pdf: /files/jgrb55058.pdf
+  summary: "We apply the method to real data from the 2016 Amatrice earthquake in central Italy. By inverting static GPS (~0 Hz), high-rate GNSS (below 0.09 Hz) and strong-motion data (0.09 to 0.5 Hz), we obtain the slip-rate history of the earthquake. We train the model on the strong-motion data and then predict the ground motion at the high-rate GNSS stations, which it has not seen."
+  figures:
+    - {src: /images/S2.gif, alt: "Animation of slip rate on the fault plane during the Amatrice earthquake", caption: "Slip-rate history of the Amatrice earthquake."}
+    - {src: /images/train-test-split.png, alt: "Observed and synthetic waveforms at stations in three components", caption: "Observed (black) and synthetic (red) waveforms."}

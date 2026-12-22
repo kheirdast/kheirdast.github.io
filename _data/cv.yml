@@ -1,0 +1,105 @@
+# The CV page. Each "section" is one box; each entry is one line in it.
+# To add an entry, copy one, paste it where it belongs and change the values.
+# "where" and "detail" are optional. Publications come from publications.yml.
+
+- section: Positions
+  entries:
+    - when: "2026 – present"
+      what: "Postdoctoral researcher, GEOPROBE project"
+      where: "Laboratoire Navier, Géotechnique team (CERMES), ENPC, France"
+      detail: "Fully dynamic, multi-physics simulation of the earthquake cycle"
+    - when: "Jun 2025 – 2026"
+      what: "Postdoctoral researcher, CHEESE2P project"
+      where: "Institut des Sciences de la Terre de Paris (ISTeP), Sorbonne Université, Paris, France"
+      detail: "Geodynamically informed earthquake models. Supervisor: Dr. Laetitia Le Pourhiet"
+    - when: "Apr 2022 – Jun 2025"
+      what: "Postdoctoral researcher, ERC PERSISMO project"
+      where: "Laboratoire de Géologie, École normale supérieure – PSL, Paris, France"
+      detail: "Seismic-cycle analysis, energy budget of rupture across the fault zone, and the effect of damaged rock on slow-slip earthquakes. Supervisor: Dr. Harsha S. Bhat"
+
+- section: Education
+  entries:
+    - when: "2014 – 2021"
+      what: "Ph.D. in Seismology"
+      where: "International Institute of Earthquake Engineering and Seismology (IIEES), Tehran, Iran"
+      detail: "Thesis: A new finite-fault inversion method to decrease the number of parameters in model-space using neuro-fuzzy systems. Supervisor: Dr. Anooshiravan Ansari"
+    - when: "2010 – 2013"
+      what: "M.Sc. in Earthquake Engineering"
+      where: "University of Tehran, Iran"
+      detail: "Thesis: Kinematic finite-fault inversion of the 2004 M6.3 Baladeh-Kojur earthquake"
+    - when: "2006 – 2010"
+      what: "B.Sc. in Civil Engineering"
+      where: "Shahid Beheshti University, Tehran, Iran"
+
+- section: Teaching
+  entries:
+    - when: "2026 – present"
+      what: "Ondes mécaniques 2 (lectures and practicals)"
+      where: "Polytech Sorbonne, 4th year, shared with the M2 in geophysics and geotechnics"
+    - when: "2020"
+      what: "Teaching assistant, Strong Ground Motion (Ph.D. level)"
+      where: "IIEES, Tehran"
+    - when: "2012 – 2014"
+      what: "Teaching assistant, Seismic Signal Processing (M2 and Ph.D. level)"
+      where: "IIEES, Tehran"
+    - when: "2008 – 2010"
+      what: "Teaching assistant, Fluid Mechanics (undergraduate)"
+      where: "Shahid Beheshti University, Tehran"
+
+- section: Awards and fellowships
+  entries:
+    - when: "2019"
+      what: "Full grant, international training course on seismology, hazard assessment and risk mitigation"
+      where: "GFZ, Potsdam, Germany"
+    - when: "2018"
+      what: "Sabbatical research scholarship to visit IDL, University of Lisbon (host: Dr. Susana Custódio)"
+      where: "Iran Ministry of Science and Technology"
+    - when: "2014"
+      what: "Ranked 1st of 125 candidates in geophysics, national Ph.D. entrance exam"
+      where: "Iran"
+    - when: "2010"
+      what: "Ranked 1st of 60 graduates, School of Civil Engineering"
+      where: "Shahid Beheshti University"
+
+- section: Professional experience
+  entries:
+    - when: "2020 – 2021"
+      what: "Tsunami hazard analysis of the Iranian coastline in the Makran subduction zone"
+      where: "IIEES. Supervisor: Prof. Hamid Zafarani"
+    - when: "2018"
+      what: "Vibration control of pedestrian bridges under moving loads, Iranmall Complex"
+      where: "Behsaz Andishan Tehran. Project design coordinator"
+    - when: "2017 – 2018"
+      what: "Probabilistic seismic hazard assessment of Hotel Sirjan and of the Qom 1000-bed hospital"
+      where: "Mandero-Chase Consulting Engineers. Project executive director"
+    - when: "2015 – 2017"
+      what: "Seismic design and retrofit of buildings and industrial facilities"
+      where: "Behsaz Andishan Tehran, Group 4 and Rahshahr Group. Team member"
+
+- section: Courses and memberships
+  entries:
+    - when: "2024"
+      what: "NMEM24, Numerical Modeling of Earthquake Motions"
+      where: "Bratislava"
+    - when: "2023"
+      what: "MEALOR II, Damage Mechanics and Local Approach to Fracture"
+      where: "Banyuls-sur-Mer"
+    - when: "2022"
+      what: "Deep Learning and Acceleration with OpenACC on Nvidia GPUs"
+      where: "Stuttgart"
+    - when: "2020"
+      what: "ChEESE Advanced Training on HPC for Computational Seismology"
+      where: "Online"
+    - when: "Since 2018"
+      what: "Member, European Geosciences Union (EGU)"
+    - when: "Since 2019"
+      what: "Member, American Geophysical Union (AGU)"
+
+- section: Skills and languages
+  entries:
+    - when: "Methods"
+      what: "Boundary element, finite difference and discrete wavenumber methods; kinematic source inversion; Bayesian inference (MCMC); neuro-fuzzy systems"
+    - when: "Programming"
+      what: "Python, C, C++, Fortran, MATLAB, C#, Go, SQL"
+    - when: "Languages"
+      what: "Persian (native), English and French (proficient)"

@@ -1,0 +1,12 @@
+---
+layout: default
+---
+<div{% if page.lang == 'fa' %} dir="rtl"{% endif %}>
+<h1>{{ page.title }}</h1>
+{% comment %} Every "## Heading" in the Markdown file starts a new box. {% endcomment %}
+{% assign parts = content | split: "<h2" %}
+{% for part in parts %}{% assign text = part | strip %}{% if text != "" %}<section class="box">
+{% unless forloop.first %}<h2{% endunless %}{{ part }}
+</section>
+{% endif %}{% endfor %}
+</div>

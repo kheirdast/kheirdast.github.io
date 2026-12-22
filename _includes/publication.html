@@ -1,0 +1,3 @@
+{% assign p = include.p %}<p class="ptitle"><a href="https://doi.org/{{ p.doi }}">{{ p.title }}</a></p>
+<p>{{ p.authors | replace: "Kheirdast, N.", "<strong>Kheirdast, N.</strong>" }} ({{ p.year }}). <em>{{ p.journal }}</em>, {{ p.volume }}{% if p.number %}({{ p.number }}){% endif %}{% if p.pages %}, {{ p.pages }}{% endif %}.</p>
+{% if p.note %}<p class="date">{{ p.note }}</p>{% endif %}
