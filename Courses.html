@@ -12,6 +12,9 @@ edit: _data/courses.yml
 {% if c.videos %}<ul class="list">
 {% for v in c.videos %}<li><a href="{{ v.url }}">{{ v.title }}</a><span class="date">{{ v.kind }}</span></li>
 {% endfor %}</ul>{% endif %}
+{% if c.links %}<ul class="list">
+{% for v in c.links %}<li><a href="{{ v.url }}">{{ v.title }}</a><span class="date">{{ v.kind }}</span></li>
+{% endfor %}</ul>{% endif %}
 </section>
 {% if c.languages %}<div class="two">
 {% for l in c.languages %}<section class="box" lang="{{ l.lang }}">

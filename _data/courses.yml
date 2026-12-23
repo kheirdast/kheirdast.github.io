@@ -3,7 +3,7 @@
 #   then add a line under "files".
 #   Other notes: one folder per topic, courses/TOPIC/, with the PDF in it and
 #   the LaTeX files in courses/TOPIC/source/ (list that folder under "exclude"
-#   in _config.yml). "figure" and "videos" are optional.
+#   in _config.yml). "figure", "videos" and "links" are optional.
 
 - course: "Mechanical Waves 2 / Ondes mécaniques 2"
   about: "Polytech Sorbonne, 4th year, shared with the M2 in geophysics and geotechnics. Navid Kheirdast and Ali Janbein, Sorbonne Université."
@@ -24,6 +24,12 @@
         - {title: "Chapitre 2 : diapositives", file: /courses/french/chapitre-2-diapositives.pdf}
         - {title: "Les ondes de surface", file: /courses/french/ondes-de-surface.pdf}
         - {title: "Projet de module", file: /courses/french/projet.pdf}
+
+- course: "Supershear earthquakes"
+  about: "I taught only one session of the course Earthquake Source Mechanics (ENS Paris), the one on supershear rupture, in place of Harsha S. Bhat."
+  links:
+    - {title: "My slides on supershear earthquakes", url: "https://filedn.eu/lg5rE6ReEB4XtX4pGFBGRh4/Teaching/ENS/Earthquake2026/latex/slides/Supershear_Earthquakes.pptx", kind: PowerPoint}
+    - {title: "The full course, by Harsha S. Bhat, Pierre Dublanchet and Carolina Giorgetti", url: "https://harshasbhat.github.io/courses/esm", kind: Course page}
 
 - course: "Frictional instability"
   about: "Lecture notes on why a fault creeps, slips slowly or breaks in an earthquake: friction laws, the spring-slider system, its stability, and the characteristic length of a fault."
