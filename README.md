@@ -35,5 +35,6 @@ In the `.md` pages, every line that starts with `##` opens a new box.
 ## Folders
 
 - `courses/`: course PDFs. LaTeX sources are in each topic's `source/` folder and are not published on the site.
+- `cv/`: the CV as a PDF. After changing `_data/cv.yml` or `_data/publications.yml`, rebuild it with `cv/source/make_cv.py`.
 - `persian/`: Persian documents, organised the same way.
 - `files/`: papers and older documents. `images/` and `media/`: figures and videos.

@@ -48,6 +48,15 @@
       what: "Teaching assistant, Fluid Mechanics (undergraduate)"
       where: "Shahid Beheshti University, Tehran"
 
+- section: Student supervision
+  entries:
+    - when: "2026"
+      what: "Pablo Fava, bibliographic project (projet bibliographique, M2)"
+      where: "Frictional instability of faults"
+    - when: "2025 – 2026"
+      what: "Hooman Salimzadeh, master's thesis"
+      where: "Bayesian kinematic inversion of fault ruptures"
+
 - section: Awards and fellowships
   entries:
     - when: "2019"

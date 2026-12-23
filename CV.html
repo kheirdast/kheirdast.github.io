@@ -4,6 +4,7 @@ title: CV
 edit: _data/cv.yml
 ---
 <h1>Curriculum vitae</h1>
+<p><a href="{{ '/cv/navid-kheirdast-cv.pdf' | relative_url }}">Download as PDF</a></p>
 {% for s in site.data.cv %}<section class="box">
 <h2>{{ s.section }}</h2>
 {% if s.table %}<table><thead><tr>{% for h in s.table.head %}<th scope="col">{{ h }}</th>{% endfor %}</tr></thead><tbody>{% for r in s.table.rows %}<tr>{% for c in r %}<td>{{ c }}</td>{% endfor %}</tr>{% endfor %}</tbody></table>{% endif %}

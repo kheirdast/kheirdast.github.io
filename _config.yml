@@ -35,6 +35,7 @@ plugins: [jekyll-feed, jekyll-sitemap]
 # The LaTeX sources stay in the repository but are not published on the site
 exclude:
   - README.md
+  - cv/source
   - courses/frictional-instability/source
   - courses/discrete-wavenumber/source
   - courses/radiation-damping/source
