@@ -1,0 +1,14 @@
+% Lets the 2020 version of the neveshtuft class run on a current TeX Live.
+% Loaded from main.tex right after xepersian; the class itself is not changed.
+\ExplSyntaxOn
+% name used by older versions of xepersian
+\cs_if_exist:NF \etex_iffontchar:D { \cs_set_eq:NN \etex_iffontchar:D \tex_iffontchar:D }
+% PGaramond has every digit but not the Persian percent sign, which the book does not use
+\cs_set:Nn \__xepersian_mathdigitspec_char_not_exist_error:n { }
+\ExplSyntaxOff
+\makeatletter
+% version numbers such as v39.10.2: keep only the first two parts, which the class compares
+\def\nt@trim#1.#2.#3\@nil{#1.#2}
+\edef\bidiversion{v\expandafter\nt@trim\bidi@version..\@nil}
+\edef\xepersianversion{v\expandafter\nt@trim\xepersian@version..\@nil}
+\makeatother

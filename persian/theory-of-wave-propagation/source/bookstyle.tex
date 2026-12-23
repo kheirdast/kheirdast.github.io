@@ -1,0 +1,96 @@
+% Layout of the book, on top of neveshtuft.cls and neveshtuft.cfg.
+% Change sizes and colours here; the class files stay as they came.
+
+% ---------- page: wider text for long equations, narrower margin ----------
+\geometry{a4paper,top=22mm,bottom=22mm,textwidth=128mm,left=18mm,
+  marginparsep=6mm,marginparwidth=40mm,includehead=true}
+
+% older names of glossaries commands, still used by neveshtuft.cfg
+\providecommand{\glossaryentryfield}[5]{}
+\providecommand{\glossarysubentryfield}[6]{}
+\providecommand{\glossarystyle}[1]{\setglossarystyle{#1}}
+
+% ---------- colours of the drawings ----------
+\definecolor{NavyLink}{HTML}{1F4E79}
+\definecolor{Rust}{HTML}{B7410E}
+\definecolor{Slate}{HTML}{5A6875}
+\definecolor{Moss}{HTML}{4F7942}
+\definecolor{ntdeep}{HTML}{0B5C7D}
+
+\makeatletter
+\AtBeginDocument{%
+  % links: one quiet colour instead of bright blue
+  \hypersetup{colorlinks=true,linkcolor=ntdeep,citecolor=ntdeep,urlcolor=ntdeep,
+    bookmarksnumbered=true,pdfauthor={نوید خیردست (Navid Kheirdast)},
+    pdftitle={تئوری انتشار امواج},pdfsubject={Theory of Wave Propagation},
+    pdfdisplaydoctitle=true}%
+  % large chapter numbers
+  \def\chapfont{\fontsize{72}{72}\selectfont}%
+  \def\apchapfont{\fontsize{54}{54}\selectfont}%
+  % text starts sooner under the chapter band
+  \patchcmd{\@makechapterhead}{230\p@}{125\p@}{}{\typeout{BOOK: head patch failed}}%
+  \patchcmd{\@makeschapterhead}{230\p@}{125\p@}{}{\typeout{BOOK: shead patch failed}}%
+  % figure captions go to the outer margin of the page they really land on
+  \renewcommand*{\@bidituftefloat@checkoddpage}{%
+    \stepcounter{cp@cntr}\xdef\bk@float{fl\thecp@cntr}%
+    \setboolean{@bidituftefloat@odd@page}{true}%
+    \ifodd\pmemlabelref{\bk@float}\relax\else
+      \ifcsname m@\bk@float\endcsname\setboolean{@bidituftefloat@odd@page}{false}\fi\fi}%
+  \let\bk@floatA\@bidituftefloat@float@textwidth
+  \let\bk@floatB\@bidituftefloat@float@fullwidth
+  \renewcommand{\@bidituftefloat@float@textwidth}{\pmemlabel{\bk@float}\bk@floatA}%
+  \renewcommand{\@bidituftefloat@float@fullwidth}{\pmemlabel{\bk@float}\bk@floatB}%
+  % pages before the first section of a chapter show the chapter title
+  \renewcommand{\chaptermark}[1]{\markboth{\thechapter\ \ #1}{\thechapter\ \ #1}}%
+  \def\lstlistingname{Code}%
+  % Python listings
+  \lstset{language=Python,texcl=false,frame=leftline,framerule=2pt,rulecolor=\color{nttitle},
+    backgroundcolor=\color{nttitle!7},numberstyle=\scriptsize\color{Slate},
+    basicstyle=\setLTR\footnotesize\ttfamily,keywordstyle=\color{NavyLink}\bfseries,
+    commentstyle=\color{Moss}\itshape,stringstyle=\color{Rust},
+    xleftmargin=22pt,xrightmargin=4pt,framexleftmargin=18pt,framexrightmargin=4pt,captionpos=t,captiondirection=LTR}%
+}
+\makeatother
+\usepackage{etoolbox}
+
+% ---------- paragraphs, displays, floats ----------
+\widowpenalty=10000 \clubpenalty=10000 \displaywidowpenalty=5000
+\emergencystretch=2em
+\raggedbottom
+\setlength{\intextsep}{16pt plus 4pt minus 4pt}\setlength{\textfloatsep}{20pt plus 4pt minus 4pt}
+\makeatletter\setlength{\@fptop}{0pt}\setlength{\@fpbot}{0pt plus 1fil}\makeatother
+\AtBeginDocument{%
+  \abovedisplayskip=9pt plus 3pt minus 3pt \belowdisplayskip=9pt plus 3pt minus 3pt
+  \abovedisplayshortskip=5pt plus 3pt \belowdisplayshortskip=7pt plus 3pt minus 2pt
+  \setlength{\jot}{6pt}}
+
+% ---------- picture of the title page: rays from a point source in a layered medium ----------
+% speeds 2, 3 and 4.2; take-off angles 15, 25 and 33 degrees; the last one is past the critical angle
+\newcommand{\layeredrays}{%
+\begin{tikzpicture}[remember picture,overlay]
+  \begin{scope}[shift={([xshift=3.6cm,yshift=9.2cm]current page.south west)},x=1.62cm,y=1.62cm,
+      ray/.style={line width=.9pt,ntdeep,line join=round,-{Stealth[length=2.4mm,width=1.8mm]}},
+      rec/.style={fill=nttitle,draw=none}]
+    \fill[nttitle!14] (-4,0) rectangle (13,-2);
+    \fill[nttitle!30] (-4,-2) rectangle (13,-4);
+    \fill[nttitle!50] (-4,-4) rectangle (13,-7);
+    \draw[line width=1.1pt,ntdeep] (-4,0)--(13,0);
+    \begin{scope}
+      \clip (-4,0) rectangle (13,-2);
+      \foreach \r in {.45,.8,1.15,1.5} \draw[nttitle,line width=.7pt] (0,0) circle (\r);
+    \end{scope}
+    % 15 degrees
+    \draw[ray] (0,0)--(.536,-2)--(1.377,-4)--(2.218,-2)--(2.754,0);
+    \draw[ray] (.536,-2)--(1.072,0);
+    \draw[ray] (1.377,-4)--++(-57.1:1.7);
+    % 25 degrees
+    \draw[ray] (0,0)--(.933,-2)--(2.569,-4)--(4.205,-2)--(5.138,0);
+    \draw[ray] (.933,-2)--(1.865,0);
+    \draw[ray] (2.569,-4)--++(-27.5:2);
+    % 33 degrees, totally reflected at the lower boundary
+    \draw[ray] (0,0)--(1.299,-2)--(4.128,-4)--(6.957,-2)--(8.256,0);
+    \draw[ray] (1.299,-2)--(2.598,0);
+    \foreach \x in {1.072,1.865,2.676,5.138,8.256} \fill[rec] (\x,.04)--++(-.13,.24)--++(.26,0)--cycle;
+    \node[star,star points=5,star point ratio=2.3,fill=ntdef,inner sep=2.3pt] at (0,0) {};
+  \end{scope}
+\end{tikzpicture}}

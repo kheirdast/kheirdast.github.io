@@ -1,9 +1,10 @@
 # تئوری انتشار امواج: LaTeX source
 
-Build with XeLaTeX and BibTeX (`compile.sh` or `compile.bat`).
+Build with XeLaTeX and BibTeX (`compile.sh` or `compile.bat`). The main file is `neveshtuft.tex`.
 
-Not included here:
-- `neveshtuft.cls`: a licensed class by Vahid Damanafshan. Put your own copy in this folder.
-- The fonts named in that class. The published PDF uses Nazli in place of Yas and PGaramond.
+- `bookstyle.tex`: page size, colours, listings and the picture on the title page. Change the look here.
+- `compat.tex`: lets the 2020 class run on a current TeX Live.
 
-`neveshtuft.cfg` is a simple replacement for the class's original configuration file.
+Not included here, put your own copies in this folder or install them:
+- `neveshtuft.cls` and `neveshtuft.cfg`: a licensed class by Vahid Damanafshan. The original files work unchanged.
+- The fonts Yas and PGaramond.

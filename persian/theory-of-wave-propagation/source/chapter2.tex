@@ -25,7 +25,7 @@
 % ---------- شکل: محیط لایه‌لایه ----------
 \begin{figure}[htb]
 	\centering
-	\begin{tikzpicture}[line cap=round, scale=0.8,
+	\fitwidth{\begin{tikzpicture}[line cap=round, scale=0.8,
 		>={Stealth[length=2.8mm, width=2.2mm, inset=0.6mm, round]}]
 		% پرتو تابشی و محور قائم
 		\coordinate (O) at (0,0);
@@ -68,7 +68,7 @@
 		% سه‌نقطه‌ی لایه‌های حذف‌شده
 		\node at (0,-3.95) {$\vdots$};
 		\node at (0,-7.55) {$\vdots$};
-	\end{tikzpicture}
+	\end{tikzpicture}}
 	\caption{
 		محیط لایه‌لایه از مایعات که در آن‌ها $\alpha_i$، سرعت موج فشاری، $\phi_i$ چگالی، و $d_i$ ضخامت لایه‌ی $i$اُم می‌باشد. مختصات $z_i$، مختصات سطح پایینی لایه‌ی $i$اُم می‌باشد.
 		}
@@ -351,7 +351,6 @@ $k_j = k'_j = k_{j-1} = k'_{j-1}$ باشد. از این رابطه‌ی بازگ
 	\begin{bmatrix} M_{11} & M_{12} \\ M_{21} & M_{22} \end{bmatrix}
 	\begin{bmatrix} A_1 \\ B_1 \end{bmatrix}
 \end{equation*}
-
 \begin{align}
 	A_n &= M_{11} A_1 + M_{12} B_1 \label{eq:An} \\
 	B_n &= M_{21} A_1 + M_{22} B_1 \label{eq:Bn}
@@ -382,7 +381,6 @@ $R_{PP}$ و $B_{PP}$ به صورت زیر خواهد بود.
 \end{equation*}
 
 \section*{مثال: دو نیم‌فضای همگن پشت سر هم}
-
 \begin{equation*}
 	m_2 = \frac{1}{2\rho_2 l_2} \times
 	\begin{bmatrix}
@@ -399,7 +397,6 @@ $R_{PP}$ و $B_{PP}$ به صورت زیر خواهد بود.
 	l_2 &= \frac{\omega}{\alpha_2}
 	\left(1 - \frac{\alpha_2^2}{\alpha_1^2}\sin^2\varphi\right)^{\!\frac{1}{2}}
 \end{align*}
-
 \begin{equation*}
 	\begin{split}
 		R_{PP} &= -\frac{-l_1\rho_2 + l_2\rho_1}{l_1\rho_2 + l_2\rho_1}
@@ -412,7 +409,6 @@ $R_{PP}$ و $B_{PP}$ به صورت زیر خواهد بود.
 		{\rho_2\alpha_2\cos\varphi + \rho_1\alpha_1\cos\varphi_2}
 	\end{split}
 \end{equation*}
-
 \begin{equation*}
 	B_{PP} = \frac{\alpha_1}{\alpha_2} \times
 	\left(\frac{l_1\rho_2 + l_2\rho_1}{2\rho_2 l_2}
@@ -421,12 +417,12 @@ $R_{PP}$ و $B_{PP}$ به صورت زیر خواهد بود.
 	\left(\frac{2\rho_1 l_1}{l_1\rho_2 + l_2\rho_1}\right)
 \end{equation*}
 
-\section*{مثال: یک لایه در فضای بی‌نهایت\LTRfootnote{Lamella in full-space}}
+\section*{مثال: یک لایه در فضای بی‌نهایت}
 
 % ---------- شکل: مسئله‌ی لاملا ----------
 \begin{figure}[htb]
 	\centering
-	\begin{tikzpicture}[line cap=round, scale=0.9,
+	\fitwidth{\begin{tikzpicture}[line cap=round, scale=0.9,
 		>={Stealth[length=2.8mm, width=2.2mm, inset=0.6mm, round]}]
 		% مرزهای لاملا
 		\draw[line width=0.9pt] (-4,0)    -- (4,0);
@@ -443,7 +439,7 @@ $R_{PP}$ و $B_{PP}$ به صورت زیر خواهد بود.
 		\node at (2.8, 0.55)  {$\alpha_1, \rho_1$};
 		\node at (2.8,-0.7)   {$\alpha_2, \rho_2$};
 		\node at (2.8,-2.0)   {$\alpha_3 = \alpha_1,\ \rho_3 = \rho_1$};
-	\end{tikzpicture}
+	\end{tikzpicture}}
 	\caption{مسئله‌ی لاملا (یک لایه در فضای بی‌نهایت).}
 	\label{fig:lamella}
 \end{figure}
@@ -451,7 +447,7 @@ $R_{PP}$ و $B_{PP}$ به صورت زیر خواهد بود.
 فرض کنید موجی با امتداد قائم ($\varphi = 0$) از محیط ۱ به محیط ۲
 بتابد؛ می‌خواهیم موجی را که به محیط ۱ برمی‌گردد بررسی کنیم.
 
-در این حالت تعداد لایه‌ها $n = 3$،
+در این حالت\LTRfootnote{Lamella in full-space} تعداد لایه‌ها $n = 3$،
 $l_1 = l_3 = \frac{\omega}{\alpha_1}$ و
 $l_2 = \frac{\omega}{\alpha_2}$ است.
 \begin{equation*}
@@ -472,7 +468,6 @@ $l_2 = \frac{\omega}{\alpha_2}$ است.
 		\end{bmatrix}
 	\end{split}
 \end{equation*}
-
 \begin{equation*}
 	\begin{split}
 		m_2 &= \frac{\alpha_2}{2\rho_2} \times
@@ -775,7 +770,7 @@ $-R_0^3\bigl(1 - R_0^2\bigr) e^{-i\omega\frac{4d}{\alpha_2}}$) داخل
 % ---------- شکل: بازتاب موج از لاملا ----------
 \begin{figure}[htb]
 	\centering
-	\begin{tikzpicture}[line cap=round, scale=0.9,
+	\fitwidth{\begin{tikzpicture}[line cap=round, scale=0.9,
 		>={Stealth[length=2.6mm, width=2mm, inset=0.5mm, round]}]
 		% مرزهای لاملا
 		\draw[line width=0.9pt] (-4.5,0)    -- (4.5,0);
@@ -800,7 +795,7 @@ $-R_0^3\bigl(1 - R_0^2\bigr) e^{-i\omega\frac{4d}{\alpha_2}}$) داخل
 		\node at (3.6, 0.7)  {$\alpha_1, \rho_1$};
 		\node at (3.6,-0.7)  {$\alpha_2, \rho_2$};
 		\node at (3.6,-2.0)  {$\alpha_1, \rho_1$};
-	\end{tikzpicture}
+	\end{tikzpicture}}
 	\caption{بازتاب موج از لاملا.}
 	\label{fig:lamella-reflection}
 \end{figure}
@@ -825,7 +820,7 @@ $-R_0^3\bigl(1 - R_0^2\bigr) e^{-i\omega\frac{4d}{\alpha_2}}$) داخل
 % در صورت آینه‌شدن شکل در سند، آن را داخل \begin{LTR}...\end{LTR} قرار دهید.
 \begin{figure}[htb]
     \centering
-    \begin{tikzpicture}[line cap=round, scale=0.85,
+    \fitwidth{\begin{tikzpicture}[line cap=round, scale=0.85,
         >={Stealth[length=2.8mm, width=2.2mm, inset=0.6mm, round]},
         ray/.style={line width=0.7pt, ->}]   % فلش را داخل ray style بگذارید
         
@@ -848,7 +843,7 @@ $-R_0^3\bigl(1 - R_0^2\bigr) e^{-i\omega\frac{4d}{\alpha_2}}$) داخل
         % جمله‌ی چهارم: سه برخورد با z=d
         \draw[ray] (3.2,1.6) -- (3.6,-1.7) -- (3.95,0)
         -- (4.3,-1.7) -- (4.65,0) -- (5.0,-1.7) -- (5.37,1.6);
-    \end{tikzpicture}
+    \end{tikzpicture}}
     \caption{بازتاب موج از لاملا.}
     \label{fig:lamella-multiples}
 \end{figure}

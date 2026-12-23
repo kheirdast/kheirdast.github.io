@@ -1,21 +1,12 @@
-\cleardoublepage
 \begin{fullwidth}
 \thispagestyle{empty}
+\layeredrays
 \begin{tikzpicture}[overlay,remember picture]
-\node [fill=ntsec,align=center,text width=\dimexpr\paperwidth -\marginparwidth-\marginparsep\relax,minimum width=\paperwidth,yshift=-7.8cm,inner sep=1cm,anchor=north east] at (current page.north east) {%
-\RLE{\Huge\baselineskip=1.7cm \bfseries
- تئوری انتشار امواج
-\par}};
+\fill[ntsec] ([yshift=-6.6cm]current page.north west) rectangle ([yshift=-9.8cm]current page.north east);
+\node at ([yshift=-8.2cm]current page.north) {\fontsize{38}{46}\selectfont\bfseries\rl{تئوری انتشار امواج}};
+\node at ([yshift=-3.9cm]current page.north) {\includegraphics[height=2.2cm]{besm}};
+\node at ([yshift=-12cm]current page.north) {\color{ntdeep}\fontsize{24}{30}\selectfont\bfseries\rl{نوید خیردست}};
+\node at ([yshift=-13.4cm]current page.north) {\color{Slate}\Large 1405};
 \end{tikzpicture}
-\begin{center}
-\includegraphics[height=2cm]{besm}
-\par
-\vspace*{8cm}
-\textbf{\color{nttitle}\Huge  نوید خیردست}
-\\[3mm]
-
-\vfill
-
-1405
-\end{center}
+\mbox{}
 \end{fullwidth}

@@ -8,44 +8,22 @@
 
 برای شروع باید ضرایب بازتاب و انتقال را برای دو حالت نمایش داده شده در شکل~\ref{fig:psv-incidence-cases} به دست بیاوریم که در آن حالت~\lr{I} یک موج پایین رونده و حالت~\lr{II} یک موج بالارونده را نشان می‌دهد. در حالت~\lr{I} موج  برخوردی در نیم‌فضای $1$ حرکت می‌کند و در حالت~\lr{II} موج برخوردی در نیم‌فضای $2$ حرکت می‌کند. در اینجا حالت~\lr{I} را با جزئیات بررسی می‌کنیم و حالت~\lr{II} که بسیار مشابه حالت~\lr{I} است را به صورت تمرین به خواننده واگذار می‌کنیم.
 
-% ------------------------------------------------------------------
-% فصل: بازتاب و انتشار موج P-SV در محیط لایه‌لایه
-% تبدیل‌شده از Reflectivity_Method (فصل پنجم، از صفحه‌ی ۳۴ تا انتها)
-%
-% پیش‌نیازها (در پیش‌گفتار سند):
-%   \usetikzlibrary{angles, arrows.meta}
-%   \usepackage{mathtools}
-%
-% برچسب‌های بیرونی که این فصل به آن‌ها ارجاع می‌دهد
-% (باید در فصل ۱ تعریف شده باشند؛ در صورت تفاوت، نامشان را تطبیق بده):
-%   eq:helmholtz-2d  ← مؤلفه‌های تغییرمکان بر حسب پتانسیل‌ها (3-1)
-%   eq:sigma-zz      ← رابطه‌ی تنش قائم (5-1)
-%   eq:sigma-zx      ← رابطه‌ی تنش برشی (6-1)
-%
-% قراردادها: زاویه‌ها \varphi، پتانسیل‌ها \phi و \psi،
-% توان‌های نیم \frac{1}{2}، برچسب‌ها معنایی (نه شماره‌ای)
-% ------------------------------------------------------------------
 
-% ---------- شکل: دو حالت تابش به حدفاصل ----------
 \begin{figure}[htb]
 	\centering
 	\begin{tabular}{@{}p{0.46\linewidth}@{\hskip 12pt}p{0.46\linewidth}@{}}
-		% ----- حالت I (ستون نخست: در متن راست‌به‌چپ، سمت راست) -----
 		\centering
 		\begin{tikzpicture}[line cap=round, scale=0.75,
 			>={Stealth[length=2.8mm, width=2.2mm, inset=0.6mm, round]}]
 			\coordinate (O) at (0,0);
 			\coordinate (Zdn) at (0,-2.2);
 			\coordinate (Zup) at (0,+2.2);
-			% محورها و حدفاصل
 			\draw[->, line width=0.9pt] (-2.6,0) -- (2.6,0)
 			node[above left] {$x$};
 			\draw[->, line width=0.9pt] (0,2.2) -- (Zdn)
 			node[below right] {$z$};
-			% شماره‌ی دو محیط
 			\node at (1.7, 0.35)  {$1$};
 			\node at (1.7,-0.45)  {$2$};
-			% موج تابیده از بالا به پایین
 			\coordinate (I) at (-1.9,1.6);
 			\draw[->, line width=0.9pt] (I) -- (O);
 			\draw[dashed, line width=0.5pt] (O) -- (1.4,-1.2);
@@ -53,7 +31,6 @@
 			pic text={$\varphi$}] {angle = Zup--O--I};
 		\end{tikzpicture}
 		&
-		% ----- حالت II (ستون دوم: سمت چپ) -----
 		\centering
 		\begin{tikzpicture}[line cap=round, scale=0.75,
 			>={Stealth[length=2.8mm, width=2.2mm, inset=0.6mm, round]}]
@@ -65,7 +42,6 @@
 			node[below right] {$z$};
 			\node at (1.7, 0.35)  {$1$};
 			\node at (1.7,-0.45)  {$2$};
-			% موج تابیده از پایین به بالا
 			\coordinate (I) at (-1.9,-1.6);
 			\draw[->, line width=0.9pt] (I) -- (O);
 			\draw[dashed, line width=0.5pt] (O) -- (1.4,1.2);
@@ -344,13 +320,15 @@ $R_{PS}$ ضریبی است که موج \lr{P} را به موج \lr{S} تبدیل
 \begin{fullwidth}
 	\small
 	\begin{equation}
-		\left(-\frac{\lambda_1}{\alpha_1^2}\omega^2 - 2\mu_1 l_1^2\right)
+		\begin{split}
+		&		\left(-\frac{\lambda_1}{\alpha_1^2}\omega^2 - 2\mu_1 l_1^2\right)
 		R^d_{PP}
-		+ \bigl(2\mu_1 k l'_1\bigr) R^d_{PS}
-		+ \left(\frac{\lambda_2}{\alpha_2^2}\omega^2 + 2\mu_2 l_2^2\right)
+		+ \bigl(2\mu_1 k l'_1\bigr) R^d_{PS} \\
+		&\quad + \left(\frac{\lambda_2}{\alpha_2^2}\omega^2 + 2\mu_2 l_2^2\right)
 		T^d_{PP}
 		+ \bigl(2\mu_2 k l'_2\bigr) T^d_{PS}
 		= \frac{\lambda_1}{\alpha_1^2}\omega^2 + 2\mu_1 l_1^2
+		\end{split}
 		\tag{\ref{eq:bc-normal-stress} مجدد}
 	\end{equation}
 \end{fullwidth}
@@ -443,7 +421,6 @@ $R_{PS}$ ضریبی است که موج \lr{P} را به موج \lr{S} تبدیل
 		\tag{\ref{eq:bc-shear-stress} مجدد}
 	\end{equation}
 \end{fullwidth}
-
 \begin{equation}
 	\begin{bmatrix}
 		2\mu_1 k l_1 &
@@ -524,7 +501,6 @@ $R_{PS}$ ضریبی است که موج \lr{P} را به موج \lr{S} تبدیل
 
 
 اگر وابستگی فرکانسی روابط فوق را با عدد موج جایگزین کنیم خواهیم داشت:
-
 \begin{align}
 	\shortintertext{کندی افقی:}
 	u &= \frac{k}{\omega} = \frac{\sin\nu}{\alpha_1}
@@ -539,7 +515,6 @@ $R_{PS}$ ضریبی است که موج \lr{P} را به موج \lr{S} تبدیل
 \end{align}
 
 رابطه‌ی~\ref{eq:psv-boundary-system} به معادله‌ی~\ref{eq:psv-reflection-transmission-system} تبدیل خواهد شد.
-
 \begin{equation}
 	\begin{pmatrix}
 		-u & -b_1 & u & -b_2 \\
@@ -634,8 +609,6 @@ $R_{PS}$ ضریبی است که موج \lr{P} را به موج \lr{S} تبدیل
 \end{table}
 
 در حالتی که موج برخورد کننده از نوع موج~\lr{SV} باشد به شکلی مشابه قابل می‌توانیم ضرایب بازتاب و انتقال را به دست بیاوریم، ضرایب بازتاب و انتقال در این حالت از معادلات~\ref{eq:sv-reflection-transmission-system} به دست می‌آید:
-
-
 \begin{equation}
 	\begin{pmatrix}
 		-u & -b_1 & u & -b_2 \\
@@ -779,12 +752,12 @@ $R_{PS}$ ضریبی است که موج \lr{P} را به موج \lr{S} تبدیل
  
 در این بخش پشته‌ای از $n-1$ لایه را بین دو نیم‌فضای الاستیک همگن در نظر
 می‌گیریم. وضعیت این پشته از لایه‌ها در شکل~\ref{fig:stack-of-layers} نمایش داده شده است. نیم‌فضای بالایی دارای اندیس $0$ است و نیم‌فضای پایینی دارای اندیس $n$ می‌باشد. سرعت موج‌های فشاری، برشی و چگالی لایه‌ی $i$ام را به ترتیب با علائم $\alpha_i$، $\beta_i$ و $\rho_i$ و ضخامت آن را با $d_i$ نمایش می‌دهیم. لایه‌های $i$ و $i+1$ در سطح $z = z_{i+1}$ از یکدیگر جدا می‌شوند. در ادامه‌ی مطالب، وضعیتی که موج برخوردی از نیم‌فضای بالایی به سمت پایین منتشر می‌شود، 
-\textcolor{red}{و به لایه‌ی $i$اُم برخورد می‌کند }
+و به لایه‌ی $i$اُم برخورد می‌کند 
  را با جزئیات ارائه می‌کنیم. حالتی که موج از نیم‌فضای پایینی به سمت بالا منتشر می‌شود نیز بسیار مشابه با حالت اول است و روابط و نتایج آن در ادامه ارائه خواهد شد.
 
-\begin{marginfigure}
+\begin{figure}[htb]
 	\centering
-	\begin{tikzpicture}[
+	\fitwidth{\begin{tikzpicture}[
 		x=0.55cm,
 		y=0.55cm,
 		>=Stealth,
@@ -792,9 +765,6 @@ $R_{PS}$ ضریبی است که موج \lr{P} را به موج \lr{S} تبدیل
 		every node/.style={font=\scriptsize}
 		]
 		
-		%------------------------------------------------
-		% Coordinates
-		%------------------------------------------------
 		\def\xL{0}
 		\def\xZ{1.8}
 		\def\xR{5.6}
@@ -810,27 +780,15 @@ $R_{PS}$ ضریبی است که موج \lr{P} را به موج \lr{S} تبدیل
 		\def\zH{-6.3}
 		\def\zN{-7.7}
 		
-		%------------------------------------------------
-		% z-axis
-		%------------------------------------------------
 		\draw[->] (\xZ,0.45)--(\xZ,-8.5);
 		\node[below] at (\xZ,-8.5){$z$};
 		
-		%------------------------------------------------
-		% Surface
-		%------------------------------------------------
 		\draw[->] (0,\zA)--(\xR,\zA);
 		\node[above right] at (\xR,\zA){$r$, $x$};
 		
-		%------------------------------------------------
-		% Interfaces
-		%------------------------------------------------
 		\foreach \y in {\zB,\zC,\zD,\zE,\zF,\zG,\zH,\zN}
 		\draw (\xL,\y)--(\xR,\y);
 		
-		%------------------------------------------------
-		% Depth labels
-		%------------------------------------------------
 		\node[right] at (\xR,\zA){$z_1=0$};
 		\node[right] at (\xR,\zB){$z_2$};
 		\node[right] at (\xR,\zE){$z_m$};
@@ -839,27 +797,18 @@ $R_{PS}$ ضریبی است که موج \lr{P} را به موج \lr{S} تبدیل
 		\node[right] at (\xR,\zH){$z_{i+1}$};
 		\node[right] at (\xR,\zN){$z_n$};
 		
-		%------------------------------------------------
-		% Receivers
-		%------------------------------------------------
 		\foreach \x in {2.9,3.3,3.7,4.1,4.5,4.9}
 		\node at (\x,0.18){$\times$};
 		
 		\node[above] at (4.0,0.45){\RL{گیرنده‌‌ها در	 $(z=0)$}};
 		
-		%------------------------------------------------
-		% Point source
-		%------------------------------------------------
 		\fill (\xZ,\zS) circle (1.4pt);
 		
 		\draw[dashed]
 		(-1.7,\zS)--(\xR,\zS);
 		
-		\node[above right] at (\xZ,\zS){\RL{چشمه‌ی نقطه‌ای}};
+		\node[above right,xshift=3pt] at (\xZ,\zS){\RL{چشمه‌ی نقطه‌ای}};
 		
-		%------------------------------------------------
-		% Layer index
-		%------------------------------------------------
 		\node at (0.5,0.35){\RL{اندیس لایه}};
 		
 		\node at (0.8,-0.35){$0$};
@@ -871,19 +820,12 @@ $R_{PS}$ ضریبی است که موج \lr{P} را به موج \lr{S} تبدیل
 		\node at (0.8,-5.9){$i$};
 		\node at (0.8,-7.9){$n$};
 		
-		%------------------------------------------------
-		% Material parameters
-		%------------------------------------------------
 		\node at (3.0,-6.0)
 		{$\alpha_i\quad\beta_i\quad\rho_i$};
 		
-		% Thickness annotate
 		\draw[<->, line width=0.5pt] (5.0,\zG) -- (5.0,\zH)
 		node[midway, right=1pt] {$d_i$};
 		
-		%------------------------------------------------
-		% Braces
-		%------------------------------------------------
 
 		\draw[decorate,
 		decoration={brace,amplitude=4pt}]
@@ -892,14 +834,11 @@ $R_{PS}$ ضریبی است که موج \lr{P} را به موج \lr{S} تبدیل
 		
 	
 		
-		%------------------------------------------------
-		% Left vertical arrow
-		%------------------------------------------------
 		\fill (-1.7,\zE) circle (1.6pt);
 		\draw[->] (-1.7,\zE) -- (-1.7,-8.30) node[midway,left=2pt]{$R^{-}$};
 		\draw[->] (-1.7,\zE) -- (-1.7,+0.18) node[midway,left=2pt]{$R^{+}$};
 		
-	\end{tikzpicture}
+	\end{tikzpicture}}
 	
 	\caption{
 		محیط لایه‌ای متشکل از $n-1$ لایه‌ی همگن میان دو نیم‌فضای همگن.
@@ -909,12 +848,11 @@ $R_{PS}$ ضریبی است که موج \lr{P} را به موج \lr{S} تبدیل
 		ضرایب انتقال $\mathbf{T}^{+}$، $T^{+}$ به کدام بخش از محیط مربوط
 		می‌شوند.}
 	\label{fig:stack-of-layers}
-\end{marginfigure}
+\end{figure}
 
 \subsection{موج \lr{P-SV}}
 
 در انتشار موج \lr{P-SV} در لایه‌ی $i$ام، یا $z_{i}<z<z_{i+1}$ (شکل~\ref{fig:stack-of-layers}) همانند معادلات~\ref{eq:sh-incident} تا \ref{eq:sh-transmitted}، توابع پتانسیل به صورت زیر قابل بیان است:
-
 \begin{equation}\label{eq:potentials-layer}
 	\left.
 	\begin{aligned}
@@ -931,7 +869,6 @@ $R_{PS}$ ضریبی است که موج \lr{P} را به موج \lr{S} تبدیل
 {\textbf{آرگومان موج پایین‌رونده}
 تابع پتانسیل یک موج مسطح را در نظر بگیرید. فرض کنید آرگومان این تابع به صورت $\mathrm{j}(\omega t-kx-l_i(z-z_i))$ باشد. جبهه‌ی موج را وضعیتی که مقدار آرگومان ثابت باشد، در نظر بگیرید. با فرض  افزایش یافتن زمان، $t$، و فرض ثابت بودن $x$، برای آنکه آرگومان ثابت بماند، باید $-(z-z_i)<0$ باشد. این یعنی با گذشته زمان $z>z_i$ می‌شود و موج به سمت $z$های بزرگتر که جهت پایین است گسترش می‌یابد. به این ترتیب، توابع پتانسیلی که با ضرایب $A_i$ و $C_i$ نمایش داده شده‌اند، امواجی پایین‌رونده و توابع پتانسیلی که با ضرایب $B_i$ و $D_i$ نمایش داده شده‌اند، امواج بالارونده رو نشان می‌‌دهند.
 }
-
 \begin{equation}\label{eq:refl-top}
 	\begin{aligned}
 		PPT_i &= \frac{B_i}{A_i} \,, &\qquad SPT_i &= \frac{B_i}{C_i} \,, \\[1ex]
@@ -952,23 +889,20 @@ $R_{PS}$ ضریبی است که موج \lr{P} را به موج \lr{S} تبدیل
 
 \begin{marginfigure}
 	\centering
-	\begin{tikzpicture}[>={Stealth[length=3mm]}, line cap=round, scale=1.1]
-		% interface
+	\fitwidth{\begin{tikzpicture}[>={Stealth[length=3mm]}, line cap=round, scale=1.1]
 		\draw[thick] (0,0) -- (4.5,0);
 		\node[below left] at (4.75,0.) {$z = z_{i}$};
 		
-		% arrows (unchanged)
 		\draw[->,thick] (0.50,-0.75) -- (1.0,-0.05);   % B up-going   (left)
 		\draw[->,thick] (1.25,-0.05) -- (1.75,-0.75);  % A down-going (right)
 		\draw[->,thick] (2.50,-0.75) -- (3.00,-0.05);  % D up-going   (left)
 		\draw[->,thick] (3.25,-0.05) -- (3.75,-0.75);  % C down-going (right)
 		
-		% labels: all on one level (y=-0.30), each on the OUTER side of its arrow
 		\node[anchor=east] at (0.70,-0.90) {$B_{i}$};  % up   -> outer-left
 		\node[anchor=west] at (1.53,-0.90) {$A_{i}$};  % down -> outer-right
 		\node[anchor=east] at (2.70,-0.90) {$D_{i}$};  % up   -> outer-left
 		\node[anchor=west] at (3.53,-0.90) {$C_{i}$};  % down -> outer-right
-	\end{tikzpicture}
+	\end{tikzpicture}}
 	\caption{
 		دامنه‌ی توابع پتانسیل امواج بالارونده و پایین‌رونده در تراز بالایی لایه‌ی $i$اُم.
 	}
@@ -986,26 +920,20 @@ $R_{PS}$ ضریبی است که موج \lr{P} را به موج \lr{S} تبدیل
 
 \begin{figure}[htb]
 	\centering
-	\begin{tikzpicture}[>={Stealth[length=3mm]}, line cap=round, scale=1.1]
-		% interface
+	\fitwidth{\begin{tikzpicture}[>={Stealth[length=3mm]}, line cap=round, scale=1.1]
 		\draw[thick] (0,0) -- (10,0);
 		\node[below left] at (0.9,0) {$z = z_{i+1}$};
-		% layer labels
 		\node at (9.2, 1.6) {\RL{لایه‌ی $i$}};
 		\node at (9.2,-1.6) {\RL{لایه‌ی $i+1$}};
-		% above, incident (down-going toward interface)
 		\draw[->,thick] (2.0,1.5) -- (3.0,0.1) node[pos=0.25,left ] {$a_1$};
 		\draw[->,thick] (3.0,1.5) -- (4.0,0.1) node[pos=0.25,right] {$c_1$};
-		% above, reflected (up-going away from interface)
 		\draw[->,thick] (5.0,0.1) -- (6.0,1.5) node[pos=0.75,left ] {$b_1$};
 		\draw[->,thick] (6.0,0.1) -- (7.0,1.5) node[pos=0.75,right] {$d_1$};
-		% below, transmitted (down-going away from interface)
 		\draw[->,thick] (3.0,-0.1) -- (4.0,-1.5) node[pos=0.75,left ] {$a_2$};
 		\draw[->,thick] (4.0,-0.1) -- (5.0,-1.5) node[pos=0.75,right] {$c_2$};
-		% below, incident from below (up-going toward interface)
 		\draw[->,thick] (6.0,-1.5) -- (7.0,-0.1) node[pos=0.25,left ] {$b_2$};
 		\draw[->,thick] (7.0,-1.5) -- (8.0,-0.1) node[pos=0.25,right] {$d_2$};
-	\end{tikzpicture}
+	\end{tikzpicture}}
 	\caption{دامنه‌ی توابع پتانسیل امواج پایین‌رونده و بالارونده در بالا و
 		پایین حدفاصل تراز $z = z_{i+1}$}
 	\label{fig:interii+1}
@@ -1024,33 +952,28 @@ $R_{PS}$ ضریبی است که موج \lr{P} را به موج \lr{S} تبدیل
 	\end{aligned}
 \end{equation}
 
-\begin{marginfigure}
+\begin{figure}[htb]
 	\centering
-	\begin{tikzpicture}[>={Stealth[length=3mm]}, line cap=round, scale=1.1,
+	\fitwidth{\begin{tikzpicture}[>={Stealth[length=3mm]}, line cap=round, scale=1.1,
 		font=\footnotesize]
-		% interface
 		\draw[thick] (0,0) -- (4.5,0);
 		\node[below left] at (4.75,0.) {$z = z_{i+1}$};
 		
-		% arrows (unchanged)
 		\draw[->,thick] (0.10,+0.75) -- (0.6,+0.05);   % A down-going
 		\draw[->,thick] (0.85,+0.05) -- (1.35,+0.75);  % B up-going
 		\draw[->,thick] (2.90,+0.75) -- (3.40,+0.05);  % C down-going
 		\draw[->,thick] (3.65,+0.05) -- (4.05,+0.75);  % D up-going
 		
-		% labels: all on one level (y=0.30)
-		% down-going -> anchored to arrow END x  (anchor=east, sits left)
-		% up-going   -> anchored to arrow BEGIN x (anchor=west, sits right)
 		\node[anchor=east] at (0.6 ,0.90) {$A_{i}\,\mathrm{e}^{-\mathrm{j}l_i d_i}$};
 		\node[anchor=west] at (0.80,0.90) {$B_{i}\,\mathrm{e}^{+\mathrm{j}l_i d_i}$};
 		\node[anchor=east] at (3.50,0.90) {$C_{i}\,\mathrm{e}^{-\mathrm{j}l'_i d_i}$};
 		\node[anchor=west] at (3.65,0.90) {$D_{i}\,\mathrm{e}^{+\mathrm{j}l'_i d_i}$};
-	\end{tikzpicture}
+	\end{tikzpicture}}
 	\caption{
 		دامنه‌ی توابع پتانسیل امواج بالارونده و پایین‌رونده در تراز پایینی لایه‌ی $1+i$اُم.
 	}
 	\label{fig:M‌Bi}
-\end{marginfigure}
+\end{figure}
 
 
 این ضرایب، به صورت \ref{eq:MB} در ماتریس $\mathbf{MB}_i$ چیده می‌شوند.
@@ -1182,20 +1105,18 @@ $\begin{pmatrix} b_2 \\ d_2 \end{pmatrix}$
 را بر حسب
 $\begin{pmatrix} a_1 \\ c_1 \end{pmatrix}$
 به دست آورد. 
-\begin{eqnarray}\label{eq:solved}
-	\begin{pmatrix} b_2 \\ d_2 \end{pmatrix} = 
+\begin{align}
+	\begin{pmatrix} b_2 \\ d_2 \end{pmatrix} &= 
 	\mathbf{MT}_{i+1} \mathbf{T}^{d}_{i+1} \begin{pmatrix} a_1 \\ c_1 \end{pmatrix} + 
-	\mathbf{MT}_{i+1} \mathbf{R}^{u}_{i+1} \begin{pmatrix} b_2 \\ d_2 \end{pmatrix} 
-	\nonumber \\
+	\mathbf{MT}_{i+1} \mathbf{R}^{u}_{i+1} \begin{pmatrix} b_2 \\ d_2 \end{pmatrix} \notag\\
 	\left[ \mathbf{I} - \mathbf{MT}_{i+1} \mathbf{R}^{u}_{i+1} \right] 
-	\begin{pmatrix} b_2 \\ d_2 \end{pmatrix} =
-	\mathbf{MT}_{i+1} \mathbf{T}^{d}_{i+1} \begin{pmatrix} a_1 \\ c_1 \end{pmatrix} 
-	\nonumber \\
+	\begin{pmatrix} b_2 \\ d_2 \end{pmatrix} &=
+	\mathbf{MT}_{i+1} \mathbf{T}^{d}_{i+1} \begin{pmatrix} a_1 \\ c_1 \end{pmatrix} \notag\\
 	\begin{pmatrix} b_2 \\ d_2 \end{pmatrix}
-	= \left[ \mathbf{I} - \mathbf{MT}_{i+1} \mathbf{R}^{u}_{i+1} \right]^{-1}
+	&= \left[ \mathbf{I} - \mathbf{MT}_{i+1} \mathbf{R}^{u}_{i+1} \right]^{-1}
 	\mathbf{MT}_{i+1} \mathbf{T}^{d}_{i+1}
-	\begin{pmatrix} a_1 \\ c_1 \end{pmatrix}
-\end{eqnarray}
+	\begin{pmatrix} a_1 \\ c_1 \end{pmatrix} \label{eq:solved}
+\end{align}
 که در آن $\mathbf{I}$ ماتریس همانی $2\times 2$ است. با استفاده از روابط~\eqref{eq:interface-vector-b} و \eqref{eq:MB-relation} می‌توان نوشت:
 \begin{equation}\label{eq:MB-expanded}
 	\mathbf{MB}_i \begin{pmatrix} a_1 \\ c_1 \end{pmatrix}
@@ -1229,13 +1150,13 @@ $\begin{pmatrix} a_1 \\ c_1 \end{pmatrix}$
 می‌شود، چرا که شامل تبدیل فازهای متعددی شده است که در لایه‌های مختلف روی
 داده است.
 \RTLmarginnote[0cm]{%
-	\noindent\resizebox{\linewidth}{!}{%
-		$\displaystyle
-		\mathbf{MB}_{n-1} = \mathbf{R}^{d}_{n}
-		+ \mathbf{T}^{u}_{n}
-		\left[ \mathbf{I} - \underbrace{\mathbf{MB}_{n}}_{\mathbf{0}}\,\mathbf{R}^{u}_{n} \right]^{-1}
-		\underbrace{\mathbf{MB}_{n}}_{\mathbf{0}}\,\mathbf{T}^{d}_{n}$%
-	}%
+	\begin{equation*}
+		\begin{split}
+		\mathbf{MB}_{n-1} &= \mathbf{R}^{d}_{n} + \mathbf{T}^{u}_{n} \\
+		&\times\Bigl[ \mathbf{I} - \underbrace{\mathbf{MB}_{n}}_{\mathbf{0}}\,\mathbf{R}^{u}_{n} \Bigr]^{-1} \\
+		&\times\underbrace{\mathbf{MB}_{n}}_{\mathbf{0}}\,\mathbf{T}^{d}_{n}
+		\end{split}
+	\end{equation*}%
 }
 
 
@@ -1473,21 +1394,19 @@ $\mathbf{RR}^{u}$ ترکیب کرد. برای انتشار موج \lr{SH} نیز
 \section{امواج منتشر شونده از چشمه‌ی نقطه‌ای}
 
 همچنان که در فصل \ref{chap:point_source} خواهیم دید، توابع پتانسیل امواجی که از چشمه‌ی نقطه‌ای منتشر می‌شوند، در هر لایه‌ی $i=1,\dots,n$ به شکل زیر خواهند بود: 
-\begin{eqnarray}
-	\phi_i(r,\varphi,z) = \begin{bmatrix} \cos l\varphi \\  \sin l\varphi \end{bmatrix} J_{l}(kr) [A_i \mathrm{e}^{-j l_i (z-z_i)} + B_i \mathrm{e}^{+j l_i (z-z_i)} ] \\
-	\Psi_i(r,\varphi,z) = \begin{bmatrix} \cos l\varphi \\  \sin l\varphi \end{bmatrix} [C_i \mathrm{e}^{-j l_i (z-z_i)} + D_i \mathrm{e}^{+j l_i (z-z_i)} ] \label{eq:potential_cyl} \\
-\end{eqnarray}
+\begin{align}
+	\phi_i(r,\varphi,z) &= \begin{bmatrix} \cos l\varphi \\  \sin l\varphi \end{bmatrix} J_{l}(kr) [A_i \mathrm{e}^{-j l_i (z-z_i)} + B_i \mathrm{e}^{+j l_i (z-z_i)} ] \\
+	\Psi_i(r,\varphi,z) &= \begin{bmatrix} \cos l\varphi \\  \sin l\varphi \end{bmatrix} [C_i \mathrm{e}^{-j l_i (z-z_i)} + D_i \mathrm{e}^{+j l_i (z-z_i)} ] \label{eq:potential_cyl}
+\end{align}
 
 \noindent
 که در آن $J_{l}(kr)$ تابع بسل نوع اول از مرتبه‌ی $l=0,1$ می‌باشد. در این توابع پتانسیل از عامل زمان $\mathrm{e}^{i \omega t}$ صرفنظر کرده‌ایم. برای استفاده از ضرایب بازتاب و انتشاری که در بخش قبلی و در انتشار معادلات \ref{eq:potentials-layer} به دست آوردیم، باید یک $jk$ از $\Psi_i$ خارج کنیم. در ادامه دلیل این کار را توضیح می‌دهیم. یادآوری می‌کنیم که در دستگاه مختصات استوانه‌ای، تغییر شکل قائم برابر است با:
-
 \begin{equation}
 	u_z = \phi_{,z} - \Psi_{,rr} - \frac{1}{r}\Psi_{,r} - \frac{1}{r^2}\Psi_{,\varphi\varphi}.
 	\label{eq:uz-cyl}
 \end{equation}
 
 که در آن $\begin{bmatrix} \cos l\varphi \\  \sin l\varphi \end{bmatrix} J_l(kr)$ در معادلهٔ هلم‌هولتز افقی صدق می‌کند و $k$ عدد موج افقی است.
-
 \begin{equation}
 	\Psi_{,rr} + \frac{1}{r}\Psi_{,r} + \frac{1}{r^2}\Psi_{,\varphi\varphi} = -k^2\,\Psi.
 	\label{eq:helmholtz_rphi}
@@ -1495,21 +1414,18 @@ $\mathbf{RR}^{u}$ ترکیب کرد. برای انتشار موج \lr{SH} نیز
 
 
 با جای‌گذاری \eqref{eq:helmholtz_rphi} در \eqref{eq:uz-cyl}:
-
 \begin{equation}
 	u_z = \phi_{,z} + k^2\,\Psi.
 	\label{eq:uz-cyl-simplified}
 \end{equation}
 
 	اکنون این را با فرم متناظر در دستگاه دکارتی (رابطه‌ی \ref{eq:helmholtz-2d}) مقایسه می‌کنیم:
-
 \begin{equation}
 	u_z = \phi_{,z} + \psi_{,x}.
 	\label{eq:uz-cart}
 \end{equation}
 
 در حالت دکارتی، وابستگی افقی به‌صورت $e^{-jkx}$ است، پس مشتق‌گیریِ یک‌مرتبه‌ای فقط یک ضریب $-jk$ تولید می‌کند:
-
 \begin{equation}
 	u_z = \phi_{,z} - jk\,\psi.
 	\label{eq:uz-cart-simplified}
@@ -1518,122 +1434,122 @@ $\mathbf{RR}^{u}$ ترکیب کرد. برای انتشار موج \lr{SH} نیز
 با مقایسهٔ \eqref{eq:uz-cyl-simplified} و \eqref{eq:uz-cart-simplified} مشخص می‌شود که تفاوت اصلی دو دستگاه در یک ضریب اضافه‌ی $jk$ در تابع پتانسیل $\Psi$ در دستگاه استوانه‌‌ای است. به عبارت دیگر، در حالت دکارتی $\psi$ با ضریب $jk$ (توان اول) وارد $u_z$ می‌شود، اما در حالت استوانه‌ای $\Psi$ با ضریب $(jk)^2$ (توان دوم) ظاهر می‌شود. علت این تفاوت، رابطه‌ی میان تغییر شکل و تابع پتانسیل موج \lr{SV} در ههر دستگاه مختصات است. در دستگاه مختصات دکارتی $\mathbf u = \nabla \phi + \nabla \times (\mathbf e_y\psi) + \mathbf e_y u_y$ بوده که یعنی از $\psi$ فقط یک مرتبه مشتق گرفته می‌شود؛ در حالی‌که در دستگاه مختصات استوانه‌ای $\mathbf u = \nabla \phi + \nabla \times \nabla \times (\mathbf e_z\Psi) + \nabla \times (\mathbf e_z\chi)$ می‌باشد که یعنی از تابع پتانسیل $\Psi$ دو مرتبه مشتق ($\nabla \times \nabla \times$) گرفته می‌شود. 
 
 اگر از تابع پتانسیل $\Psi$ در رابطه‌ی \ref{eq:potential_cyl}  ضریب $\dfrac{1}{jk}$ از  بیرون کشیده می‌شود:
-
 \begin{equation}
 	\Psi_i = \begin{Bmatrix}\cos l\varphi \\ \sin l\varphi\end{Bmatrix} J_l(kr)\,\frac{1}{jk}\big[C_i\, e^{-jl_i'(z-z_i)} + D_i\, e^{+jl_i'(z-z_i)}\big].
 	\label{eq:psi-factored}
 \end{equation}
 
 اکنون وقتی این عبارت را در رابطهٔ \eqref{eq:uz-cyl-simplified} جای‌گذاری کنیم:
-
 \begin{equation}
 	u_z = \phi_{,z} + k^2 \cdot \frac{1}{jk}\big[\,\cdots\,\big] = \phi_{,z} + \frac{k}{j}\big[\,\cdots\,\big] = \phi_{,z} - jk\big[\,\cdots\,\big],
 \end{equation}
 	که  همان ضریب $-jk$ در معادله‌ی  \eqref{eq:uz-cart-simplified} می‌شود. بنابراین ما می‌توانیم از ضرایب محیط دوبعدی که در بخش قبلی به دست آوردیم استفاده کنیم و برای این منظور باید در دامنه‌ی امواج \lr{SV} یک $jk$ ضرب ‌بکنیم. از این رو، اگر در دستگاه استوانه‌ای در بالای بالاترین حدفاصل، 	$z=z_1$، دامنه‌ی امواج پایین رونده‌ی 	$A_0$ و 	$C_0$ را داشته باشیم، دامنه‌ی امواج بالارونده در این لایه $B_0$ و $D_0$ به صورت زیر به دست می‌آیند:
-	
 	\begin{equation}
 	\begin{Bmatrix} B_0 \\ D_0 \end{Bmatrix} =
 	\mathbf{RR^d}\begin{Bmatrix} A_0 \\ C_0 \end{Bmatrix} 
 	\end{equation}	
 	به شکلی مشابه، اگر دامنه‌ی امواج بالارونده در پایین‌ترین حدفاصل برابر با $B_n$ و $D_n$ باشند، دامنه‌ی امواج بالارونده در بالاترین لایه $B_0$ و $D_0$ به صورت زیر به دست می‌آیند:
-	
 		\begin{equation}
 		\begin{Bmatrix} B_0 \\ D_0 \end{Bmatrix} =
 		\mathbf{TT^u}\begin{Bmatrix}B_n \\ D_n  \end{Bmatrix} 
 	\end{equation}	
 	
 	به طور مشابه، اگر تابع پتانسیل موج \lr{SH} به صورت زیر باشد:
-	\begin{eqnarray}
-		\chi_i(r,\varphi,z) = \begin{bmatrix} \cos l\varphi \\  \sin l\varphi \end{bmatrix} J_{l}(kr) [E_i \mathrm{e}^{-j l_i (z-z_i)} + F_i \mathrm{e}^{+j l_i (z-z_i)} ] 
-	\end{eqnarray}
+	\begin{align}
+	\chi_i(r,\varphi,z) &= \begin{bmatrix} \cos l\varphi \\  \sin l\varphi \end{bmatrix} J_{l}(kr) [E_i \mathrm{e}^{-j l_i (z-z_i)} + F_i \mathrm{e}^{+j l_i (z-z_i)} ]
+\end{align}
 	بازتاب از بالاترین حدفاصل از رابطه‌ی اسکالر $F_0 = RR^d E_0$ و انتقال از پایین‌ترین حد فاصل تا بالاترین حدفاصل به صورت $F_0 = TT^u F_n$ به دست می‌آید.
 	
 	توابع پتانسیل را در دستگاه استوانه‌ای برای چشمه‌ی نقطه‌ای در فصل \ref{chap:point_source} به دست می‌آوریم. این توابع پتانسیل برای چشمه‌ای واقع شده در 
 	$r=0$
 	و در عمق $z_s$، چنانکه چشمه‌ی ما به صورت چشمه‌ی نقطه‌ای هارمونیک واقع در لایه‌ی $m$اُم باشد،  
 	 برابر با 
-	
-	\begin{eqnarray}
-		\Phi_s&=&\exp(i \omega t ) \bigg\{ \frac{f_z \sgn(z-z_s) }{4 \pi \rho_m}  \int_{0}^{\infty} u \exp(-|z-z_s|\nu_{m,1}) J_0(kr) du + \frac{f_r}{4 \pi \rho_m} \int_{0}^{\infty}  \frac{u^2}{\sqrt{u^2-\alpha^{-2}_m}} \exp(-|z-z_s|\nu_{m,1}) J_1(kr) du \bigg\} \nonumber \\
-		\Psi_s&=&\exp(i \omega t ) \bigg\{\frac{f_z}{4 \pi \rho_m \omega } \int_{0}^{\infty}  \frac{u}{\sqrt{u^2-\beta^{-2}_m}} \exp(-|z-z_s|\nu_{m,2}) J_0(kr) du + \frac{f_r \sgn(z-z_s)}{4\pi\rho_m\omega}  \int_{0}^{\infty}  \exp(-|z-z_s|\nu_{m,2}) J_1(kr) du \bigg\} \nonumber  \\
-		\chi_s&=&\exp(i \omega t ) \bigg\{\frac{-f_{\phi}}{4\pi\rho_m\beta^2_m}  \int_{0}^{\infty}   \frac{1}{ \sqrt{u^2-\beta^{-2}_m}} \exp(-|z-z_s|\nu_{m,2}) J_1(kr) du \bigg\}  \nonumber
-	\end{eqnarray}
+	\begin{align}
+	\Phi_s &= \exp(i \omega t ) \bigg\{ \frac{f_z \sgn(z-z_s) }{4 \pi \rho_m}  \int_{0}^{\infty} u \exp(-|z-z_s|\nu_{m,1}) J_0(kr) du  \notag\\
+	&\qquad + \frac{f_r}{4 \pi \rho_m} \int_{0}^{\infty}  \frac{u^2}{\sqrt{u^2-\alpha^{-2}_m}} \exp(-|z-z_s|\nu_{m,1}) J_1(kr) du \bigg\} \notag\\
+	\Psi_s &= \exp(i \omega t ) \bigg\{\frac{f_z}{4 \pi \rho_m \omega } \int_{0}^{\infty}  \frac{u}{\sqrt{u^2-\beta^{-2}_m}} \exp(-|z-z_s|\nu_{m,2}) J_0(kr) du  \notag\\
+	&\qquad + \frac{f_r \sgn(z-z_s)}{4\pi\rho_m\omega}  \int_{0}^{\infty}  \exp(-|z-z_s|\nu_{m,2}) J_1(kr) du \bigg\} \notag\\
+	\chi_s &= \exp(i \omega t ) \bigg\{\frac{-f_{\phi}}{4\pi\rho_m\beta^2_m}  \int_{0}^{\infty}   \frac{1}{ \sqrt{u^2-\beta^{-2}_m}} \exp(-|z-z_s|\nu_{m,2}) J_1(kr) du \bigg\} \notag
+\end{align}
 	هستند.	یادآوری می‌شود که  $k$ عدد موج افقی و $u$ کندی افقی است و رابطه‌ی بین آن‌ها به صورت 	$u=\frac{k}{\omega}$ می‌باشد. $\nu_{m,1}$ عدد  موج  قائم موج~\lr{P} 	در لایه‌ی $m$ می‌باشد و $a_m = \frac{\nu_{m,1}}{\omega}$ کُندی قائم موج~\lr{P} را نشان می‌دهد. رابطه‌ی میان کُندی افقی و کُندی قائم موج~\lr{P} به صورت $a_m = i\sqrt{\frac{1}{\alpha_m^2}-u^2}$ می‌باشد. برای امواج~\lr{SV} و \lr{SH}، $\nu_{m,2}$ عدد موج قائم را در لایه‌ی $m$ نشان می‌دهد و کُندی قائم برای این امواج برابر با $b_m = \frac{\nu_{m,2}}{\omega}=i \sqrt{\frac{1}{\beta_m^2}-u^2}$ می‌باشد. اگر توابع پتانسیل بالا را بر حسب کُندی‌های افقی و قائم بنویسیم خواهیم داشت:
-	 \begin{eqnarray}\label{eq:source_potentials}
-	 	\Phi_s&=&\exp(i \omega t ) \bigg\{ \frac{f_z \sgn(z-z_s) }{4 \pi \rho_m}  \int_{0}^{\infty} u \exp(-i |z-z_s| a_m \omega) J_0(u \omega r) du \nonumber \\ &+& \frac{f_r}{4 \pi \rho_m} \int_{0}^{\infty}  \frac{u^2}{i a_m} \exp(-i |z-z_s| a_m \omega) J_1(u \omega r) du \bigg\} \nonumber \\
-	 	\Psi_s&=&\exp(i \omega t ) \bigg\{\frac{f_z}{4 \pi \rho_m \omega } \int_{0}^{\infty}  \frac{u}{i b_m} \exp(-i|z-z_s|\nu_{m,2}) J_0(u \omega r) du \nonumber \\&+& \frac{f_r \sgn(z-z_s)}{4\pi\rho_m\omega}  \int_{0}^{\infty}  \exp(-i|z-z_s|\nu_{m,2}) J_1(u \omega r) du \bigg\} \nonumber  \\
-	 	\chi_s&=&\exp(i \omega t ) \bigg\{\frac{-f_{\phi}}{4\pi\rho_m\beta^2_m}  \int_{0}^{\infty}   \frac{1}{i b_m} \exp(-i|z-z_s|\nu_{m,2}) J_1(u \omega r) du \bigg\}  \nonumber
-	 \end{eqnarray}
+	 \begin{align}
+	\Phi_s &= \exp(i \omega t ) \bigg\{ \frac{f_z \sgn(z-z_s) }{4 \pi \rho_m}  \int_{0}^{\infty} u \exp(-i |z-z_s| a_m \omega) J_0(u \omega r) du \notag\\
+	&\quad + \frac{f_r}{4 \pi \rho_m} \int_{0}^{\infty}  \frac{u^2}{i a_m} \exp(-i |z-z_s| a_m \omega) J_1(u \omega r) du \bigg\} \notag\\
+	\Psi_s &= \exp(i \omega t ) \bigg\{\frac{f_z}{4 \pi \rho_m \omega } \int_{0}^{\infty}  \frac{u}{i b_m} \exp(-i|z-z_s|\nu_{m,2}) J_0(u \omega r) du \notag\\
+	&\quad + \frac{f_r \sgn(z-z_s)}{4\pi\rho_m\omega}  \int_{0}^{\infty}  \exp(-i|z-z_s|\nu_{m,2}) J_1(u \omega r) du \bigg\} \notag\\
+	\chi_s &= \exp(i \omega t ) \bigg\{\frac{-f_{\phi}}{4\pi\rho_m\beta^2_m}  \int_{0}^{\infty}   \frac{1}{i b_m} \exp(-i|z-z_s|\nu_{m,2}) J_1(u \omega r) du \bigg\} \label{eq:source_potentials}
+\end{align}
 
 	 
 	\section{دامنه‌ی امواج بالارونده و پایین‌رونده‌ از چشمه‌ی نقطه‌ای}
 	با استفاده از ضرایب بازتاب و انتشار، می‌توانیم توابع پتانسیل~\ref{eq:source_potentials} را از لایه‌ی $m$ در محیط لایه لایه انتشار دهیم تا به سطح زمین برسیم. از چشمه‌ی نقطه‌ای، دو دسته امواج \textbf{بالا رونده} و \textbf{پائین رونده} منتشر می‌شوند و هددف ما در این بخش به دست آوردن دامنه‌های $A_s$, $B_s$, $\dots$, $F_s$ می‌باشد.
 	\subsection{دامنه‌‌ی امواج پایین‌رونده}
 	چنانچه $|z-z_s|>0$ باشد، توابع پتانسیل~\ref{eq:source_potentials} به صورت زیر خواهد بود:
-		 \begin{eqnarray}
-		\Phi_s^{d}&=&\exp(i \omega t ) \bigg\{ \frac{f_z}{4 \pi \rho_m}  \int_{0}^{\infty} u \exp(-i (z-z_s) a_m \omega) J_0(u \omega r) du \nonumber \\ &+& \frac{f_r}{4 \pi \rho_m} \int_{0}^{\infty}  \frac{u^2}{i a_m} \exp(-i (z-z_s) a_m \omega) J_1(u \omega r) du \bigg\} \label{eq:downgoing_potentials_phi} \\
-		\Psi_s^{d}&=&\exp(i \omega t ) \bigg\{\frac{f_z}{4 \pi \rho_m \omega } \int_{0}^{\infty}  \frac{u}{i b_m} \exp(-i (z-z_s) \nu_{m,2}) J_0(u \omega r) du \nonumber \\&+& \frac{f_r }{4\pi\rho_m\omega}  \int_{0}^{\infty}  \exp(-i (z-z_s) \nu_{m,2}) J_1(u \omega r) du \bigg\} \label{eq:downgoing_potentials_psi}  \\
-		\chi_s^{d}&=&\exp(i \omega t ) \bigg\{\frac{-f_{\phi}}{4\pi\rho_m\beta^2_m}  \int_{0}^{\infty}   \frac{1}{i b_m} \exp(-i (z-z_s) \nu_{m,2}) J_1(u \omega r) du \bigg\}  \label{eq:downgoing_potentials_chi}
-	\end{eqnarray}
+		 \begin{align}
+	\Phi_s^{d} &= \exp(i \omega t ) \bigg\{ \frac{f_z}{4 \pi \rho_m}  \int_{0}^{\infty} u \exp(-i (z-z_s) a_m \omega) J_0(u \omega r) du \notag\\
+	&\quad + \frac{f_r}{4 \pi \rho_m} \int_{0}^{\infty}  \frac{u^2}{i a_m} \exp(-i (z-z_s) a_m \omega) J_1(u \omega r) du \bigg\} \label{eq:downgoing_potentials_phi} \\
+	\Psi_s^{d} &= \exp(i \omega t ) \bigg\{\frac{f_z}{4 \pi \rho_m \omega } \int_{0}^{\infty}  \frac{u}{i b_m} \exp(-i (z-z_s) \nu_{m,2}) J_0(u \omega r) du \notag\\
+	&\quad + \frac{f_r }{4\pi\rho_m\omega}  \int_{0}^{\infty}  \exp(-i (z-z_s) \nu_{m,2}) J_1(u \omega r) du \bigg\} \label{eq:downgoing_potentials_psi} \\
+	\chi_s^{d} &= \exp(i \omega t ) \bigg\{\frac{-f_{\phi}}{4\pi\rho_m\beta^2_m}  \int_{0}^{\infty}   \frac{1}{i b_m} \exp(-i (z-z_s) \nu_{m,2}) J_1(u \omega r) du \bigg\}  \label{eq:downgoing_potentials_chi}
+\end{align}
 	
 	 هر تابع پتانسیل دارای دو دسته ضریب خواهد بود، یکی در $J_0(u \omega r)$ و دیگری در $J_1(u \omega r)$ ضرب می‌شوند. ضرایب دسته‌‌ی اول را با زیرنویس $0$ و ضرایب دسته‌ی دوم را با زیرنویس $1$ نمایش می‌دهیم. از این رو
-	 \begin{eqnarray*}
-	A_{s0} &=& \frac{f_z u}{4 \pi \rho_m}  \mathrm{e}^{i \omega a_m }\\
-	A_{s1} &=&  \frac{f_r u^2}{4 i \pi \rho_m a_m}
-	 \end{eqnarray*}	
+	 \begin{align*}
+	A_{s0} &= \frac{f_z u}{4 \pi \rho_m}  \mathrm{e}^{i \omega a_m } \\
+	A_{s1} &= \frac{f_r u^2}{4 i \pi \rho_m a_m}
+\end{align*}	
 	 چنانچه در بالا توضیح دادیم، برای ضرایب تابع پتانسیل موج~\lr{SV} از $\frac{1}{ik}$ فاکتور می‌گیریم. ضرایب موج~\lr{SV} برابر است با:
-	 \begin{eqnarray*}
-	C_{s0} &=& \frac{f_z u^2}{4 \pi \rho_m b_m}\\
-	C_{s1} &=&   \frac{i f_r u}{4\pi\rho_m} 
-	\end{eqnarray*}		 
+	 \begin{align*}
+	C_{s0} &= \frac{f_z u^2}{4 \pi \rho_m b_m} \\
+	C_{s1} &= \frac{i f_r u}{4\pi\rho_m}
+\end{align*}		 
 	و برای موج~\lr{SH}:
-	 \begin{eqnarray*}
-	 E_{s1} = \frac{-f_{\phi}}{4 i \pi \rho_m \beta^2_m b_m}
-	 \end{eqnarray*}	
+	 \begin{align*}
+	E_{s1} &= \frac{-f_{\phi}}{4 i \pi \rho_m \beta^2_m b_m}
+\end{align*}	
 	
 	\subsection{دامنه‌‌ی امواج بالارونده}
 	چنانچه $|z-z_s|<0$ باشد، توابع پتانسیل~\ref{eq:source_potentials} به صورت زیر خواهد بود:
-	\begin{eqnarray}
-		\Phi_s^{u}&=&\exp(i \omega t ) \bigg\{ \frac{-f_z }{4 \pi \rho_m}  \int_{0}^{\infty} u \exp(i (z-z_s) a_m \omega) J_0(u \omega r) du \nonumber \\ &+& \frac{f_r}{4 \pi \rho_m} \int_{0}^{\infty}  \frac{u^2}{i a_m} \exp(i (z-z_s) a_m \omega) J_1(u \omega r) du \bigg\} \label{eq:upgoing_potentials_phi} \\
-		\Psi_s^{u}&=&\exp(i \omega t ) \bigg\{\frac{f_z}{4 \pi \rho_m \omega } \int_{0}^{\infty}  \frac{u}{i b_m} \exp(i (z-z_s) \nu_{m,2}) J_0(u \omega r) du \nonumber \\&+& \frac{-f_r}{4 \pi \rho_m \omega}  \int_{0}^{\infty}  \exp(i (z-z_s) \nu_{m,2}) J_1(u \omega r) du \bigg\} \label{eq:upgoing_potentials_psi} \\
-		\chi_s^{u}&=&\exp(i \omega t ) \bigg\{\frac{-f_{\phi}}{4\pi\rho_m\beta^2_m}  \int_{0}^{\infty}   \frac{1}{i b_m} \exp(i (z-z_s) \nu_{m,2}) J_1(u \omega r) du \bigg\}  \label{eq:upgoing_potentials_chi}
-	\end{eqnarray}
+	\begin{align}
+	\Phi_s^{u} &= \exp(i \omega t ) \bigg\{ \frac{-f_z }{4 \pi \rho_m}  \int_{0}^{\infty} u \exp(i (z-z_s) a_m \omega) J_0(u \omega r) du \notag\\
+	&\quad + \frac{f_r}{4 \pi \rho_m} \int_{0}^{\infty}  \frac{u^2}{i a_m} \exp(i (z-z_s) a_m \omega) J_1(u \omega r) du \bigg\} \label{eq:upgoing_potentials_phi} \\
+	\Psi_s^{u} &= \exp(i \omega t ) \bigg\{\frac{f_z}{4 \pi \rho_m \omega } \int_{0}^{\infty}  \frac{u}{i b_m} \exp(i (z-z_s) \nu_{m,2}) J_0(u \omega r) du \notag\\
+	&\quad + \frac{-f_r}{4 \pi \rho_m \omega}  \int_{0}^{\infty}  \exp(i (z-z_s) \nu_{m,2}) J_1(u \omega r) du \bigg\} \label{eq:upgoing_potentials_psi} \\
+	\chi_s^{u} &= \exp(i \omega t ) \bigg\{\frac{-f_{\phi}}{4\pi\rho_m\beta^2_m}  \int_{0}^{\infty}   \frac{1}{i b_m} \exp(i (z-z_s) \nu_{m,2}) J_1(u \omega r) du \bigg\}  \label{eq:upgoing_potentials_chi}
+\end{align}
 	و در نتیجه دامنه‌ی امواج بالارونده برابر است با:
-	
-	 \begin{eqnarray*}
-		B_{s0} &=& \frac{-f_z u}{4 \pi \rho_m}  \\
-		B_{s1} &=& \frac{f_r u^2}{4 i \pi \rho_m a_m}
-	\end{eqnarray*}	
+	 \begin{align*}
+	B_{s0} &= \frac{-f_z u}{4 \pi \rho_m} \\
+	B_{s1} &= \frac{f_r u^2}{4 i \pi \rho_m a_m}
+\end{align*}	
 برای ضرایب تابع پتانسیل موج~\lr{SV} پس از فاکتور گرفتن از $\frac{1}{ik}$:
-	\begin{eqnarray*}
-		D_{s0} &=& \frac{f_z u^2}{4 \pi \rho_m b_m}\\
-		D_{s1} &=&   \frac{-i f_r u}{4\pi\rho_m} 
-	\end{eqnarray*}		 
+	\begin{align*}
+	D_{s0} &= \frac{f_z u^2}{4 \pi \rho_m b_m} \\
+	D_{s1} &= \frac{-i f_r u}{4\pi\rho_m}
+\end{align*}		 
 	و برای موج~\lr{SH}:
-	\begin{eqnarray*}
-		F_{s1} = \frac{-f_{\phi}}{4 i \pi \rho_m \beta^2_m b_m}
-	\end{eqnarray*}	
+	\begin{align*}
+	F_{s1} &= \frac{-f_{\phi}}{4 i \pi \rho_m \beta^2_m b_m}
+\end{align*}	
 	
 	بدین ترتیب بردارهای دامنه‌ی موج بالارونده و پایین رونده به صورت 
-	\begin{eqnarray}
-		\mathbf{S_{0,1}^d} = \begin{bmatrix} A_{s0,1} \\ C_{s0,1} \end{bmatrix} \quad
+	\begin{align}
+	\mathbf{S_{0,1}^d} &= \begin{bmatrix} A_{s0,1} \\ C_{s0,1} \end{bmatrix} \quad
 		\mathbf{S_{0,1}^u} = \begin{bmatrix} B_{s0,1} \\ D_{s0,1} \end{bmatrix}
-	\end{eqnarray}
+\end{align}
 	و برای موج \lr{SH}:
-	\begin{eqnarray}
-		S^d = E_s \quad
+	\begin{align}
+	S^d &= E_s \quad
 		S^u = F_s
-	\end{eqnarray}
+\end{align}
 	
 	\section{بازسازی میدان موج در سطح زمین $z=0$}
 	اولین گام در محاسبه‌ی میدان موج در سطح زمین $z=0$ محاسبه‌ی کامل میدان موج بالارونده در لایه‌ی $m$اُم که چشمه در آن قرار گرفته است، می‌باشد. این میدان موج بالارونده، حاصل جمع توابع پتانسیل بالارونده، معادلات 	\ref{eq:upgoing_potentials_phi}، \ref{eq:upgoing_potentials_psi}، و  \ref{eq:upgoing_potentials_chi} و تمامی بازتاب و انتقال‌های ممکن\RTLfootnote{نمونه‌ای از در نظر گرفتن تمامی بازتاب و انتقال‌های ممکن در فصل~\ref{chap:layered-media-P-wave}  و در مسئله‌ی لاملا~\ref{sec:lamela} ارائه شده است.} توسط پشته‌ای از لایه‌ها در بالا و پایین حدفاصل $z=z_m$ در  لایه‌ی $m$ به دست بیاوریم. تابع پتانسیل هر یک از این امواج بالارونده به شکل معادلات زیر است:
-	
-	
-\begin{eqnarray}
-	\Phi_s^{u}&=&\exp(i \omega t )   \int_{0}^{\infty} \{ B_0  J_0(u \omega r) + B_1 J_1(u \omega r) \}  \exp(i (z-z_m) a_m \omega) du \label{eq:upgoing-potential-phi-complete} \\
-	\Psi_s^{u}&=&\exp(i \omega t ) \int_{0}^{\infty} \{ D_0 J_0(u \omega r) + D_1  J_1(u \omega r) \} \exp(i (z_m-z_s) \nu_{m,2} \omega) du  \label{eq:upgoing-potential-psi-complete} \\
-	\chi_s^{u}&=&\exp(i \omega t ) \int_{0}^{\infty}   V J_1(u \omega r) \exp(i (z_m-z_s) \nu_{m,2} \omega) du \label{eq:upgoing-potential-chi-complete}
-\end{eqnarray}
+\begin{align}
+	\Phi_s^{u} &= \exp(i \omega t )   \int_{0}^{\infty} \{ B_0  J_0(u \omega r) + B_1 J_1(u \omega r) \}  \exp(i (z-z_m) a_m \omega) du \label{eq:upgoing-potential-phi-complete} \\
+	\Psi_s^{u} &= \exp(i \omega t ) \int_{0}^{\infty} \{ D_0 J_0(u \omega r) + D_1  J_1(u \omega r) \} \exp(i (z_m-z_s) \nu_{m,2} \omega) du  \label{eq:upgoing-potential-psi-complete} \\
+	\chi_s^{u} &= \exp(i \omega t ) \int_{0}^{\infty}   V J_1(u \omega r) \exp(i (z_m-z_s) \nu_{m,2} \omega) du \label{eq:upgoing-potential-chi-complete}
+\end{align}
 دامنه‌ی امواج بالا رونده را به شکل زیر می‌توانیم در یک بردار بچینیم:
 \begin{equation}
 	\mathbf{V}_{0,1} = \begin{bmatrix}
