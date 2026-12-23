@@ -10,7 +10,7 @@ branch: main
 
 # Visitor statistics (goatcounter.com): write your code between the quotes, for example
 # "kheirdast" if your statistics are at https://kheirdast.goatcounter.com. Empty = no counting.
-goatcounter: ""
+goatcounter: "kheirdast"
 
 # Links shown on the home page and in the footer of every page
 links:
