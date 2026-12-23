@@ -8,6 +8,10 @@ url: https://kheirdast.github.io
 repo: kheirdast/kheirdast.github.io
 branch: main
 
+# Visitor statistics (goatcounter.com): write your code between the quotes, for example
+# "kheirdast" if your statistics are at https://kheirdast.goatcounter.com. Empty = no counting.
+goatcounter: ""
+
 # Links shown on the home page and in the footer of every page
 links:
   - {name: Google Scholar, url: "https://scholar.google.com/citations?user=9ZWA_rAAAAAJ"}

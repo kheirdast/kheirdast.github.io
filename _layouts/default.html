@@ -26,5 +26,13 @@
 <p>{% for l in site.links %}<a href="{{ l.url }}">{{ l.name }}</a> {% endfor %}</p>
 <p><a href="https://github.com/{{ site.repo }}/edit/{{ site.branch }}/{{ page.edit | default: page.path }}">Edit this page</a></p>
 </footer>
+{% if site.goatcounter and site.goatcounter != "" %}<script>
+// count opened documents (PDF, slides) as well as pages
+document.querySelectorAll('a[href]').forEach(function(a){
+  var u=a.href.split(/[?#]/)[0];
+  if(/\.(pdf|pptx)$/i.test(u)){a.dataset.goatcounterClick='file: '+decodeURIComponent(u.split('/').pop());a.dataset.goatcounterTitle=a.textContent.trim()}
+});
+</script>
+<script data-goatcounter="https://{{ site.goatcounter }}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>{% endif %}
 </body>
 </html>

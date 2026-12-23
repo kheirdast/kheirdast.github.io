@@ -28,6 +28,7 @@ Use **Edit this page** at the bottom of any page, or open the file directly:
 | Codes | `Codes.md` |
 | Courses | `_data/courses.yml`, with one folder per topic in `courses/` |
 | Menu, links, job title | `_config.yml` |
+| Visitor statistics | `goatcounter` in `_config.yml` |
 | Colours | the first lines of `assets/style.css` |
 
 In the `.md` pages, every line that starts with `##` opens a new box.
