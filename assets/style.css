@@ -1,11 +1,11 @@
 /* Colours: change them here and the whole site follows. */
 :root{
-  --bg:#023020;      /* page background */
-  --box:#0b412e;     /* text boxes */
-  --line:#1f5f47;    /* box borders */
-  --text:#eaf3ee;
-  --soft:#a9c8b8;    /* dates, captions */
-  --link:#f1dfa6;
+  --bg:#00704a;      /* page background */
+  --box:#003526;     /* text boxes */
+  --line:#17694c;    /* box borders */
+  --text:#f3fbf6;
+  --soft:#c4e8d6;    /* dates, captions */
+  --link:#ffe08a;
 }
 @font-face{font-family:Figtree;src:url(fonts/figtree-latin-wght-normal.woff2) format("woff2");font-weight:300 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2212}
 @font-face{font-family:Figtree;src:url(fonts/figtree-latin-ext-wght-normal.woff2) format("woff2");font-weight:300 900;font-display:swap;unicode-range:U+0100-02FF}
