@@ -1,5 +1,6 @@
 # The CV page. Each "section" is one box; each entry is one line in it.
 # To add an entry, copy one, paste it where it belongs and change the values.
+# A section can hold a "table" instead (see Funding applications): add one row per line.
 # "where", "detail" and "link" are optional. Publications come from publications.yml.
 
 - section: Positions
@@ -61,6 +62,13 @@
     - when: "2010"
       what: "Ranked 1st of 60 graduates, School of Civil Engineering"
       where: "Shahid Beheshti University"
+
+- section: Funding applications
+  # shown as a table: one line per application
+  table:
+    head: ["Fellowship", "Funder", "Result"]
+    rows:
+      - ["FCT CEEC Individual fellowship", "Fundação para a Ciência e a Tecnologia (FCT), Portugal", "Not awarded"]
 
 - section: Professional experience
   entries:
