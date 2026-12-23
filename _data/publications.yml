@@ -14,6 +14,8 @@
   note: "M. Almakari and N. Kheirdast contributed equally to this work."
   data: "https://doi.org/10.5281/zenodo.18599125"
   summary: "We model a main fault together with the network of fractures around it. Adding this damage zone is enough to recover many of the slip behaviours and statistical laws seen in real earthquake catalogs."
+  figures:
+    - {src: /images/fault-zone-dynamics.gif, alt: "Animation of the moment rate of the main fault and the off-fault fractures over 300 years, with the shear strain-rate field around the fault network", caption: "Moment rate over 300 years (top) and shear strain rate around the fault and its off-fault fractures (bottom); the blue bar marks the current time."}
 
 - key: Michel2026
   title: "A rate-and-state friction based criterion for the probability of earthquake fault jumps"
